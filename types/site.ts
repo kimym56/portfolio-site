@@ -33,6 +33,7 @@ export interface AboutCopy {
 export interface ProjectsCopy {
   title: string;
   subtitle: string;
+  slidesLabel: string;
   workToggle: string;
   sideToggle: string;
   visitLabel: string;

@@ -65,6 +65,8 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const showGridOverlayToggle = process.env.NODE_ENV === "development";
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body
@@ -74,7 +76,10 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: rootUiInitScript }} />
         <GridOverlay />
         <div className="site-shell">
-          <SiteHeader navCopy={SITE_COPY.nav} />
+          <SiteHeader
+            navCopy={SITE_COPY.nav}
+            showGridOverlayToggle={showGridOverlayToggle}
+          />
           {children}
           <SiteFooter rightsLabel={SITE_COPY.footer.rights} />
         </div>

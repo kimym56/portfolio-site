@@ -37,6 +37,9 @@ describe("inner page stagger sequence", () => {
     expect(
       screen.getByText("Selected work and side projects with direct links to live products."),
     ).toHaveClass("page-stagger", "page-stagger-1");
+    expect(
+      screen.getByRole("link", { name: "View portfolio slides" }),
+    ).toHaveClass("page-stagger", "page-stagger-1");
     expect(container.querySelector(".page-reveal-body")).toHaveClass(
       "page-stagger",
       "page-stagger-2",

@@ -19,5 +19,11 @@ describe("root layout grid overlay", () => {
       'window.localStorage.getItem("${GRID_OVERLAY_STORAGE_KEY}")',
     );
     expect(layout).toContain("document.documentElement.dataset.gridOverlay");
+    expect(layout).toContain(
+      'const showGridOverlayToggle = process.env.NODE_ENV === "development";',
+    );
+    expect(layout).toMatch(
+      /<SiteHeader[\s\S]*navCopy=\{SITE_COPY\.nav\}[\s\S]*showGridOverlayToggle=\{showGridOverlayToggle\}[\s\S]*\/>/,
+    );
   });
 });

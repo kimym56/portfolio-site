@@ -51,6 +51,7 @@ export const SITE_COPY: SiteCopy = {
     title: "Projects",
     subtitle:
       "Selected work and side projects with direct links to live products.",
+    slidesLabel: "View portfolio slides",
     workToggle: "Work Projects",
     sideToggle: "Side Projects",
     visitLabel: "Visit project",

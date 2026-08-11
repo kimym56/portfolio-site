@@ -81,12 +81,30 @@ describe("SiteHeader", () => {
           projects: "Projects",
           contact: "Contact",
         }}
+        showGridOverlayToggle={true}
       />,
     );
 
     expect(screen.queryByLabelText("Language selector")).not.toBeInTheDocument();
     expect(screen.getByText("theme-toggle")).toBeInTheDocument();
     expect(screen.getByText("grid-overlay-toggle")).toBeInTheDocument();
+  });
+
+  it("hides the grid overlay toggle when the shell disables it", () => {
+    render(
+      <SiteHeader
+        navCopy={{
+          home: "Home",
+          about: "About Me",
+          projects: "Projects",
+          contact: "Contact",
+        }}
+        showGridOverlayToggle={false}
+      />,
+    );
+
+    expect(screen.queryByText("grid-overlay-toggle")).not.toBeInTheDocument();
+    expect(screen.getByText("theme-toggle")).toBeInTheDocument();
   });
 
   it("renders YMKim logo copy and uses full-width header layout", () => {
@@ -98,6 +116,7 @@ describe("SiteHeader", () => {
           projects: "Projects",
           contact: "Contact",
         }}
+        showGridOverlayToggle={true}
       />,
     );
 
@@ -121,6 +140,7 @@ describe("SiteHeader", () => {
           projects: "Projects",
           contact: "Contact",
         }}
+        showGridOverlayToggle={true}
       />,
     );
 
@@ -145,6 +165,7 @@ describe("SiteHeader", () => {
           projects: "Projects",
           contact: "Contact",
         }}
+        showGridOverlayToggle={true}
       />,
     );
 

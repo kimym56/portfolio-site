@@ -294,6 +294,30 @@ html[data-grid-overlay="visible"] .grid-overlay {
   margin-bottom: 1.5rem;
 }
 
+.projects-card > .projects-slide-link {
+  align-items: center;
+  align-self: start;
+  color: var(--text-muted);
+  display: inline-flex;
+  gap: 0.5rem;
+  grid-column: 10 / span 3;
+  grid-row: 1 / span 2;
+  justify-content: flex-end;
+  justify-self: end;
+  line-height: var(--rhythm-step);
+  min-height: var(--rhythm-step);
+  transition:
+    color 150ms ease,
+    transform 150ms ease;
+  white-space: nowrap;
+}
+
+.projects-card > .projects-slide-link:hover,
+.projects-card > .projects-slide-link:active {
+  color: var(--text);
+  transform: translateX(0.125rem);
+}
+
 .about-tech-stack {
   display: grid;
   gap: var(--rhythm-step);
@@ -385,7 +409,8 @@ html[data-grid-overlay="visible"] .grid-overlay {
 }
 
 .projects-card:has([data-view="detail"]) .page-title,
-.projects-card:has([data-view="detail"]) .page-subtitle {
+.projects-card:has([data-view="detail"]) .page-subtitle,
+.projects-card:has([data-view="detail"]) .projects-slide-link {
   display: none;
 }
 
@@ -472,6 +497,10 @@ html[data-grid-overlay="visible"] .grid-overlay {
   .contact-list {
     grid-column: 1 / span 6;
   }
+
+  .projects-card > .projects-slide-link {
+    grid-column: 6 / span 3;
+  }
 }
 
 @media (max-width: 48rem) {
@@ -489,10 +518,18 @@ html[data-grid-overlay="visible"] .grid-overlay {
   .about-card > .page-subtitle,
   .projects-card > .page-subtitle,
   .contact-card > .page-subtitle,
+  .projects-card > .projects-slide-link,
   .about-paragraphs,
   .about-tech-stack,
   .contact-list {
     grid-column: 1 / -1;
+  }
+
+  .projects-card > .projects-slide-link {
+    grid-row: auto;
+    justify-content: flex-start;
+    justify-self: start;
+    margin-bottom: 1.5rem;
   }
 }
 

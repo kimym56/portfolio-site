@@ -17,6 +17,7 @@ import styles from "./site-header.module.css";
 
 interface SiteHeaderProps {
   navCopy: NavCopy;
+  showGridOverlayToggle: boolean;
 }
 
 const FIRST_VISIT_ROUTE_KEYS: Record<string, string> = {
@@ -28,7 +29,10 @@ const FIRST_VISIT_ROUTE_KEYS: Record<string, string> = {
 const SEEN_TRANSITIONS_MAX_AGE = 60 * 60 * 24 * 365;
 const PENDING_TRANSITION_MAX_AGE = 90;
 
-export function SiteHeader({ navCopy }: SiteHeaderProps) {
+export function SiteHeader({
+  navCopy,
+  showGridOverlayToggle,
+}: SiteHeaderProps) {
   const pathname = usePathname();
 
   function handleNavClick(
@@ -118,7 +122,7 @@ export function SiteHeader({ navCopy }: SiteHeaderProps) {
         </nav>
 
         <div className={styles.controls}>
-          <GridOverlayToggle />
+          {showGridOverlayToggle ? <GridOverlayToggle /> : null}
           <ThemeToggle />
         </div>
       </div>
