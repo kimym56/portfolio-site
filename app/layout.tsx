@@ -4,17 +4,18 @@ import { SiteHeader } from "@/components/site-header";
 import { GRID_OVERLAY_STORAGE_KEY } from "@/lib/grid-overlay";
 import { SITE_COPY } from "@/lib/site-copy";
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
+const manrope = Manrope({
   variable: "--font-regular",
   subsets: ["latin"],
 });
 
-const geistSansDisplay = Geist({
+const cormorant = Cormorant_Garamond({
   variable: "--font-bold",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com";
@@ -69,7 +70,7 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistSansDisplay.variable}`}
+        className={`${manrope.variable} ${cormorant.variable}`}
         suppressHydrationWarning
       >
         <script dangerouslySetInnerHTML={{ __html: rootUiInitScript }} />
