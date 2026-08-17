@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 describe("typography font roles", () => {
-  it("uses regular and bold font role variables across layout and styles", () => {
+  it("uses Geist Sans for both regular and bold font roles", () => {
     const layoutPath = path.join(process.cwd(), "app", "layout.tsx");
     const globalsPath = path.join(process.cwd(), "app", "globals.css");
     const heroPath = path.join(process.cwd(), "components", "hero-split.module.css");
@@ -16,8 +16,12 @@ describe("typography font roles", () => {
     const headerCss = fs.readFileSync(headerPath, "utf8");
     const projectGridCss = fs.readFileSync(projectGridPath, "utf8");
 
-    expect(layout).toMatch(/variable:\s*"--font-regular"/);
-    expect(layout).toMatch(/variable:\s*"--font-bold"/);
+    expect(layout).toMatch(/import\s*\{\s*Geist\s*\}\s*from\s*"next\/font\/google"/);
+    expect(layout).toMatch(/const geistSans = Geist\(/);
+    expect(layout).toMatch(/const geistSansDisplay = Geist\(/);
+    expect(layout).toMatch(/geistSans\.variable/);
+    expect(layout).toMatch(/geistSansDisplay\.variable/);
+    expect(layout).not.toMatch(/Manrope|Cormorant_Garamond|Cormorant Garamond/);
 
     expect(globals).toMatch(
       /body\s*\{[\s\S]*font-family:\s*var\(--font-regular\),\s*"Noto Sans KR",\s*sans-serif;/,
