@@ -13,7 +13,7 @@ async function openProject(page: Page, title = "Sellpath") {
   const body = page.getByTestId("project-behind-story-body");
   await summary.scrollIntoViewIfNeeded();
   await expect(note).toHaveCount(1);
-  await expect(note.getByRole("heading", { name: `Behind the project · ${title}` })).toBeVisible();
+  await expect(note.getByRole("region", { name: `Behind the project · ${title}` })).toBeVisible();
   await expect(note.getByRole("button", { name: "Switch to split view" })).toBeVisible();
   await expect(note.getByTestId("story-mosaic")).toBeVisible();
   // Settle existing page/row entrances without a fixed sleep.
@@ -30,7 +30,6 @@ test("keyboard opens immediately, preserves focus, and hides closed content", as
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const { note, summary, body } = await openProject(page);
   await expect(body).toBeHidden();
-  await expect(note.getByRole("heading", { name: "Constraint" })).toHaveCount(0);
   await summary.focus();
   await page.keyboard.press("Enter");
   await expect(note).toHaveAttribute("data-revealed", "true");
@@ -53,7 +52,7 @@ test("clicking the visible mosaic reveals the story and retains a focused contro
   const { note, summary, body } = await openProject(page);
   const mosaic = note.getByRole("button", { name: "Reveal mosaic story" });
   await expect(mosaic).toBeVisible();
-  expect(await note.getByTestId("story-mosaic").locator("span").count()).toBeGreaterThan(20);
+  await expect(note.getByTestId("story-mosaic")).not.toHaveCSS("filter", "none");
   await expect(body).toBeHidden();
   await mosaic.click();
   await expect(body).toBeVisible();

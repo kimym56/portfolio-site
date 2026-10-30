@@ -6,9 +6,9 @@ This correction supersedes the interaction chosen in the [initial implementation
 
 ## Corrected behavior
 
-- Each project's first description remains readable. Its behind story starts as a visibly mosaicked preview on a paper-like surface below the description.
+- Each project's first description remains readable. Its behind story starts as a blurred text preview immediately below the description, using the existing body typography.
 - Clicking the mosaic reveals the story. A separate, visible **Reveal story** button performs the same action and becomes **Hide story** once revealed.
-- A visible **Split view** button separates the original description and behind story into two columns on desktop. The image occupies a full-width row below them. The control becomes **Layered view**, which restores the offset paper arrangement beneath the description beside the image.
+- A visible **Split view** button separates the original description and behind story into two columns on desktop. The image occupies a full-width row below them. The control becomes **Layered view**, which restores the story below the description beside the image.
 - Narrow screens stack the two text surfaces in both modes, preserving the controls without horizontal overflow.
 - Changing view preserves the revealed state and retains a single copy of the original description. Changing projects resets the story and layout.
 - Pointer actions use a short 260ms paper/reveal entrance. Keyboard and reduced-motion actions remain static. Mosaic activation transfers focus to the persistent reveal/hide control before removing the mosaic button.
@@ -17,7 +17,7 @@ This correction supersedes the interaction chosen in the [initial implementation
 
 `ProjectBehindStory` owns the reveal and view state. It receives the original description as children, so the same description moves between arrangements without duplication. `ProjectDetail` continues to own the media and row placement. Its CSS responds to the split state at the desktop breakpoint to place media below both text columns.
 
-The mosaic is an intentional visual mask made of small blocks based on the story's word lengths. Its decoration is excluded from assistive technology. The actual story paragraphs remain hidden until revealed and become selectable text after revealing. This is a presentation effect for public content, not a privacy mechanism.
+The mosaic is a three-line preview of the actual story text with a static CSS blur. This decorative preview is excluded from assistive technology. The actual story paragraphs remain hidden until revealed and become selectable text after revealing. This is a presentation effect for public content, not a privacy mechanism.
 
 The initial native `details` primitive has been replaced by native buttons and a controlled hidden content region because this interaction now has independent reveal and layout states. No dependencies were added.
 
@@ -32,3 +32,9 @@ The initial native `details` primitive has been replaced by native buttons and a
 - The existing source-grounded story drafts remain in place. Physical devices, VoiceOver, and other browser engines were not tested.
 
 The original rollback checkpoint remains `4c9b124`. The first foldout implementation is preserved in `19571aa`; this correction is committed separately. Concurrent about-page work is excluded from the correction commit.
+
+## Editorial simplification after visual feedback
+
+The user rejected the added interface chrome as inconsistent with the original content style. Removed the card background, border, shadow, top toolbar, decorative eyebrow, teaser, repeated project heading, paragraph subheadings, boxed controls, generated pixel blocks, and layout-only animations. Original headings and description spacing remain in their existing styles. Reveal/hide and split/layered controls are now small inline text buttons. Story paragraphs use the existing body typography and vertical rhythm.
+
+This simplification removes a net 103 production-code lines from the preceding correction. The updated story browser suite passes 12/12 cases, targeted ESLint and TypeScript pass, and the focused unit checks remain green. An inspected desktop screenshot is `/tmp/behind-story-inline.png`. The original broader verification and environment limitations above remain historical records; no new full-suite run is claimed.

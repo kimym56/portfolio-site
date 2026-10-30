@@ -25,7 +25,7 @@ describe("ProjectBehindStory", () => {
     expect(screen.getByRole("button", { name: "Reveal mosaic story" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Reveal story" })).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByRole("button", { name: "Switch to split view" })).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Constraint" })).not.toBeInTheDocument();
+    expect(screen.getByTestId("project-behind-story-body")).not.toBeVisible();
     expect(screen.getByText("The original project description.")).toBeVisible();
   });
 
@@ -39,7 +39,7 @@ describe("ProjectBehindStory", () => {
     expect(hide).toHaveAttribute("aria-expanded", "true");
     await user.click(hide);
     expect(screen.getByRole("button", { name: "Reveal mosaic story" })).toBeVisible();
-    expect(screen.queryByRole("heading", { name: "Constraint" })).not.toBeInTheDocument();
+    expect(screen.getByTestId("project-behind-story-body")).not.toBeVisible();
   });
 
   it("switches between layered and split views without resetting the revealed story", async () => {
