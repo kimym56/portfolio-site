@@ -1,6 +1,6 @@
 # Project Behind Story Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. This document is a plan only; do not begin implementation until the user requests execution.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Execution completed inline at the user’s request; see the execution record below.
 
 **Goal:** Give each current project a clearly labeled, accessible behind-story note that unfolds beneath its first detail text block with restrained vellum styling and motion.
 
@@ -65,12 +65,13 @@ The four copy blocks in Task 1 are proposed drafts for this plan, not newly veri
 | Create `components/project-behind-story.tsx` | Native disclosure markup, accessible project-specific name, and animation-input flag. |
 | Create `components/project-behind-story.module.css` | Vellum surface, focus/hover states, native open-state presentation, pointer entrance, and reduced motion. |
 | Modify `components/project-detail.tsx` | Insert the component once in either row-rendering branch. |
+| Modify `components/project-detail.module.css` | Constrain implicit grid tracks so the note and existing copy reflow at enlarged text sizes. |
 | Modify `tests/unit/lib/projects.test.ts` | Check current projects have meaningful story fields. |
 | Modify `tests/unit/components/project-detail.test.tsx` | Verify placement, absence, media-side support, and no-media integration. |
 | Create `tests/e2e/project-behind-story.spec.ts` | Verify native behavior, motion, focus, geometry, theme/mobile reflow, reset, and lightbox independence in a real browser. |
 | Update this plan after execution | Record actual commands, results, screenshots, copy status, and remaining limitations. |
 
-No route, global theme, dependency, filter, media schema, or current detail CSS changes are needed. Do not consolidate the two existing rendering branches as part of this feature.
+No route, global theme, dependency, filter, or media schema changes are needed. Execution required a small correction to the current detail grid CSS, documented below. Do not consolidate the two existing rendering branches as part of this feature.
 
 ## Task 1: Add the story content contract and source-grounded drafts
 
@@ -80,7 +81,7 @@ No route, global theme, dependency, filter, media schema, or current detail CSS 
 - Consumes: existing `ProjectItem` and `PROJECTS` in `lib/projects.ts`.
 - Produces: exported `ProjectBehindStoryContent` and `ProjectItem.behindStory?: ProjectBehindStoryContent` for Task 2. Field names are exactly `teaser`, `constraint`, `decision`, `reflection`.
 
-- [ ] **Step 1: Add the failing content check inside the existing `describe("PROJECTS")`.**
+- [x] **Step 1: Add the failing content check inside the existing `describe("PROJECTS")`.**
 
 ```ts
 it("provides complete behind-story drafts for the current projects", () => {
@@ -99,9 +100,9 @@ it("provides complete behind-story drafts for the current projects", () => {
 
 The reflection access allows the test to run before the type is extended. This assertion checks authored completeness; it does not hard-code the final copy or impose an artificial word limit on future stories.
 
-- [ ] **Step 2: Run `npx vitest run tests/unit/lib/projects.test.ts`.** Expect the new check to fail on missing `behindStory`; record unrelated failures separately.
+- [x] **Step 2: Run `npx vitest run tests/unit/lib/projects.test.ts`.** Expect the new check to fail on missing `behindStory`; record unrelated failures separately.
 
-- [ ] **Step 3: Add the type and optional field.**
+- [x] **Step 3: Add the type and optional field.**
 
 ```ts
 export interface ProjectBehindStoryContent {
@@ -118,7 +119,7 @@ Inside the existing `ProjectItem` interface add:
 behindStory?: ProjectBehindStoryContent;
 ```
 
-- [ ] **Step 4: Add the following `behindStory` property to each corresponding object in `PROJECTS`.** Preserve all existing fields and wording. These paragraphs are derived from each project’s existing `details` and, for Mimesis, `detailSections`.
+- [x] **Step 4: Add the following `behindStory` property to each corresponding object in `PROJECTS`.** Preserve all existing fields and wording. These paragraphs are derived from each project’s existing `details` and, for Mimesis, `detailSections`.
 
 Sellpath:
 
@@ -164,8 +165,8 @@ behindStory: {
 },
 ```
 
-- [ ] **Step 5: Run the same unit command; require the new test and previously passing cases to pass.** Review the drafts against the source again: no invented dates, client outcomes, rejected alternatives, or user-test findings.
-- [ ] **Step 6: Record a review/commit checkpoint.** Suggested commit: `feat: add project behind-story content`. Stage only the additions owned by this task if committing.
+- [x] **Step 5: Run the same unit command; require the new test and previously passing cases to pass.** Review the drafts against the source again: no invented dates, client outcomes, rejected alternatives, or user-test findings.
+- [x] **Step 6: Record a review/commit checkpoint.** Suggested commit: `feat: add project behind-story content`. Stage only the additions owned by this task if committing.
 
 ## Task 2: Build and integrate the native vellum disclosure
 
@@ -175,7 +176,7 @@ behindStory: {
 - Consumes: `ProjectBehindStoryContent`, `ProjectItem.behindStory`, and the existing `ProjectDetail.shouldReduceMotion?: boolean`.
 - Produces: `ProjectBehindStory({ projectTitle, story, shouldReduceMotion? })`, one native `details[data-testid="project-behind-story"]`, and one body with `data-testid="project-behind-story-body"`. The summary’s accessible name is `Behind the project · ${projectTitle}`.
 
-- [ ] **Step 1: Add integration tests inside the existing `describe("ProjectDetail")`.** Reuse its existing `projectWithMedia`, mocks, and imports. Add this local fixture above the describe block:
+- [x] **Step 1: Add integration tests inside the existing `describe("ProjectDetail")`.** Reuse its existing `projectWithMedia`, mocks, and imports. Add this local fixture above the describe block:
 
 ```ts
 const behindStoryFixture = {
@@ -221,9 +222,9 @@ it("omits the story invitation when no story is authored", () => {
 
 Native keyboard/visibility behavior is tested in Playwright in Task 3, where browser behavior is authoritative; do not emulate it by manually setting `open` in JSDOM.
 
-- [ ] **Step 2: Run `npx vitest run tests/unit/components/project-detail.test.tsx`.** Expect the new presence checks to fail because the component is not rendered. Record the pre-existing suite result separately.
+- [x] **Step 2: Run `npx vitest run tests/unit/components/project-detail.test.tsx`.** Expect the new presence checks to fail because the component is not rendered. Record the pre-existing suite result separately.
 
-- [ ] **Step 3: Create the component with this implementation.**
+- [x] **Step 3: Create the component with this implementation.**
 
 ```tsx
 "use client";
@@ -279,7 +280,7 @@ export function ProjectBehindStory({
 
 `event.detail === 0` is the conservative non-pointer path, including native keyboard and synthetic assistive activation. It affects decoration only. Do not prevent the default click, set a `role` on summary, add a separate `aria-expanded` state, or control `open` from React. Closed content stays natively hidden, and the disclosure still works without this handler. `useId` prevents duplicated IDs if a fixture renders several instances.
 
-- [ ] **Step 4: Create the CSS Module.**
+- [x] **Step 4: Create the CSS Module.**
 
 ```css
 .note {
@@ -375,7 +376,7 @@ export function ProjectBehindStory({
 
 The body’s resting state is visible. The native disclosure, rather than an opacity trick, hides it when closed. The edge stays within the horizontal bounds of the text column. Theme colors are already defined globally; do not add duplicate light/dark palettes. Use the same font as the surrounding text and keep all paragraphs in normal flow.
 
-- [ ] **Step 5: Import and insert the component in both detail-rendering branches.**
+- [x] **Step 5: Import and insert the component in both detail-rendering branches.**
 
 Add the import to `components/project-detail.tsx`:
 
@@ -397,8 +398,8 @@ Immediately after **each** of the two `{renderSectionBody(section)}` occurrences
 
 Do not attach this to the header summary, the media figure, every detail row, or `defaultDetailSections`; Mimesis uses custom sections. Leave the existing project key in `ProjectFilter` intact.
 
-- [ ] **Step 6: Run `npx vitest run tests/unit/lib/projects.test.ts tests/unit/components/project-detail.test.tsx`.** Require the new cases to pass and compare other results to the recorded baseline. Do not weaken existing assertions to accommodate unrelated failures.
-- [ ] **Step 7: Record a review/commit checkpoint.** Suggested commit: `feat: add vellum project story disclosure`. Verify both rendering branches and the no-story path before committing only owned changes.
+- [x] **Step 6: Run `npx vitest run tests/unit/lib/projects.test.ts tests/unit/components/project-detail.test.tsx`.** Require the new cases to pass and compare other results to the recorded baseline. Do not weaken existing assertions to accommodate unrelated failures.
+- [x] **Step 7: Record a review/commit checkpoint.** Suggested commit: `feat: add vellum project story disclosure`. Verify both rendering branches and the no-story path before committing only owned changes.
 
 ## Task 3: Prove native interaction, motion, and layout in the browser
 
@@ -408,7 +409,7 @@ Do not attach this to the header summary, the media figure, every detail row, or
 - Consumes: the two test IDs and summary name from Task 2; existing project-card buttons, `Side Projects`, `Back to work projects`, `Back to side projects`, `View larger image: …`, and `Expanded project image` controls.
 - Produces: repeatable browser checks and recorded visual evidence. No new production interface.
 
-- [ ] **Step 1: Add this browser test file.** Browser assertions check actual native behavior instead of relying on CSS source-string tests.
+- [x] **Step 1: Add this browser test file.** Browser assertions check actual native behavior instead of relying on CSS source-string tests.
 
 ```ts
 import { expect, test, type Page } from "@playwright/test";
@@ -593,7 +594,7 @@ test.describe("touch disclosure", () => {
 });
 ```
 
-- [ ] **Step 2: Run the focused browser file and resolve feature-owned failures.** The new tests should fail against the pre-feature baseline if regression proof is needed; use a separate safe snapshot, never revert the user’s shared files to demonstrate red.
+- [x] **Step 2: Run the focused browser file and resolve feature-owned failures.** The new tests should fail against the pre-feature baseline if regression proof is needed; use a separate safe snapshot, never revert the user’s shared files to demonstrate red.
 
 ```bash
 npx playwright test tests/e2e/project-behind-story.spec.ts --project=chromium --workers=1
@@ -601,11 +602,11 @@ npx playwright test tests/e2e/project-behind-story.spec.ts --project=chromium --
 
 By default the repository starts a dev server on port 4100. If the existing Next dev server should be reused, first identify and verify its address, then set `PLAYWRIGHT_BASE_URL` to that address; do not assume it is port 3000 or start a competing server against the same `.next` directory.
 
-- [ ] **Step 3: Inspect actual visual and accessibility behavior.** Record desktop light/dark and mobile light/dark screenshots, and scrub the pointer entrance at 0, 65, 130, and 260ms using the browser Animations API. Check a long paragraph, the offset edge, readable line lengths, and whether immediate row growth feels acceptable. Native closing must remove the content immediately even during a paused entrance. Check both collapsed and expanded states with the browser accessibility tree and VoiceOver where available; the summary should announce its project-specific name and expanded state, and closed story headings must be absent.
+- [x] **Step 3: Inspect actual visual and accessibility behavior.** Record desktop light/dark and mobile light/dark screenshots, and scrub the pointer entrance at 0, 65, 130, and 260ms using the browser Animations API. Check a long paragraph, the offset edge, readable line lengths, and whether immediate row growth feels acceptable. Native closing must remove the content immediately even during a paused entrance. Check both collapsed and expanded states with the browser accessibility tree and VoiceOver where available; the summary should announce its project-specific name and expanded state, and closed story headings must be absent.
 
 Check the actual composited text/background contrast with the browser’s accessibility inspector in both themes; require at least 4.5:1 for paragraphs, teaser, and labels. If the translucent background fails, increase its opacity up to 100% while retaining the edge treatment. Also inspect forced-colors focus/borders, 200% browser zoom, a real touch device if available, and a preference change during an entrance. The 320px enlarged-root-font test is a reflow check, not a substitute for native browser zoom or physical-device testing. Report unavailable checks explicitly.
 
-- [ ] **Step 4: Run the small regression set plus static checks.**
+- [x] **Step 4: Run the small regression set plus static checks.**
 
 ```bash
 npx vitest run tests/unit/lib/projects.test.ts tests/unit/components/project-detail.test.tsx tests/unit/components/project-filter.test.tsx
@@ -617,7 +618,7 @@ git diff --check
 
 Record baseline failures before assigning them to this feature. Existing failures mentioned in old plans are historical observations, not proof of the current baseline. `git diff --check` does not inspect untracked files: inspect whitespace in newly created files too. Do not run every browser or the full repository test suite unless a failure or additional change justifies it.
 
-- [ ] **Step 5: Complete a scope review and final checkpoint.** Confirm that all four current projects have a note; optional absence works; the label remains project-level on Mimesis; no implementation claim depends on unreviewed invented history; and the final patch contains only the listed feature files. Suggested commit: `test: verify project story disclosure behavior`. Run `superpowers:verification-before-completion` before claiming completion.
+- [x] **Step 5: Complete a scope review and final checkpoint.** Confirm that all four current projects have a note; optional absence works; the label remains project-level on Mimesis; no implementation claim depends on unreviewed invented history; and the final patch contains only the listed feature files. Suggested commit: `test: verify project story disclosure behavior`. Run `superpowers:verification-before-completion` before claiming completion.
 
 ## Coverage and material omissions
 
@@ -637,4 +638,19 @@ Record baseline failures before assigning them to this feature. Existing failure
 
 ## Execution record
 
-Planning completed on 2026-10-30. Production source was inspected but not changed for this plan. Implementation commands and proposed tests above have not been run. During execution, append actual results here, including copy-review status, baseline failures, screenshot paths, motion/accessibility observations, and any environments that could not be checked.
+Implemented inline on 2026-10-30 after the user requested execution and a rollback checkpoint.
+
+- **Rollback checkpoint:** `4c9b124` (`chore: checkpoint portfolio before behind-story implementation`). Captures the pre-feature source, required assets, and plans. Local `.gemini/`, generated `output/`, and Python caches were left outside the checkpoint. No push or deployment was performed.
+- **Baseline:** 32/32 focused unit tests passed before implementation. The new content test failed on missing story content; the three new integration cases failed on missing disclosure markup before implementation. Content and integration subsequently passed.
+- **Final focused units:** 37/37 passed across `projects.test.ts`, `project-detail.test.tsx`, and `project-filter.test.tsx`. The final run was repeated after resuming the interrupted session.
+- **New browser coverage:** 9/9 passed in Chromium using `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000`. Covers keyboard and touch, hidden closed content, finite pointer entrance, reduced motion, both desktop media positions, both themes at 320px with enlarged text, no-media projects, reopening/reset, and lightbox independence.
+- **Existing browser regression coverage:** The first three-file run passed 22/24 cases. One failed while creating a browser page; another missed an existing native comparison transition under load. Both failed cases passed when rerun alone (2/2), without changing comparison code or those tests. The initial combined run is not represented as green.
+- **Wider unit coverage:** 48/49 passed when the two detail style suites were included. The sole failure is the older shared-intro CSS source assertion at `tests/unit/style/project-detail-media-layout.test.ts:139`. Its test, `app/globals.css`, and the relevant filter CSS are unchanged from the checkpoint. Evaluating that assertion against checkpoint CSS also returns false. It was left intact rather than altered for this feature.
+- **Static verification:** Targeted ESLint, `npx tsc --noEmit`, and whitespace checks passed. The full repository suite and a production build were not run.
+- **Responsive correction:** The 320px/200%-root-font browser check exposed implicit grid columns expanding to minimum content width. Removing the new note still reproduced the expansion. Added `minmax(0, 1fr)` tracks and zero minimum widths at the owning detail grids; both theme reflow checks now pass. Desktop media geometry remains unchanged.
+- **Test harness correction:** The motion test resumes its deliberate Animations API pause before exercising real rapid close/reopen behavior. Native details may retain a paused descendant animation while its subtree is skipped; an artificial inspection pause must not be mistaken for user-visible stuck motion.
+- **Visual/motion evidence:** Inspected desktop/light and mobile/dark captures and the unfolding note. Screenshots exist at `/tmp/behind-story-closed.png`, `/tmp/behind-story-open.png`, `/tmp/behind-story-{light,dark}-{1440,390}.png`, and `/tmp/behind-story-frame-{0,65,130,260}.png`. These temporary artifacts are not committed. At 0/65/130/260ms, opacity was 0/0.68859/0.934096/1 and vertical offset was 8/2.49128/0.527233/0px. Switching reduced motion on during the sampled entrance immediately produced opacity 1, no animation, and no transform.
+- **Accessibility evidence:** Chromium exposes a focusable native disclosure with the project-specific name and expanded state. Keyboard opening is static and retains focus; closed headings are excluded from accessible queries. Forced-colors keyboard focus has a solid visible outline. Contrast against the measured composited paper is 17.20:1 for light body/labels, 7.93:1 for the light teaser, 15.13:1 for dark body/labels, and 9.72:1 for the dark teaser.
+- **Copy status:** All four projects use the source-grounded drafts from this plan. They remain proposed editorial wording for the author to refine; no personal anecdotes, outcomes, or user-test findings were invented.
+- **Limits:** Browser checks used Chromium; touch and reduced motion were emulated. VoiceOver, physical touch devices, native browser zoom, other browser engines, comparative prototypes, and visitor testing were not performed. The enlarged-root-font check does not claim native zoom coverage. No independent subagent review was used; execution remained inline as requested.
+- **Scope:** Other work appeared concurrently in the about-page source, its tests, and plan index. Those changes were not included in the behind-story feature commit. The existing dev server was reused and left running.

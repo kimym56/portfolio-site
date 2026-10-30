@@ -1,0 +1,89 @@
+.note {
+  margin-top: var(--rhythm-step);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--text);
+  box-shadow: 0 4px 0 -1px var(--surface-soft);
+}
+
+.summary {
+  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker { display: none; }
+.summary::marker { content: ""; }
+.summary::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.5rem -4px;
+  height: 4px;
+  background: var(--surface-soft);
+  pointer-events: none;
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.label { font-weight: 600; }
+.teaser { color: var(--text-muted); }
+.action { color: var(--text); font-size: 0.875rem; }
+.closeAction { display: none; }
+.note[open] .openAction { display: none; }
+.note[open] .closeAction { display: inline; }
+
+.body {
+  display: grid;
+  gap: var(--rhythm-step);
+  padding: var(--rhythm-step) 1rem;
+  border-top: 1px solid var(--border);
+  opacity: 1;
+  transform: none;
+  overflow-wrap: anywhere;
+}
+.body h4 { margin-bottom: 0.375rem; font-size: 0.875rem; }
+.body p { line-height: var(--rhythm-step); }
+
+@media (hover: hover) and (pointer: fine) {
+  .summary:hover .action { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .note[data-animate="true"][open] .body {
+    animation: storyEnter 260ms cubic-bezier(0.25, 1, 0.5, 1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .note[data-reduced-motion="false"] .summary::after {
+    transition: transform 140ms ease;
+  }
+  .note[data-reduced-motion="false"] .summary:hover::after {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes storyEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body { animation: none; transform: none; opacity: 1; }
+  .summary::after { transition: none; transform: none; }
+}
+
+@media (forced-colors: active) {
+  .note { background: Canvas; border-color: CanvasText; box-shadow: none; }
+  .summary::after { display: none; }
+}

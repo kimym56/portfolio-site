@@ -4,6 +4,17 @@ import path from "node:path";
 import { PROJECTS } from "@/lib/projects";
 
 describe("PROJECTS", () => {
+  it("provides complete behind-story drafts for the current projects", () => {
+    for (const project of PROJECTS) {
+      expect(project).toHaveProperty("behindStory");
+      const story = Reflect.get(project, "behindStory") as Record<string, unknown> | undefined;
+      for (const field of ["teaser", "constraint", "decision", "reflection"]) {
+        expect(typeof story?.[field]).toBe("string");
+        expect(String(story?.[field] ?? "").trim().length).toBeGreaterThan(20);
+      }
+    }
+  });
+
   it("uses the approved deck-aligned project set", () => {
     expect(PROJECTS.map((project) => project.id)).toEqual([
       "sellpath",

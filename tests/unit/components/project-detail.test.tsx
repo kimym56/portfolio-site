@@ -100,7 +100,43 @@ const projectWithMedia: ProjectItem = {
   },
 };
 
+const behindStoryFixture = {
+  teaser: "How customer context fits inside a live conversation.",
+  constraint: "Dense customer information needs a clear reading order.",
+  decision: "Keep the supporting explanation beside the relevant media.",
+  reflection: "The interaction should make the reasoning easier to read.",
+};
+
 describe("ProjectDetail", () => {
+it.each(["left", "right", "none"] as const)(
+  "places one project story in the first text block with %s media",
+  (side) => {
+    const project: ProjectItem = {
+      ...projectWithMedia,
+      behindStory: behindStoryFixture,
+      media: side === "none" ? undefined : projectWithMedia.media,
+      mediaStartSide: side === "none" ? undefined : side,
+    };
+    render(<ProjectDetail project={project} backLabel="Back"
+      visitLabel="Visit" onBack={vi.fn()} shouldReduceMotion />);
+    const note = screen.getByTestId("project-behind-story");
+    const rows = screen.getAllByTestId("project-detail-row");
+    expect(rows[0]).toContainElement(note);
+    expect(note.closest("figure")).toBeNull();
+    expect(note.parentElement).toContainElement(screen.getByText("Sellpath overview"));
+    expect(screen.getAllByTestId("project-behind-story")).toHaveLength(1);
+    expect(note).not.toHaveAttribute("open");
+    expect(note.querySelector("summary")).toHaveAccessibleName("Behind the project · Sellpath");
+    expect(note).toHaveAttribute("data-reduced-motion", "true");
+  },
+);
+
+it("omits the story invitation when no story is authored", () => {
+  render(<ProjectDetail project={projectWithMedia} backLabel="Back"
+    visitLabel="Visit" onBack={vi.fn()} />);
+  expect(screen.queryByTestId("project-behind-story")).not.toBeInTheDocument();
+});
+
   beforeEach(() => {
     mockIntersectionObservers.length = 0;
     vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);

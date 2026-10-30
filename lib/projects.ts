@@ -1,5 +1,12 @@
 import type { AboutTechStackItem, ProjectType } from "@/types/site";
 
+export interface ProjectBehindStoryContent {
+  teaser: string;
+  constraint: string;
+  decision: string;
+  reflection: string;
+}
+
 export interface ProjectDetailContent {
   summary: string;
   whatThisProjectIs: string;
@@ -72,6 +79,7 @@ export interface ProjectItem {
   media?: ProjectMediaItem[];
   mediaStartSide?: "left" | "right";
   detailSections?: ProjectDetailSection[];
+  behindStory?: ProjectBehindStoryContent;
   details: ProjectDetailContent;
 }
 
@@ -79,6 +87,12 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "sellpath",
     title: "Sellpath",
+    behindStory: {
+      teaser: "Making room for customer context while a conversation is still happening.",
+      constraint: "The Activity Modal brings customer context into an active sales conversation. Analytics, chat, calls, transcription, and reply suggestions share the same working environment, so the interface has to make dense information readable while updates continue to arrive.",
+      decision: "My frontend work focused on the Activity Modal and related workflow surfaces, including engagement and sentiment visualization, chat, and real-time communication. Responsive structure and state updates were part of the same problem: keeping useful context available during the conversation.",
+      reflection: "The central design tension is attention. Customer information has to be easy to consult without competing with the live exchange. That is the connection between the layout work and the WebSocket, WebRTC, and speech-to-text behavior described in this project.",
+    },
     role: "Frontend Engineer",
     description:
       "Contributed frontend work for an AI agent-based CRM and sales platform serving the U.S. market.",
@@ -137,6 +151,12 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "mimesis",
     title: "Mimesis",
+    behindStory: {
+      teaser: "Recreating a reference means deciding what its behavior should become on the web.",
+      constraint: "The references span page curls, expressive typography, and audio-driven particles. Each has its own interaction and rendering requirements, so translating their visual character into the browser involves more than reproducing a single animation timeline.",
+      decision: "I used R3F for the page-curl and wiper studies, browser audio analysis for the particle study, and Framer Motion for staggered text. The implementations also introduce ways to explore the behavior, including draggable corners and editable text with click-driven previews.",
+      reflection: "These studies connect visual fidelity with the capabilities of the platform. The audio example makes that relationship concrete: its particles respond to analyzed browser output rather than directly extracted YouTube audio. The reference guides the result, while browser behavior shapes the implementation.",
+    },
     role: "Design Engineer",
     description:
       "A creative coding project that recreates interactive UIs and extends them through web technologies.",
@@ -272,6 +292,12 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "dsskills",
     title: "DSSkills",
+    behindStory: {
+      teaser: "A generated component needs a workflow that makes the result easy to inspect.",
+      constraint: "The playground combines a component choice, agent-skill selection, and generated output. Users need enough context to choose the skills they want and enough visibility afterward to judge whether the generated component is useful for their design-system work.",
+      decision: "I connected skill descriptions and GitHub star counts with the selection flow, then paired generation with an instant preview, visible code, and persistent history. The workflow keeps selection, inspection, comparison, and reuse within the same environment.",
+      reflection: "The important connection is between generation and evaluation. A preview exposes the interface, code exposes the output, and history supports comparison. Together, those surfaces make the generated result something users can inspect and apply, rather than an answer they have to accept without context.",
+    },
     role: "Fullstack Engineer",
     description:
       "A playground for applying trending agent skills to design system components and previewing the generated output.",
@@ -331,6 +357,12 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "website",
     title: "Website",
+    behindStory: {
+      teaser: "The portfolio itself is a study in how much motion a clear story needs.",
+      constraint: "The site brings together an introduction, experience, project filtering, and detailed case studies. It needs to support quick scanning while leaving room for closer reading, with navigation and transitions that keep the relationship between those views clear.",
+      decision: "I focused on information hierarchy, compact project cards, editorial detail layouts, and reusable content structures. Motion supports orientation between views, while separating project copy from UI components makes the portfolio easier to update as the work changes.",
+      reflection: "The same balance appears throughout the site: enough detail to communicate the work, with a clear path through it. Keeping content and interaction concerns separate supports that balance, because the story can evolve without requiring a new interaction for every edit.",
+    },
     role: "Frontend Engineer",
     description:
       "A personal portfolio site focused on clear hierarchy, restrained motion, and project storytelling.",

@@ -1,0 +1,182 @@
+import { expect, test, type Page } from "@playwright/test";
+
+async function openProject(page: Page, title = "Sellpath") {
+  await page.goto("/projects");
+  if (title !== "Sellpath") {
+    await page.getByRole("button", { name: "Side Projects" }).click();
+  }
+  await page.getByTestId("project-card").getByRole("button", {
+    name: new RegExp(title, "i"),
+  }).click();
+  const note = page.getByTestId("project-behind-story");
+  const summary = note.locator("summary");
+  const body = page.getByTestId("project-behind-story-body");
+  await summary.scrollIntoViewIfNeeded();
+  await expect(note).toHaveCount(1);
+  await expect(summary).toHaveAccessibleName(`Behind the project · ${title}`);
+  // Settle existing page/row entrances without a fixed sleep.
+  await expect.poll(() => summary.evaluate((element) => {
+    for (let node: Element | null = element; node; node = node.parentElement) {
+      if (node.getAnimations().some((a) => a.playState === "running" || a.pending)) return false;
+    }
+    return true;
+  })).toBe(true);
+  return { note, summary, body };
+}
+
+test("keyboard opens immediately, preserves focus, and hides closed content", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const { note, summary, body } = await openProject(page);
+  await expect(body).toBeHidden();
+  await expect(note.getByRole("heading", { name: "Constraint" })).toHaveCount(0);
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  await expect(note).toHaveAttribute("open", "");
+  await expect(summary).toBeFocused();
+  await expect(body).toBeVisible();
+  await expect(body).toHaveCSS("animation-name", "none");
+  await expect(body).toHaveCSS("transform", "none");
+  await expect(summary).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Space");
+  await expect(note).not.toHaveAttribute("open");
+  await expect(body).toBeHidden();
+  await expect(summary).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(body).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(summary).not.toBeFocused();
+});
+
+test("pointer entrance is finite; rapid closing cancels it; reduced motion stays static", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const { note, summary, body } = await openProject(page);
+  // Capture the entrance as it starts, even on a slow test runner.
+  await body.evaluate((element) => {
+    element.addEventListener("animationstart", () => {
+      const animation = element.getAnimations()[0];
+      if (!animation) return;
+      animation.pause();
+      animation.currentTime = 65;
+    }, { once: true });
+  });
+  await summary.click();
+  await expect(body).toHaveCSS("animation-duration", "0.26s");
+  await expect(body).toHaveCSS("animation-timing-function", "cubic-bezier(0.25, 1, 0.5, 1)");
+  await expect.poll(() => body.evaluate((element) =>
+    element.getAnimations()[0]?.playState)).toBe("paused");
+  const frame = await body.evaluate((element) => ({
+    opacity: Number(getComputedStyle(element).opacity),
+    y: new DOMMatrixReadOnly(getComputedStyle(element).transform).m42,
+  }));
+  expect(frame.opacity).toBeGreaterThan(0);
+  expect(frame.opacity).toBeLessThan(1);
+  expect(frame.y).toBeGreaterThan(0);
+  expect(frame.y).toBeLessThan(8);
+  // Resume the inspection pause before testing real user interaction.
+  await body.evaluate((element) => element.getAnimations().forEach((animation) => animation.play()));
+  await summary.click();
+  await expect(note).not.toHaveAttribute("open");
+  await expect(body).toBeHidden();
+  await summary.click();
+  await expect(body).toBeVisible();
+  await expect.poll(() => body.evaluate((el) =>
+    el.getAnimations().every((a) => a.playState === "finished"))).toBe(true);
+  await expect(body).toHaveCSS("opacity", "1");
+  await expect(body).toHaveCSS("transform", "none");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(body).toHaveCSS("animation-name", "none");
+  await summary.click();
+  await summary.click();
+  await expect(body).toHaveCSS("animation-name", "none");
+  await expect(body).toHaveCSS("transform", "none");
+});
+
+for (const title of ["Sellpath", "Mimesis"]) {
+  test(`desktop media stays fixed with ${title} story open`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const { summary, body } = await openProject(page, title);
+    const row = page.getByTestId("project-detail-row").first();
+    const geometry = () => row.locator("figure").first().evaluate((element) => {
+      const r = element.getBoundingClientRect();
+      return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height };
+    });
+    const before = await geometry();
+    await summary.click();
+    await expect(body).toBeVisible();
+    const after = await geometry();
+    for (const key of ["x", "y", "width", "height"] as const) {
+      expect(after[key]).toBeCloseTo(before[key], 1);
+    }
+    await expect(row.locator("h3")).toBeVisible();
+  });
+}
+
+for (const theme of ["light", "dark"]) {
+  test(`${theme} theme reflows at 320px with enlarged text`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript((value) => localStorage.setItem("site_theme", value), theme);
+    const { summary, body } = await openProject(page);
+    await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+    await summary.click();
+    await expect(body).toBeVisible();
+    const measure = await body.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      return {
+        left: box.left, right: box.right, viewport: innerWidth,
+        clipped: element.scrollHeight > element.clientHeight + 1,
+        overflow: getComputedStyle(element).overflowY,
+      };
+    });
+    expect(measure.left).toBeGreaterThanOrEqual(0);
+    expect(measure.right).toBeLessThanOrEqual(measure.viewport);
+    expect(measure.clipped).toBe(false);
+    expect(measure.overflow).toBe("visible");
+    const target = await summary.boundingBox();
+    expect(target!.width).toBeGreaterThanOrEqual(44);
+    expect(target!.height).toBeGreaterThanOrEqual(44);
+    const imageTop = await page.getByTestId("project-detail-row").first()
+      .locator("figure").evaluate((el) => el.getBoundingClientRect().top);
+    const storyBottom = await body.evaluate((el) => el.getBoundingClientRect().bottom);
+    expect(imageTop).toBeGreaterThanOrEqual(storyBottom);
+    await page.screenshot({ path: test.info().outputPath(`story-${theme}-320.png`), fullPage: true });
+  });
+}
+
+test("no-media project opens and another project starts closed", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const { summary, body } = await openProject(page, "Website");
+  await summary.click();
+  await expect(body).toBeVisible();
+  await page.getByRole("button", { name: "Back to side projects" }).click();
+  await page.getByTestId("project-card").getByRole("button", { name: /dsskills/i }).click();
+  await expect(page.getByTestId("project-behind-story")).not.toHaveAttribute("open");
+  await page.getByRole("button", { name: "Back to side projects" }).click();
+  await page.getByTestId("project-card").getByRole("button", { name: /website/i }).click();
+  await expect(page.getByTestId("project-behind-story")).not.toHaveAttribute("open");
+});
+
+test("lightbox use preserves an open story", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const { note, summary } = await openProject(page);
+  await summary.click();
+  const image = page.getByRole("button", { name: /View larger image:/ }).first();
+  await image.click();
+  await expect(page.getByRole("dialog", { name: "Expanded project image" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Expanded project image" })).toHaveCount(0);
+  await expect(note).toHaveAttribute("open", "");
+  await expect(image).toBeFocused();
+});
+
+test.describe("touch disclosure", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test("opens and closes with a single tap each", async ({ page }) => {
+    const { summary, body } = await openProject(page);
+    await summary.tap();
+    await expect(body).toBeVisible();
+    await summary.tap();
+    await expect(body).toBeHidden();
+  });
+});

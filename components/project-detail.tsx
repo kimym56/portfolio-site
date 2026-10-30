@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { ProjectBehindStory } from "@/components/project-behind-story";
 import { ProjectImageLightbox } from "@/components/project-image-lightbox";
 import { createPortal } from "react-dom";
 import type {
@@ -552,6 +553,13 @@ export function ProjectDetail({
                 <div className={styles.detailCopy}>
                   <h3 className={styles.sectionTitle}>{section.title}</h3>
                   {renderSectionBody(section)}
+                  {index === 0 && project.behindStory ? (
+                    <ProjectBehindStory
+                      projectTitle={project.title}
+                      story={project.behindStory}
+                      shouldReduceMotion={shouldReduceMotion}
+                    />
+                  ) : null}
                 </div>
                 {mediaItem ? renderMedia(mediaItem, index) : null}
               </section>
@@ -576,6 +584,13 @@ export function ProjectDetail({
               <div className={styles.detailCopy}>
                 <h3 className={styles.sectionTitle}>{section.title}</h3>
                 {renderSectionBody(section)}
+                {index === 0 && project.behindStory ? (
+                  <ProjectBehindStory
+                    projectTitle={project.title}
+                    story={project.behindStory}
+                    shouldReduceMotion={shouldReduceMotion}
+                  />
+                ) : null}
               </div>
             </section>
           ))}
