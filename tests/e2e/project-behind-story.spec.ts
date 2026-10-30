@@ -57,7 +57,7 @@ test("clicking the visible mosaic reveals the story and retains a focused contro
   await mosaic.click({ position: { x: 8, y: 8 } });
   await expect(body).toBeVisible();
   await expect(summary).toBeFocused();
-  await expect(summary).toHaveAccessibleName("Hide Behind story");
+  await expect(summary).toHaveAccessibleName("Hide story");
   await summary.click();
   await expect(mosaic).toBeVisible();
 });

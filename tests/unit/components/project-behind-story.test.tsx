@@ -23,7 +23,7 @@ describe("ProjectBehindStory", () => {
   it("starts with a clickable mosaic and an explicit split-view button", () => {
     renderStory();
     expect(screen.getByRole("button", { name: "Reveal Behind story from mosaic" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Reveal Behind story" })).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("button", { name: "Reveal story" })).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByRole("button", { name: "Switch to split view" })).toBeInTheDocument();
     expect(screen.getByTestId("project-behind-story-body")).not.toBeVisible();
     expect(screen.getByText("The original project description.")).toBeVisible();
@@ -34,7 +34,7 @@ describe("ProjectBehindStory", () => {
     renderStory();
     await user.click(screen.getByRole("button", { name: "Reveal Behind story from mosaic" }));
     expect(screen.getByText(story.constraint)).toBeVisible();
-    const hide = screen.getByRole("button", { name: "Hide Behind story" });
+    const hide = screen.getByRole("button", { name: "Hide story" });
     expect(hide).toHaveFocus();
     expect(hide).toHaveAttribute("aria-expanded", "true");
     await user.click(hide);
@@ -45,7 +45,7 @@ describe("ProjectBehindStory", () => {
   it("switches between layered and split views without resetting the revealed story", async () => {
     const user = userEvent.setup();
     renderStory();
-    await user.click(screen.getByRole("button", { name: "Reveal Behind story" }));
+    await user.click(screen.getByRole("button", { name: "Reveal story" }));
     await user.click(screen.getByRole("button", { name: "Switch to split view" }));
     expect(screen.getByTestId("project-behind-story")).toHaveAttribute("data-story-layout", "split");
     expect(screen.getByText(story.constraint)).toBeVisible();
@@ -57,7 +57,7 @@ describe("ProjectBehindStory", () => {
 
   it("keeps keyboard activation static", () => {
     renderStory();
-    fireEvent.click(screen.getByRole("button", { name: "Reveal Behind story" }), { detail: 0 });
+    fireEvent.click(screen.getByRole("button", { name: "Reveal story" }), { detail: 0 });
     expect(screen.getByTestId("project-behind-story")).toHaveAttribute("data-animate", "false");
   });
 });

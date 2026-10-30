@@ -1,5 +1,6 @@
 "use client";
 
+import { Eye, EyeOff } from "lucide-react";
 import { useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import type { ProjectBehindStoryContent } from "@/lib/projects";
 import styles from "./project-behind-story.module.css";
@@ -41,6 +42,7 @@ export function ProjectBehindStory({
         <div className={styles.overview} data-testid="project-story-overview">{children}</div>
         <section className={styles.story} aria-label={`Behind story · ${projectTitle}`}>
           <div className={styles.controls}>
+            <span className={styles.label}>Behind story</span>
             <button
               type="button"
               className={styles.viewButton}
@@ -64,7 +66,8 @@ export function ProjectBehindStory({
               aria-controls={`${id}-body`}
               onClick={toggleStory}
             >
-              {revealed ? "Hide Behind story" : "Reveal Behind story"}
+              {revealed ? <EyeOff size={14} strokeWidth={1.5} aria-hidden="true" /> : <Eye size={14} strokeWidth={1.5} aria-hidden="true" />}
+              {revealed ? "Hide story" : "Reveal story"}
             </button>
             {!revealed ? (
               <button
