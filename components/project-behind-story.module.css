@@ -5,51 +5,8 @@
 .stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0;
+  gap: 1.5rem;
   align-items: start;
-  isolation: isolate;
-}
-
-.overview,
-.story {
-  position: relative;
-  padding: 1.5rem;
-  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
-  background: var(--surface);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 4%, transparent),
-    0 10px 24px -16px color-mix(in srgb, var(--text) 20%, transparent);
-  overflow-wrap: anywhere;
-}
-
-.overview {
-  margin-right: 1.25rem;
-  padding-bottom: 2.5rem;
-  background: color-mix(in srgb, var(--surface) 78%, var(--surface-soft));
-}
-
-.story {
-  z-index: 1;
-  margin-top: -1.25rem;
-  margin-left: 1.25rem;
-}
-
-@supports (backdrop-filter: blur(1px)) {
-  .story {
-    background: color-mix(in srgb, var(--surface) 84%, transparent);
-    backdrop-filter: blur(5px);
-  }
-}
-
-.note[data-story-layout="split"] .stage { gap: 1.5rem; }
-.note[data-story-layout="split"] .overview,
-.note[data-story-layout="split"] .story { margin: 0; }
-.note[data-story-layout="split"] .overview { padding-bottom: 1.5rem; }
-
-@media (max-width: 859px) {
-  .overview,
-  .story { padding: 1rem; }
-  .overview { margin-right: 0.75rem; padding-bottom: 2rem; }
-  .story { margin-left: 0.75rem; }
 }
 
 .controls {
@@ -153,14 +110,4 @@
 @keyframes storyEnter {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
-}
-
-@media (forced-colors: active) {
-  .overview,
-  .story {
-    border-color: CanvasText;
-    background: Canvas;
-    box-shadow: none;
-    backdrop-filter: none;
-  }
 }

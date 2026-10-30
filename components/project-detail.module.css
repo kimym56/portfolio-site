@@ -163,7 +163,6 @@
 }
 
 .detailRow {
-  box-shadow: inset 0 0.0625rem 0 color-mix(in srgb, var(--text) 12%, transparent);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;

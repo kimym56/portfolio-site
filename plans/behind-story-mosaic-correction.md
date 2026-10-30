@@ -51,3 +51,7 @@ Moved the split/layered toggle into the project header. It is centered on the fu
 ## Two horizontal paper layers — 2026-10-31
 
 At the user's request, added a material treatment to the existing overview and Behind story surfaces: square paper edges, a small horizontal offset, a 20px overlap confined to the overview's bottom padding, a translucent foreground with static backdrop diffusion, and restrained edge shadows. Split view removes the offsets and overlap. Existing typography, centered header toggle, Behind story label, mosaic, and eye/reveal control are retained. Opaque and forced-colors fallbacks are included. This is a CSS-only visual change; all 12 existing story browser checks passed, and light/dark desktop/mobile previews were inspected. Captures are `/tmp/behind-story-paper-{light,dark}-{1440,390}.png` and their `paper-split` counterparts.
+
+## Paper treatment removed — 2026-10-31
+
+Removed both paper surface treatments and the detail-row divider rules at the user's request. The original text, Behind story mosaic, centered eye/reveal control, and full-width-centered header toggle are retained. Desktop (1440px) and mobile (390px) browser checks confirm transparent, borderless surfaces without shadows or divider lines; reveal and view switching still work.
