@@ -39,19 +39,8 @@ export function ProjectBehindStory({
     >
       <div className={styles.stage} id={`${id}-stage`}>
         <div className={styles.overview} data-testid="project-story-overview">{children}</div>
-        <section className={styles.story} aria-label={`Behind the project · ${projectTitle}`}>
+        <section className={styles.story} aria-label={`Behind story · ${projectTitle}`}>
           <div className={styles.controls}>
-            <button
-              type="button"
-              ref={revealButtonRef}
-              className={styles.revealButton}
-              aria-label={revealed ? "Hide story" : "Reveal story"}
-              aria-expanded={revealed}
-              aria-controls={`${id}-body`}
-              onClick={toggleStory}
-            >
-              {revealed ? "Hide story" : "Reveal story"}
-            </button>
             <button
               type="button"
               className={styles.viewButton}
@@ -66,28 +55,40 @@ export function ProjectBehindStory({
             </button>
           </div>
 
-          {!revealed ? (
+          <div className={styles.revealArea}>
             <button
               type="button"
-              className={styles.mosaicButton}
-              aria-label="Reveal mosaic story"
+              ref={revealButtonRef}
+              className={styles.revealButton}
+              aria-expanded={revealed}
               aria-controls={`${id}-body`}
-              aria-expanded={false}
-              onClick={(event) => {
-                toggleStory(event);
-                revealButtonRef.current?.focus({ preventScroll: true });
-              }}
+              onClick={toggleStory}
             >
-              <span className={styles.mosaic} aria-hidden="true" data-testid="story-mosaic">
-                {story.constraint}
-              </span>
+              {revealed ? "Hide Behind story" : "Reveal Behind story"}
             </button>
-          ) : null}
+            {!revealed ? (
+              <button
+                type="button"
+                className={styles.mosaicButton}
+                aria-label="Reveal Behind story from mosaic"
+                aria-controls={`${id}-body`}
+                aria-expanded={false}
+                onClick={(event) => {
+                  toggleStory(event);
+                  revealButtonRef.current?.focus({ preventScroll: true });
+                }}
+              >
+                <span className={styles.mosaic} aria-hidden="true" data-testid="story-mosaic">
+                  {story.constraint}
+                </span>
+              </button>
+            ) : null}
 
-          <div className={styles.body} id={`${id}-body`} hidden={!revealed} data-testid="project-behind-story-body">
-            <p>{story.constraint}</p>
-            <p>{story.decision}</p>
-            <p>{story.reflection}</p>
+            <div className={styles.body} id={`${id}-body`} hidden={!revealed} data-testid="project-behind-story-body">
+              <p>{story.constraint}</p>
+              <p>{story.decision}</p>
+              <p>{story.reflection}</p>
+            </div>
           </div>
         </section>
       </div>

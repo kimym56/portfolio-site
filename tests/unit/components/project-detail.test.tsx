@@ -126,7 +126,7 @@ it.each(["left", "right", "none"] as const)(
     expect(note.parentElement).toContainElement(screen.getByText("Sellpath overview"));
     expect(screen.getAllByTestId("project-behind-story")).toHaveLength(1);
     expect(note).toHaveAttribute("data-revealed", "false");
-    expect(within(note).getByRole("button", { name: "Reveal mosaic story" })).toBeInTheDocument();
+    expect(within(note).getByRole("button", { name: "Reveal Behind story from mosaic" })).toBeInTheDocument();
     expect(within(note).getByRole("button", { name: "Switch to split view" })).toBeInTheDocument();
     expect(note).toHaveAttribute("data-reduced-motion", "true");
   },

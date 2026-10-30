@@ -13,7 +13,7 @@ async function openProject(page: Page, title = "Sellpath") {
   const body = page.getByTestId("project-behind-story-body");
   await summary.scrollIntoViewIfNeeded();
   await expect(note).toHaveCount(1);
-  await expect(note.getByRole("region", { name: `Behind the project · ${title}` })).toBeVisible();
+  await expect(note.getByRole("region", { name: `Behind story · ${title}` })).toBeVisible();
   await expect(note.getByRole("button", { name: "Switch to split view" })).toBeVisible();
   await expect(note.getByTestId("story-mosaic")).toBeVisible();
   // Settle existing page/row entrances without a fixed sleep.
@@ -50,14 +50,14 @@ test("keyboard opens immediately, preserves focus, and hides closed content", as
 
 test("clicking the visible mosaic reveals the story and retains a focused control", async ({ page }) => {
   const { note, summary, body } = await openProject(page);
-  const mosaic = note.getByRole("button", { name: "Reveal mosaic story" });
+  const mosaic = note.getByRole("button", { name: "Reveal Behind story from mosaic" });
   await expect(mosaic).toBeVisible();
   await expect(note.getByTestId("story-mosaic")).not.toHaveCSS("filter", "none");
   await expect(body).toBeHidden();
-  await mosaic.click();
+  await mosaic.click({ position: { x: 8, y: 8 } });
   await expect(body).toBeVisible();
   await expect(summary).toBeFocused();
-  await expect(summary).toHaveAccessibleName("Hide story");
+  await expect(summary).toHaveAccessibleName("Hide Behind story");
   await summary.click();
   await expect(mosaic).toBeVisible();
 });
@@ -72,7 +72,7 @@ for (const title of ["Sellpath", "Mimesis"]) {
     await expect(note).toHaveAttribute("data-story-layout", "split");
     await expect(body).toBeVisible();
     const overview = note.getByTestId("project-story-overview");
-    const paper = note.getByRole("region", { name: `Behind the project · ${title}` });
+    const paper = note.getByRole("region", { name: `Behind story · ${title}` });
     const boxes = await Promise.all([overview.boundingBox(), paper.boundingBox()]);
     expect(boxes[0]!.x + boxes[0]!.width).toBeLessThan(boxes[1]!.x);
     expect(Math.abs(boxes[0]!.y - boxes[1]!.y)).toBeLessThan(1);

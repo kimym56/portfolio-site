@@ -38,3 +38,7 @@ The original rollback checkpoint remains `4c9b124`. The first foldout implementa
 The user rejected the added interface chrome as inconsistent with the original content style. Removed the card background, border, shadow, top toolbar, decorative eyebrow, teaser, repeated project heading, paragraph subheadings, boxed controls, generated pixel blocks, and layout-only animations. Original headings and description spacing remain in their existing styles. Reveal/hide and split/layered controls are now small inline text buttons. Story paragraphs use the existing body typography and vertical rhythm.
 
 This simplification removes a net 103 production-code lines from the preceding correction. The updated story browser suite passes 12/12 cases, targeted ESLint and TypeScript pass, and the focused unit checks remain green. An inspected desktop screenshot is `/tmp/behind-story-inline.png`. The original broader verification and environment limitations above remain historical records; no new full-suite run is claimed.
+
+## Label and placement refinement
+
+Changed the visible actions to **Reveal Behind story** / **Hide Behind story**. The reveal control now overlays the center of the blurred text rather than sitting above it. The split-view control remains a quiet inline action above the preview. Desktop (1440px) and mobile (390px) measurements confirm zero horizontal/vertical offset between the reveal control center and mosaic center. Existing keyboard, focus, and narrow-screen behavior is retained.
