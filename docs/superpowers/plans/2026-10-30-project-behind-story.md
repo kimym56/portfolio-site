@@ -1,5 +1,7 @@
 # Project Behind Story Implementation Plan
 
+> **Current interaction:** The user subsequently rejected the plain foldout and requested the original mosaic and separate view button. The [mosaic correction](../../../plans/behind-story-mosaic-correction.md) records the implemented replacement. This plan and its original execution record remain as history.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Execution completed inline at the user’s request; see the execution record below.
 
 **Goal:** Give each current project a clearly labeled, accessible behind-story note that unfolds beneath its first detail text block with restrained vellum styling and motion.

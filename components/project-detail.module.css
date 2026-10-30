@@ -457,6 +457,19 @@
     order: 2;
   }
 
+  .detailRowWithMedia:has([data-story-layout="split"]) > .detailCopy,
+  .detailRowWithMedia:has([data-story-layout="split"]) > .mediaCard {
+    grid-column: 1 / -1;
+  }
+
+  .detailRowWithMedia:has([data-story-layout="split"]) > .detailCopy {
+    order: 1;
+  }
+
+  .detailRowWithMedia:has([data-story-layout="split"]) > .mediaCard {
+    order: 2;
+  }
+
   .detailRowWithMedia[data-media-side="right"] .mediaCard[data-media-orientation="portrait"] {
     justify-self: start;
   }

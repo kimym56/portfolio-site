@@ -9,11 +9,13 @@ async function openProject(page: Page, title = "Sellpath") {
     name: new RegExp(title, "i"),
   }).click();
   const note = page.getByTestId("project-behind-story");
-  const summary = note.locator("summary");
+  const summary = note.locator('button[aria-controls$="-body"]').first();
   const body = page.getByTestId("project-behind-story-body");
   await summary.scrollIntoViewIfNeeded();
   await expect(note).toHaveCount(1);
-  await expect(summary).toHaveAccessibleName(`Behind the project · ${title}`);
+  await expect(note.getByRole("heading", { name: `Behind the project · ${title}` })).toBeVisible();
+  await expect(note.getByRole("button", { name: "Switch to split view" })).toBeVisible();
+  await expect(note.getByTestId("story-mosaic")).toBeVisible();
   // Settle existing page/row entrances without a fixed sleep.
   await expect.poll(() => summary.evaluate((element) => {
     for (let node: Element | null = element; node; node = node.parentElement) {
@@ -31,14 +33,14 @@ test("keyboard opens immediately, preserves focus, and hides closed content", as
   await expect(note.getByRole("heading", { name: "Constraint" })).toHaveCount(0);
   await summary.focus();
   await page.keyboard.press("Enter");
-  await expect(note).toHaveAttribute("open", "");
+  await expect(note).toHaveAttribute("data-revealed", "true");
   await expect(summary).toBeFocused();
   await expect(body).toBeVisible();
   await expect(body).toHaveCSS("animation-name", "none");
   await expect(body).toHaveCSS("transform", "none");
   await expect(summary).toHaveCSS("outline-style", "solid");
   await page.keyboard.press("Space");
-  await expect(note).not.toHaveAttribute("open");
+  await expect(note).toHaveAttribute("data-revealed", "false");
   await expect(body).toBeHidden();
   await expect(summary).toBeFocused();
   await page.keyboard.press("Space");
@@ -46,6 +48,45 @@ test("keyboard opens immediately, preserves focus, and hides closed content", as
   await page.keyboard.press("Tab");
   await expect(summary).not.toBeFocused();
 });
+
+test("clicking the visible mosaic reveals the story and retains a focused control", async ({ page }) => {
+  const { note, summary, body } = await openProject(page);
+  const mosaic = note.getByRole("button", { name: "Reveal mosaic story" });
+  await expect(mosaic).toBeVisible();
+  expect(await note.getByTestId("story-mosaic").locator("span").count()).toBeGreaterThan(20);
+  await expect(body).toBeHidden();
+  await mosaic.click();
+  await expect(body).toBeVisible();
+  await expect(summary).toBeFocused();
+  await expect(summary).toHaveAccessibleName("Hide story");
+  await summary.click();
+  await expect(mosaic).toBeVisible();
+});
+
+for (const title of ["Sellpath", "Mimesis"]) {
+  test(`split-view button separates the two texts for ${title} and returns to layered view`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const { note, summary, body } = await openProject(page, title);
+    await summary.click();
+    await note.getByRole("button", { name: "Switch to split view" }).click();
+    await expect(note).toHaveAttribute("data-story-layout", "split");
+    await expect(body).toBeVisible();
+    const overview = note.getByTestId("project-story-overview");
+    const paper = note.getByRole("region", { name: `Behind the project · ${title}` });
+    const boxes = await Promise.all([overview.boundingBox(), paper.boundingBox()]);
+    expect(boxes[0]!.x + boxes[0]!.width).toBeLessThan(boxes[1]!.x);
+    expect(Math.abs(boxes[0]!.y - boxes[1]!.y)).toBeLessThan(1);
+    const image = await page.getByTestId("project-detail-row").first().locator("figure").boundingBox();
+    expect(image!.y).toBeGreaterThanOrEqual(Math.max(boxes[0]!.y + boxes[0]!.height, boxes[1]!.y + boxes[1]!.height));
+    const layered = note.getByRole("button", { name: "Switch to layered view" });
+    await layered.click();
+    await expect(note).toHaveAttribute("data-story-layout", "layered");
+    await expect(body).toBeVisible();
+    await expect(overview).toHaveCount(1);
+    await expect(note.getByRole("button", { name: "Switch to split view" })).toBeFocused();
+  });
+}
 
 test("pointer entrance is finite; rapid closing cancels it; reduced motion stays static", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -75,7 +116,7 @@ test("pointer entrance is finite; rapid closing cancels it; reduced motion stays
   // Resume the inspection pause before testing real user interaction.
   await body.evaluate((element) => element.getAnimations().forEach((animation) => animation.play()));
   await summary.click();
-  await expect(note).not.toHaveAttribute("open");
+  await expect(note).toHaveAttribute("data-revealed", "false");
   await expect(body).toBeHidden();
   await summary.click();
   await expect(body).toBeVisible();
@@ -140,8 +181,21 @@ for (const theme of ["light", "dark"]) {
       .locator("figure").evaluate((el) => el.getBoundingClientRect().top);
     const storyBottom = await body.evaluate((el) => el.getBoundingClientRect().bottom);
     expect(imageTop).toBeGreaterThanOrEqual(storyBottom);
+    await noteInViewport(page);
+    await page.getByRole("button", { name: "Switch to split view" }).click();
+    await expect(body).toBeVisible();
+    await noteInViewport(page);
     await page.screenshot({ path: test.info().outputPath(`story-${theme}-320.png`), fullPage: true });
   });
+}
+
+async function noteInViewport(page: Page) {
+  const note = page.getByTestId("project-behind-story");
+  for (const control of await note.getByRole("button").all()) {
+    const box = await control.boundingBox();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+  }
 }
 
 test("no-media project opens and another project starts closed", async ({ page }) => {
@@ -151,10 +205,10 @@ test("no-media project opens and another project starts closed", async ({ page }
   await expect(body).toBeVisible();
   await page.getByRole("button", { name: "Back to side projects" }).click();
   await page.getByTestId("project-card").getByRole("button", { name: /dsskills/i }).click();
-  await expect(page.getByTestId("project-behind-story")).not.toHaveAttribute("open");
+  await expect(page.getByTestId("project-behind-story")).toHaveAttribute("data-revealed", "false");
   await page.getByRole("button", { name: "Back to side projects" }).click();
   await page.getByTestId("project-card").getByRole("button", { name: /website/i }).click();
-  await expect(page.getByTestId("project-behind-story")).not.toHaveAttribute("open");
+  await expect(page.getByTestId("project-behind-story")).toHaveAttribute("data-revealed", "false");
 });
 
 test("lightbox use preserves an open story", async ({ page }) => {
@@ -166,7 +220,7 @@ test("lightbox use preserves an open story", async ({ page }) => {
   await expect(page.getByRole("dialog", { name: "Expanded project image" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: "Expanded project image" })).toHaveCount(0);
-  await expect(note).toHaveAttribute("open", "");
+  await expect(note).toHaveAttribute("data-revealed", "true");
   await expect(image).toBeFocused();
 });
 

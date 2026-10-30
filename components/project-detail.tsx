@@ -551,15 +551,21 @@ export function ProjectDetail({
                 data-testid="project-detail-row"
               >
                 <div className={styles.detailCopy}>
-                  <h3 className={styles.sectionTitle}>{section.title}</h3>
-                  {renderSectionBody(section)}
                   {index === 0 && project.behindStory ? (
                     <ProjectBehindStory
                       projectTitle={project.title}
                       story={project.behindStory}
                       shouldReduceMotion={shouldReduceMotion}
-                    />
-                  ) : null}
+                    >
+                      <h3 className={styles.sectionTitle}>{section.title}</h3>
+                      {renderSectionBody(section)}
+                    </ProjectBehindStory>
+                  ) : (
+                    <>
+                      <h3 className={styles.sectionTitle}>{section.title}</h3>
+                      {renderSectionBody(section)}
+                    </>
+                  )}
                 </div>
                 {mediaItem ? renderMedia(mediaItem, index) : null}
               </section>
@@ -582,15 +588,21 @@ export function ProjectDetail({
               data-testid="project-detail-row"
             >
               <div className={styles.detailCopy}>
-                <h3 className={styles.sectionTitle}>{section.title}</h3>
-                {renderSectionBody(section)}
                 {index === 0 && project.behindStory ? (
                   <ProjectBehindStory
                     projectTitle={project.title}
                     story={project.behindStory}
                     shouldReduceMotion={shouldReduceMotion}
-                  />
-                ) : null}
+                  >
+                    <h3 className={styles.sectionTitle}>{section.title}</h3>
+                    {renderSectionBody(section)}
+                  </ProjectBehindStory>
+                ) : (
+                  <>
+                    <h3 className={styles.sectionTitle}>{section.title}</h3>
+                    {renderSectionBody(section)}
+                  </>
+                )}
               </div>
             </section>
           ))}
