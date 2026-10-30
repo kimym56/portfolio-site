@@ -47,3 +47,7 @@ Changed the visible actions to **Reveal Behind story** / **Hide Behind story**. 
 ## Header toggle placement — 2026-10-31
 
 Moved the split/layered toggle into the project header. It is centered on the full project content width, independent of the title and visit-link widths. On narrow screens it remains centered within the existing stacked header. The Behind story label and eye/reveal overlay remain with the mosaic. Measured center offsets at 1440px, 1024px, and 390px were 0, 0, and 0.008px. All 12 story browser checks and the final 29 story/detail unit checks passed; an existing lightbox focus assertion failed once in the loaded parallel unit run and passed on the sequential rerun. Targeted lint and TypeScript passed.
+
+## Two horizontal paper layers — 2026-10-31
+
+At the user's request, added a material treatment to the existing overview and Behind story surfaces: square paper edges, a small horizontal offset, a 20px overlap confined to the overview's bottom padding, a translucent foreground with static backdrop diffusion, and restrained edge shadows. Split view removes the offsets and overlap. Existing typography, centered header toggle, Behind story label, mosaic, and eye/reveal control are retained. Opaque and forced-colors fallbacks are included. This is a CSS-only visual change; all 12 existing story browser checks passed, and light/dark desktop/mobile previews were inspected. Captures are `/tmp/behind-story-paper-{light,dark}-{1440,390}.png` and their `paper-split` counterparts.
