@@ -55,3 +55,7 @@ At the user's request, added a material treatment to the existing overview and B
 ## Paper treatment removed — 2026-10-31
 
 Removed both paper surface treatments and the detail-row divider rules at the user's request. The original text, Behind story mosaic, centered eye/reveal control, and full-width-centered header toggle are retained. Desktop (1440px) and mobile (390px) browser checks confirm transparent, borderless surfaces without shadows or divider lines; reveal and view switching still work.
+
+## Clarification: retain paper, remove only dividers — 2026-10-31
+
+The user clarified that both paper layers should remain. Restored the exact paper styling from `0debf85` while keeping the detail-row divider removed. Desktop/mobile checks confirm both paper surfaces, absent divider rules, working reveal, and working split/layered switching. Current preview: `/tmp/behind-story-paper-no-divider.png`.
