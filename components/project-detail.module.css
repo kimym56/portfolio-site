@@ -66,6 +66,7 @@
 }
 
 .headerTop {
+  position: relative;
   align-items: flex-start;
   display: flex;
   gap: 1.5rem;
@@ -117,6 +118,29 @@
 .visitLink:active {
   color: var(--text);
   transform: translateX(0.125rem);
+}
+
+.viewToggle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  align-self: flex-start;
+  min-width: 44px;
+  min-height: 3rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.viewToggle:hover { color: var(--text); }
+.viewToggle:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
 }
 
 .summaryBlock {
@@ -550,6 +574,11 @@
 }
 
 @media (max-width: 860px) {
+  .viewToggle {
+    position: static;
+    transform: none;
+    align-self: center;
+  }
   .headerTop {
     flex-direction: column;
   }

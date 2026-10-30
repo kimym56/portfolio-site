@@ -15,7 +15,7 @@ This correction supersedes the interaction chosen in the [initial implementation
 
 ## Ownership
 
-`ProjectBehindStory` owns the reveal and view state. It receives the original description as children, so the same description moves between arrangements without duplication. `ProjectDetail` continues to own the media and row placement. Its CSS responds to the split state at the desktop breakpoint to place media below both text columns.
+`ProjectDetail` owns view state and the header view toggle; `ProjectBehindStory` owns reveal state and receives the selected layout as a prop. It receives the original description as children, so the same description moves between arrangements without duplication. `ProjectDetail` continues to own the media and row placement. Its CSS responds to the split state at the desktop breakpoint to place media below both text columns.
 
 The mosaic is a three-line preview of the actual story text with a static CSS blur. This decorative preview is excluded from assistive technology. The actual story paragraphs remain hidden until revealed and become selectable text after revealing. This is a presentation effect for public content, not a privacy mechanism.
 
@@ -42,3 +42,8 @@ This simplification removes a net 103 production-code lines from the preceding c
 ## Label and placement refinement
 
 Changed the visible actions to **Reveal Behind story** / **Hide Behind story**. The reveal control now overlays the center of the blurred text rather than sitting above it. The split-view control remains a quiet inline action above the preview. Desktop (1440px) and mobile (390px) measurements confirm zero horizontal/vertical offset between the reveal control center and mosaic center. Existing keyboard, focus, and narrow-screen behavior is retained.
+
+
+## Header toggle placement — 2026-10-31
+
+Moved the split/layered toggle into the project header. It is centered on the full project content width, independent of the title and visit-link widths. On narrow screens it remains centered within the existing stacked header. The Behind story label and eye/reveal overlay remain with the mosaic. Measured center offsets at 1440px, 1024px, and 390px were 0, 0, and 0.008px. All 12 story browser checks and the final 29 story/detail unit checks passed; an existing lightbox focus assertion failed once in the loaded parallel unit run and passed on the sequential rerun. Targeted lint and TypeScript passed.

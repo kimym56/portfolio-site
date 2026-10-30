@@ -56,6 +56,7 @@ export function ProjectDetail({
     null,
   );
   const [expandedImage, setExpandedImage] = useState<ProjectStandaloneImage | null>(null);
+  const [splitStory, setSplitStory] = useState(false);
   const closeLightbox = useCallback(() => setExpandedImage(null), []);
   const resolvedActiveComparisonIndex = shouldReduceMotion
     ? null
@@ -498,6 +499,17 @@ export function ProjectDetail({
             </p>
           </div>
 
+          {project.behindStory ? (
+            <button
+              type="button"
+              className={styles.viewToggle}
+              aria-label={splitStory ? "Switch to layered view" : "Switch to split view"}
+              onClick={() => setSplitStory((current) => !current)}
+            >
+              {splitStory ? "Layered view" : "Split view"}
+            </button>
+          ) : null}
+
           <a
             href={project.url}
             className={styles.visitLink}
@@ -555,6 +567,7 @@ export function ProjectDetail({
                     <ProjectBehindStory
                       projectTitle={project.title}
                       story={project.behindStory}
+                      split={splitStory}
                       shouldReduceMotion={shouldReduceMotion}
                     >
                       <h3 className={styles.sectionTitle}>{section.title}</h3>
@@ -592,6 +605,7 @@ export function ProjectDetail({
                   <ProjectBehindStory
                     projectTitle={project.title}
                     story={project.behindStory}
+                    split={splitStory}
                     shouldReduceMotion={shouldReduceMotion}
                   >
                     <h3 className={styles.sectionTitle}>{section.title}</h3>

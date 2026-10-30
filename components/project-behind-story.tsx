@@ -9,6 +9,7 @@ interface ProjectBehindStoryProps {
   projectTitle: string;
   story: ProjectBehindStoryContent;
   children: ReactNode;
+  split?: boolean;
   shouldReduceMotion?: boolean;
 }
 
@@ -16,12 +17,12 @@ export function ProjectBehindStory({
   projectTitle,
   story,
   children,
+  split = false,
   shouldReduceMotion = false,
 }: ProjectBehindStoryProps) {
   const id = useId();
   const revealButtonRef = useRef<HTMLButtonElement>(null);
   const [revealed, setRevealed] = useState(false);
-  const [split, setSplit] = useState(false);
   const [animateEntry, setAnimateEntry] = useState(false);
 
   function toggleStory(event: MouseEvent<HTMLButtonElement>) {
@@ -43,18 +44,6 @@ export function ProjectBehindStory({
         <section className={styles.story} aria-label={`Behind story · ${projectTitle}`}>
           <div className={styles.controls}>
             <span className={styles.label}>Behind story</span>
-            <button
-              type="button"
-              className={styles.viewButton}
-              aria-label={split ? "Switch to layered view" : "Switch to split view"}
-              aria-controls={`${id}-stage`}
-              onClick={() => {
-                setAnimateEntry(false);
-                setSplit((current) => !current);
-              }}
-            >
-              {split ? "Layered view" : "Split view"}
-            </button>
           </div>
 
           <div className={styles.revealArea}>

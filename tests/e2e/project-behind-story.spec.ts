@@ -14,7 +14,7 @@ async function openProject(page: Page, title = "Sellpath") {
   await summary.scrollIntoViewIfNeeded();
   await expect(note).toHaveCount(1);
   await expect(note.getByRole("region", { name: `Behind story · ${title}` })).toBeVisible();
-  await expect(note.getByRole("button", { name: "Switch to split view" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Switch to split view" })).toBeVisible();
   await expect(note.getByTestId("story-mosaic")).toBeVisible();
   // Settle existing page/row entrances without a fixed sleep.
   await expect.poll(() => summary.evaluate((element) => {
@@ -68,7 +68,7 @@ for (const title of ["Sellpath", "Mimesis"]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const { note, summary, body } = await openProject(page, title);
     await summary.click();
-    await note.getByRole("button", { name: "Switch to split view" }).click();
+    await page.getByRole("button", { name: "Switch to split view" }).click();
     await expect(note).toHaveAttribute("data-story-layout", "split");
     await expect(body).toBeVisible();
     const overview = note.getByTestId("project-story-overview");
@@ -78,12 +78,12 @@ for (const title of ["Sellpath", "Mimesis"]) {
     expect(Math.abs(boxes[0]!.y - boxes[1]!.y)).toBeLessThan(1);
     const image = await page.getByTestId("project-detail-row").first().locator("figure").boundingBox();
     expect(image!.y).toBeGreaterThanOrEqual(Math.max(boxes[0]!.y + boxes[0]!.height, boxes[1]!.y + boxes[1]!.height));
-    const layered = note.getByRole("button", { name: "Switch to layered view" });
+    const layered = page.getByRole("button", { name: "Switch to layered view" });
     await layered.click();
     await expect(note).toHaveAttribute("data-story-layout", "layered");
     await expect(body).toBeVisible();
     await expect(overview).toHaveCount(1);
-    await expect(note.getByRole("button", { name: "Switch to split view" })).toBeFocused();
+    await expect(page.getByRole("button", { name: "Switch to split view" })).toBeFocused();
   });
 }
 

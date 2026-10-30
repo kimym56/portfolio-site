@@ -10,21 +10,24 @@ const story = {
   reflection: "Context should support the active conversation.",
 };
 
-function renderStory() {
-  return render(
-    <ProjectBehindStory projectTitle="Sellpath" story={story}>
+function storyView(split = false) {
+  return (
+    <ProjectBehindStory projectTitle="Sellpath" story={story} split={split}>
       <h3>Project overview</h3>
       <p>The original project description.</p>
-    </ProjectBehindStory>,
+    </ProjectBehindStory>
   );
 }
 
+function renderStory() {
+  return render(storyView());
+}
+
 describe("ProjectBehindStory", () => {
-  it("starts with a clickable mosaic and an explicit split-view button", () => {
+  it("starts with a clickable mosaic and a reveal control", () => {
     renderStory();
     expect(screen.getByRole("button", { name: "Reveal Behind story from mosaic" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Reveal story" })).toHaveAttribute("aria-expanded", "false");
-    expect(screen.getByRole("button", { name: "Switch to split view" })).toBeInTheDocument();
     expect(screen.getByTestId("project-behind-story-body")).not.toBeVisible();
     expect(screen.getByText("The original project description.")).toBeVisible();
   });
@@ -44,13 +47,13 @@ describe("ProjectBehindStory", () => {
 
   it("switches between layered and split views without resetting the revealed story", async () => {
     const user = userEvent.setup();
-    renderStory();
+    const { rerender } = renderStory();
     await user.click(screen.getByRole("button", { name: "Reveal story" }));
-    await user.click(screen.getByRole("button", { name: "Switch to split view" }));
+    rerender(storyView(true));
     expect(screen.getByTestId("project-behind-story")).toHaveAttribute("data-story-layout", "split");
     expect(screen.getByText(story.constraint)).toBeVisible();
     expect(screen.getAllByText("The original project description.")).toHaveLength(1);
-    await user.click(screen.getByRole("button", { name: "Switch to layered view" }));
+    rerender(storyView(false));
     expect(screen.getByTestId("project-behind-story")).toHaveAttribute("data-story-layout", "layered");
     expect(screen.getByText(story.constraint)).toBeVisible();
   });
