@@ -7,7 +7,7 @@ describe("hero image scale", () => {
     const cssPath = path.join(process.cwd(), "components", "hero-split.module.css");
     const cssContent = fs.readFileSync(cssPath, "utf8");
 
-    expect(cssContent).toMatch(/\.media\s*\{[\s\S]*grid-column:\s*8\s*\/\s*span\s*5;/);
+    expect(cssContent).toMatch(/\.visual\s*\{[\s\S]*grid-column:\s*8\s*\/\s*span\s*5;/);
     expect(cssContent).toMatch(/\.media\s*\{[\s\S]*align-self:\s*center;/);
     expect(cssContent).toMatch(
       /\.media\s*\{[\s\S]*height:\s*clamp\(26rem,\s*42vw,\s*32rem\);/,

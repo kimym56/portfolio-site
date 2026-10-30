@@ -1,14 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test("about page renders heading and summary content", async ({ page }) => {
+test("about page renders heading and chapter content", async ({ page }) => {
   await page.goto("/about");
 
   await expect(page.getByRole("heading", { name: "About Me" })).toBeVisible();
   await expect(page.getByText("YongMin Kim, based in Seoul, South Korea.")).toBeVisible();
   await expect(
-    page.getByText(
-      "I’m a developer interested in UX and HCI, and I care about building products that are both useful and intuitive.",
-    ),
+    page.getByRole("button", { name: "Show photo: Yonsei University" }),
   ).toBeVisible();
 });
 

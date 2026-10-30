@@ -1,0 +1,1391 @@
+{
+  "entry0": {
+    "active": "true",
+    "instant": "false",
+    "source": {
+      "opacity": 1,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)"
+    },
+    "svg": {
+      "opacity": 0,
+      "transform": "matrix(1, 0, 0, 1, 0, 2)"
+    },
+    "animations": [
+      {
+        "property": "opacity",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 80,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 0,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 0,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 0,
+        "delay": 100,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      }
+    ]
+  },
+  "entry20": {
+    "active": "true",
+    "instant": "false",
+    "source": {
+      "opacity": 0.156486,
+      "transform": "matrix(1, 0, 0, 1, 0, -1.19982)"
+    },
+    "svg": {
+      "opacity": 0.59991,
+      "transform": "matrix(1, 0, 0, 1, 0, 0.954668)"
+    },
+    "animations": [
+      {
+        "property": "opacity",
+        "time": 20,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 80,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 20,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 20,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 20,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 20,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 20,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 20,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 20,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 20,
+        "delay": 100,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      }
+    ]
+  },
+  "entry40": {
+    "active": "true",
+    "instant": "false",
+    "source": {
+      "opacity": 0.0221754,
+      "transform": "matrix(1, 0, 0, 1, 0, -1.72534)"
+    },
+    "svg": {
+      "opacity": 0.86267,
+      "transform": "matrix(1, 0, 0, 1, 0, 0.389993)"
+    },
+    "animations": [
+      {
+        "property": "opacity",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 80,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 40,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 40,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 40,
+        "delay": 100,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      }
+    ]
+  },
+  "entry60": {
+    "active": "true",
+    "instant": "false",
+    "source": {
+      "opacity": 0.00172865,
+      "transform": "matrix(1, 0, 0, 1, 0, -1.90168)"
+    },
+    "svg": {
+      "opacity": 0.950841,
+      "transform": "matrix(1, 0, 0, 1, 0, 0.164144)"
+    },
+    "animations": [
+      {
+        "property": "opacity",
+        "time": 60,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 80,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 60,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 60,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 60,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 60,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 60,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 60,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 60,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 60,
+        "delay": 100,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      }
+    ]
+  },
+  "entry80": {
+    "active": "true",
+    "instant": "false",
+    "source": {
+      "opacity": 0,
+      "transform": "matrix(1, 0, 0, 1, 0, -1.9665)"
+    },
+    "svg": {
+      "opacity": 0.983249,
+      "transform": "matrix(1, 0, 0, 1, 0, 0.0694614)"
+    },
+    "animations": [
+      {
+        "property": "transform",
+        "time": 80,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 80,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 80,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 80,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 80,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 80,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 80,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 80,
+        "delay": 100,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      }
+    ]
+  },
+  "entry120": {
+    "active": "true",
+    "instant": "false",
+    "source": {
+      "opacity": 0,
+      "transform": "matrix(1, 0, 0, 1, 0, -1.99836)"
+    },
+    "svg": {
+      "opacity": 0.999181,
+      "transform": "matrix(1, 0, 0, 1, 0, 0.0094225)"
+    },
+    "animations": [
+      {
+        "property": "transform",
+        "time": 120,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 120,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 120,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 120,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 120,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 120,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 120,
+        "delay": 100,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      }
+    ]
+  },
+  "entry220": {
+    "active": "true",
+    "instant": "false",
+    "source": {
+      "opacity": 0,
+      "transform": "matrix(1, 0, 0, 1, 0, -2)"
+    },
+    "svg": {
+      "opacity": 1,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)"
+    },
+    "animations": [
+      {
+        "property": "opacity",
+        "time": 220,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 220,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      }
+    ]
+  },
+  "entry340": {
+    "active": "true",
+    "instant": "false",
+    "source": {
+      "opacity": 0,
+      "transform": "matrix(1, 0, 0, 1, 0, -2)"
+    },
+    "svg": {
+      "opacity": 1,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)"
+    },
+    "animations": []
+  },
+  "exit0": {
+    "active": "false",
+    "instant": "false",
+    "source": {
+      "opacity": 0,
+      "transform": "matrix(1, 0, 0, 1, 0, -2)"
+    },
+    "svg": {
+      "opacity": 1,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)"
+    },
+    "animations": [
+      {
+        "property": "opacity",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 100,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      }
+    ]
+  },
+  "exit40": {
+    "active": "false",
+    "instant": "false",
+    "source": {
+      "opacity": 0.86267,
+      "transform": "matrix(1, 0, 0, 1, 0, -0.274661)"
+    },
+    "svg": {
+      "opacity": 0.0491593,
+      "transform": "matrix(1, 0, 0, 1, 0, 1.72534)"
+    },
+    "animations": [
+      {
+        "property": "opacity",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 100,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 40,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      }
+    ]
+  },
+  "exit100": {
+    "active": "false",
+    "instant": "false",
+    "source": {
+      "opacity": 0.995289,
+      "transform": "matrix(1, 0, 0, 1, 0, -0.0094225)"
+    },
+    "svg": {
+      "opacity": 0,
+      "transform": "matrix(1, 0, 0, 1, 0, 1.99058)"
+    },
+    "animations": [
+      {
+        "property": "opacity",
+        "time": 100,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 100,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 100,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 100,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 100,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 100,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 100,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 100,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      }
+    ]
+  },
+  "exit190": {
+    "active": "false",
+    "instant": "false",
+    "source": {
+      "opacity": 1,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)"
+    },
+    "svg": {
+      "opacity": 0,
+      "transform": "matrix(1, 0, 0, 1, 0, 2)"
+    },
+    "animations": []
+  },
+  "reversalBefore": {
+    "active": "true",
+    "instant": "false",
+    "source": {
+      "opacity": 0.00172865,
+      "transform": "matrix(1, 0, 0, 1, 0, -1.90168)"
+    },
+    "svg": {
+      "opacity": 0.950841,
+      "transform": "matrix(1, 0, 0, 1, 0, 0.164144)"
+    },
+    "animations": [
+      {
+        "property": "opacity",
+        "time": 60,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 80,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 60,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 60,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 150,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 60,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 60,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 60,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 60,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 60,
+        "delay": 160,
+        "direction": "normal",
+        "duration": 180,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 60,
+        "delay": 100,
+        "direction": "normal",
+        "duration": 120,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      }
+    ]
+  },
+  "reversalStart": {
+    "active": "false",
+    "instant": "false",
+    "source": {
+      "opacity": 0.00172865,
+      "transform": "matrix(1, 0, 0, 1, 0, -1.90168)"
+    },
+    "svg": {
+      "opacity": 0.950841,
+      "transform": "matrix(1, 0, 0, 1, 0, 0.164144)"
+    },
+    "animations": [
+      {
+        "property": "opacity",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 149.7407030319473,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 142.62611185077657,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 95.08407456718439,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 137.68917517626136,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "opacity",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 96.28840692718124,
+        "easing": "ease",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      },
+      {
+        "property": "transform",
+        "time": 0,
+        "delay": 0,
+        "direction": "normal",
+        "duration": 165.22701021151363,
+        "easing": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "endDelay": 0,
+        "fill": "backwards",
+        "iterationStart": 0,
+        "iterations": 1
+      }
+    ]
+  },
+  "reversalEnd": {
+    "active": "false",
+    "instant": "false",
+    "source": {
+      "opacity": 1,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)"
+    },
+    "svg": {
+      "opacity": 0,
+      "transform": "matrix(1, 0, 0, 1, 0, 2)"
+    },
+    "animations": []
+  },
+  "keyboard": {
+    "active": "true",
+    "instant": "true",
+    "source": {
+      "opacity": 0,
+      "transform": "none"
+    },
+    "svg": {
+      "opacity": 1,
+      "transform": "none"
+    },
+    "animations": []
+  },
+  "escape": {
+    "active": "false",
+    "instant": "true",
+    "source": {
+      "opacity": 1,
+      "transform": "none"
+    },
+    "svg": {
+      "opacity": 0,
+      "transform": "none"
+    },
+    "animations": []
+  },
+  "reduced": {
+    "active": "true",
+    "instant": "true",
+    "source": {
+      "opacity": 0,
+      "transform": "none"
+    },
+    "svg": {
+      "opacity": 1,
+      "transform": "none"
+    },
+    "animations": []
+  },
+  "liveReduced": {
+    "active": "true",
+    "instant": "true",
+    "source": {
+      "opacity": 0,
+      "transform": "none"
+    },
+    "svg": {
+      "opacity": 1,
+      "transform": "none"
+    },
+    "animations": []
+  },
+  "touch390": "passed",
+  "touch320": "passed"
+}

@@ -8,6 +8,7 @@ export interface NavCopy {
 }
 
 export interface HomeCopy {
+  rolePrefix: string;
   roles: string[];
   profileImages: string[];
   name: string;
@@ -23,11 +24,26 @@ export interface AboutTechStackItem {
   proficiency: AboutTechStackProficiency;
 }
 
+export interface AboutPhoto {
+  image: string;
+  imageAlt: string;
+  imageNote: string;
+}
+
 export interface AboutCopy {
   title: string;
   subtitle: string;
   techStack: AboutTechStackItem[];
   paragraphs: string[];
+  chapters: (AboutPhoto & {
+    id: string;
+    year: string;
+    date: string;
+    label: string;
+    title: string;
+    theme: string;
+    beats: { parts: { text: string; skills?: string[]; photo?: true | AboutPhoto }[] }[];
+  })[];
 }
 
 export interface ProjectsCopy {

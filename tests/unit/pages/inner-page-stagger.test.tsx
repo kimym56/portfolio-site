@@ -7,7 +7,7 @@ import { ProjectsPageContent } from "@/components/projects-page-content";
 
 describe("inner page stagger sequence", () => {
   it("marks the About page reveal order explicitly", () => {
-    const { container } = render(<AboutPageContent />);
+    render(<AboutPageContent />);
 
     expect(screen.getByRole("heading", { name: "About Me" })).toHaveClass(
       "page-stagger",
@@ -17,13 +17,9 @@ describe("inner page stagger sequence", () => {
       "page-stagger",
       "page-stagger-1",
     );
-    expect(container.querySelector(".about-paragraphs")).toHaveClass(
+    expect(screen.getByRole("region", { name: "My story" })).toHaveClass(
       "page-stagger",
       "page-stagger-2",
-    );
-    expect(screen.getByRole("group", { name: "Tech stack" })).toHaveClass(
-      "page-stagger",
-      "page-stagger-3",
     );
   });
 
@@ -38,7 +34,7 @@ describe("inner page stagger sequence", () => {
       screen.getByText("Selected work and side projects with direct links to live products."),
     ).toHaveClass("page-stagger", "page-stagger-1");
     expect(
-      screen.getByRole("link", { name: "View portfolio slides" }),
+      screen.getByRole("link", { name: "View as slides" }),
     ).toHaveClass("page-stagger", "page-stagger-1");
     expect(container.querySelector(".page-reveal-body")).toHaveClass(
       "page-stagger",

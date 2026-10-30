@@ -17,7 +17,7 @@ describe("hero grid alignment", () => {
     expect(heroRuleMatch?.[1]).not.toMatch(/width:\s*100%;/);
     expect(heroRuleMatch?.[1]).not.toMatch(/padding:\s*0(?:\s*;|\s*$)/);
     expect(cssContent).toMatch(/\.copy\s*\{[\s\S]*grid-column:\s*1\s*\/\s*span\s*5;/);
-    expect(cssContent).toMatch(/\.media\s*\{[\s\S]*grid-column:\s*8\s*\/\s*span\s*5;/);
+    expect(cssContent).toMatch(/\.visual\s*\{[\s\S]*grid-column:\s*8\s*\/\s*span\s*5;/);
     expect(cssContent).not.toMatch(/width:\s*72%;/);
     expect(cssContent).toMatch(/@media \(max-width:\s*64rem\)/);
     expect(cssContent).toMatch(/@media \(max-width:\s*48rem\)/);

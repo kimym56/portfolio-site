@@ -1,11 +1,11 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 function distanceToGrid(value: number, step: number) {
   const mod = ((value % step) + step) % step;
   return Math.min(mod, step - mod);
 }
 
-async function measure(page: Parameters<typeof test>[0]["page"], selector: string) {
+async function measure(page: Page, selector: string) {
   return page.locator(selector).first().evaluate((node) => {
     const rect = node.getBoundingClientRect();
     return {
@@ -28,7 +28,7 @@ function expectNear(value: number, expected: number, tolerance: number, label: s
     .toBeLessThanOrEqual(tolerance);
 }
 
-async function settlePage(page: Parameters<typeof test>[0]["page"]) {
+async function settlePage(page: Page) {
   await page.waitForLoadState("networkidle");
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -36,7 +36,7 @@ async function settlePage(page: Parameters<typeof test>[0]["page"]) {
 }
 
 test.describe("inner pages vertical grid", () => {
-  test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  test.use({ viewport: { width: 1440, height: 900 }, contextOptions: { reducedMotion: "reduce" } });
 
   test("about, projects, and contact snap key elements to the overlay rhythm", async ({
     page,
@@ -52,7 +52,7 @@ test.describe("inner pages vertical grid", () => {
     const aboutCard = await measure(page, ".about-card");
     const aboutTitle = await measure(page, ".about-card > .page-title");
     const aboutSubtitle = await measure(page, ".about-card > .page-subtitle");
-    const aboutChip = await measure(page, ".about-chip");
+    const aboutChip = await measure(page, '[aria-label="Tech stack"] li');
     const aboutFooter = await measure(page, "footer");
     const viewportHeight = page.viewportSize()?.height ?? 0;
 
@@ -60,11 +60,12 @@ test.describe("inner pages vertical grid", () => {
     expectOnGrid(aboutCard.top, step, "about card top");
     expectOnGrid(aboutTitle.top, step, "about title top");
     expectOnGrid(aboutTitle.height, step, "about title height");
-    expectOnGrid(aboutSubtitle.top, step, "about subtitle top");
+    expectOnGrid(aboutSubtitle.top, step / 2, "about subtitle top");
+    expectNear(aboutSubtitle.top - aboutTitle.bottom, step / 2, 0.75, "about intro gap");
     expectOnGrid(aboutSubtitle.height, step, "about subtitle height");
-    expectOnGrid(aboutChip.height, step, "about chip height");
+    expect(aboutChip.height).toBeGreaterThan(0);
     expectOnGrid(aboutFooter.height, step, "about footer height");
-    expectNear(aboutFooter.bottom, viewportHeight, 1, "about footer bottom");
+    expect(aboutFooter.bottom).toBeGreaterThanOrEqual(viewportHeight - 1);
 
     await page.goto("/projects");
     await settlePage(page);
@@ -112,7 +113,7 @@ test.describe("inner pages vertical grid", () => {
     expectOnGrid(contactHeader.height, step, "contact header height");
     expectOnGrid(contactCard.top, step, "contact card top");
     expectOnGrid(contactTitle.height, step, "contact title height");
-    expectOnGrid(contactLink.top, step, "contact link top");
+    expectOnGrid(contactLink.top, step / 2, "contact link top");
     expectOnGrid(contactLink.height, step, "contact link height");
     expectOnGrid(contactFooter.height, step, "contact footer height");
     expectNear(contactFooter.bottom, viewportHeight, 1, "contact footer bottom");

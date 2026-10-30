@@ -2,10 +2,35 @@
   align-items: start;
   display: inline-grid;
   min-height: 1lh;
-  vertical-align: top;
+  vertical-align: baseline;
 }
 
 .role {
   display: block;
   grid-area: 1 / 1;
+  transform-style: preserve-3d;
+}
+
+.sizer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.word {
+  display: inline-block;
+  transform-style: preserve-3d;
+  white-space: nowrap;
+}
+
+.charSlot {
+  display: inline-block;
+  perspective: 6em;
+}
+
+.char {
+  backface-visibility: hidden;
+  display: inline-block;
+  transform-origin: 50% 50% -0.3em;
+  -webkit-backface-visibility: hidden;
+  -webkit-transform-origin: 50% 50% -0.3em;
 }

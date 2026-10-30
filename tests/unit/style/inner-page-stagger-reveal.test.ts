@@ -8,14 +8,14 @@ describe("inner page stagger reveal styles", () => {
     const cssContent = fs.readFileSync(cssPath, "utf8");
 
     expect(cssContent).toMatch(
-      /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{[\s\S]*\.page-stagger\s*\{[\s\S]*opacity:\s*0;[\s\S]*transform:\s*translateY\(10px\);[\s\S]*animation:\s*0\.6s\s+ease\s+both\s+pageStaggerEnter;[\s\S]*animation-delay:\s*calc\(var\(--page-stagger-step\)\s*\*\s*0\.12s\);/,
+      /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{[\s\S]*\.page-stagger\s*\{[\s\S]*opacity:\s*0;[\s\S]*transform:\s*translateY\((?:10px|0\.625rem)\);[\s\S]*animation:\s*0\.6s\s+ease\s+both\s+pageStaggerEnter;[\s\S]*animation-delay:\s*calc\(var\(--page-stagger-step\)\s*\*\s*0\.12s\);/,
     );
     expect(cssContent).toMatch(/\.page-stagger-0\s*\{[\s\S]*--page-stagger-step:\s*0;/);
     expect(cssContent).toMatch(/\.page-stagger-1\s*\{[\s\S]*--page-stagger-step:\s*1;/);
     expect(cssContent).toMatch(/\.page-stagger-2\s*\{[\s\S]*--page-stagger-step:\s*2;/);
     expect(cssContent).toMatch(/\.page-stagger-3\s*\{[\s\S]*--page-stagger-step:\s*3;/);
     expect(cssContent).toMatch(
-      /@keyframes\s+pageStaggerEnter\s*\{[\s\S]*opacity:\s*0;[\s\S]*transform:\s*translateY\(10px\);[\s\S]*opacity:\s*1;[\s\S]*transform:\s*none;/,
+      /@keyframes\s+pageStaggerEnter\s*\{[\s\S]*opacity:\s*0;[\s\S]*transform:\s*translateY\((?:10px|0\.625rem)\);[\s\S]*opacity:\s*1;[\s\S]*transform:\s*none;/,
     );
   });
 

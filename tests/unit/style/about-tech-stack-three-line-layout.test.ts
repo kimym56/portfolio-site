@@ -19,7 +19,7 @@ describe("about tech stack category rows", () => {
     const rowRuleBody = getRuleBody(cssContent, ".about-tech-stack-row");
 
     expect(stackRuleBody).toMatch(/display:\s*grid;/);
-    expect(stackRuleBody).toMatch(/gap:\s*0\.46rem;/);
+    expect(stackRuleBody).toMatch(/gap:\s*0\.5rem;/);
     expect(rowRuleBody).toMatch(/display:\s*flex;/);
     expect(rowRuleBody).toMatch(/flex-wrap:\s*wrap;/);
     expect(rowRuleBody).toMatch(/list-style:\s*none;/);

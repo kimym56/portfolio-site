@@ -37,6 +37,7 @@ export function GridOverlayToggle() {
     <button
       aria-label="Toggle grid overlay"
       aria-pressed={isVisible}
+      data-dev-feature=""
       className={styles.button}
       title="Toggle grid overlay"
       type="button"

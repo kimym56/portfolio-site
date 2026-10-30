@@ -1,0 +1,1044 @@
+{
+  "schemaVersion": 1,
+  "width": 224,
+  "height": 126,
+  "source": {
+    "kind": "atlas",
+    "sha256": "319f67ac3070ec1f18f53b2e84de3c33bbe86a915d2a4da2dbd97d19d8db30ad",
+    "width": 1672,
+    "height": 941,
+    "rows": 8,
+    "columns": 9
+  },
+  "faceCenter": {
+    "x": 0.49107142857142855,
+    "y": 0.4444444444444444
+  },
+  "sampledBackgroundRgb": [
+    234,
+    235,
+    234
+  ],
+  "coordinateMeaning": "Qualitative visual ordinal estimates, not physical angles or calibrated angular distances",
+  "canonical": {
+    "center": "center",
+    "up": "up",
+    "upper-right": "upper-right",
+    "right": "right",
+    "lower-right": "lower-right",
+    "down": "down",
+    "lower-left": "lower-left",
+    "left": "left",
+    "upper-left": "upper-left"
+  },
+  "frames": [
+    {
+      "id": "upper-left",
+      "src": "/frames/character-atlas/upper-left.webp",
+      "sourceRow": 1,
+      "sourceColumn": 1,
+      "sourceBox": [
+        0,
+        0,
+        186,
+        118
+      ],
+      "yaw": -1,
+      "pitch": -0.65
+    },
+    {
+      "id": "r1c2",
+      "src": "/frames/character-atlas/r1c2.webp",
+      "sourceRow": 1,
+      "sourceColumn": 2,
+      "sourceBox": [
+        186,
+        0,
+        372,
+        118
+      ],
+      "yaw": -0.8,
+      "pitch": -0.65
+    },
+    {
+      "id": "r1c3",
+      "src": "/frames/character-atlas/r1c3.webp",
+      "sourceRow": 1,
+      "sourceColumn": 3,
+      "sourceBox": [
+        372,
+        0,
+        557,
+        118
+      ],
+      "yaw": -0.45,
+      "pitch": -0.65
+    },
+    {
+      "id": "r1c4",
+      "src": "/frames/character-atlas/r1c4.webp",
+      "sourceRow": 1,
+      "sourceColumn": 4,
+      "sourceBox": [
+        557,
+        0,
+        743,
+        118
+      ],
+      "yaw": -0.15,
+      "pitch": -0.65
+    },
+    {
+      "id": "up",
+      "src": "/frames/character-atlas/up.webp",
+      "sourceRow": 1,
+      "sourceColumn": 5,
+      "sourceBox": [
+        743,
+        0,
+        929,
+        118
+      ],
+      "yaw": 0,
+      "pitch": -0.65
+    },
+    {
+      "id": "r1c6",
+      "src": "/frames/character-atlas/r1c6.webp",
+      "sourceRow": 1,
+      "sourceColumn": 6,
+      "sourceBox": [
+        929,
+        0,
+        1115,
+        118
+      ],
+      "yaw": 0.2,
+      "pitch": -0.65
+    },
+    {
+      "id": "r1c7",
+      "src": "/frames/character-atlas/r1c7.webp",
+      "sourceRow": 1,
+      "sourceColumn": 7,
+      "sourceBox": [
+        1115,
+        0,
+        1300,
+        118
+      ],
+      "yaw": 0.55,
+      "pitch": -0.65
+    },
+    {
+      "id": "r1c8",
+      "src": "/frames/character-atlas/r1c8.webp",
+      "sourceRow": 1,
+      "sourceColumn": 8,
+      "sourceBox": [
+        1300,
+        0,
+        1486,
+        118
+      ],
+      "yaw": 0.8,
+      "pitch": -0.65
+    },
+    {
+      "id": "upper-right",
+      "src": "/frames/character-atlas/upper-right.webp",
+      "sourceRow": 1,
+      "sourceColumn": 9,
+      "sourceBox": [
+        1486,
+        0,
+        1672,
+        118
+      ],
+      "yaw": 0.85,
+      "pitch": -0.65
+    },
+    {
+      "id": "r2c1",
+      "src": "/frames/character-atlas/r2c1.webp",
+      "sourceRow": 2,
+      "sourceColumn": 1,
+      "sourceBox": [
+        0,
+        118,
+        186,
+        234
+      ],
+      "yaw": -1,
+      "pitch": -0.4
+    },
+    {
+      "id": "r2c2",
+      "src": "/frames/character-atlas/r2c2.webp",
+      "sourceRow": 2,
+      "sourceColumn": 2,
+      "sourceBox": [
+        186,
+        118,
+        372,
+        234
+      ],
+      "yaw": -0.8,
+      "pitch": -0.4
+    },
+    {
+      "id": "r2c3",
+      "src": "/frames/character-atlas/r2c3.webp",
+      "sourceRow": 2,
+      "sourceColumn": 3,
+      "sourceBox": [
+        372,
+        118,
+        557,
+        234
+      ],
+      "yaw": -0.45,
+      "pitch": -0.4
+    },
+    {
+      "id": "r2c4",
+      "src": "/frames/character-atlas/r2c4.webp",
+      "sourceRow": 2,
+      "sourceColumn": 4,
+      "sourceBox": [
+        557,
+        118,
+        743,
+        234
+      ],
+      "yaw": -0.15,
+      "pitch": -0.4
+    },
+    {
+      "id": "r2c5",
+      "src": "/frames/character-atlas/r2c5.webp",
+      "sourceRow": 2,
+      "sourceColumn": 5,
+      "sourceBox": [
+        743,
+        118,
+        929,
+        234
+      ],
+      "yaw": 0,
+      "pitch": -0.4
+    },
+    {
+      "id": "r2c6",
+      "src": "/frames/character-atlas/r2c6.webp",
+      "sourceRow": 2,
+      "sourceColumn": 6,
+      "sourceBox": [
+        929,
+        118,
+        1115,
+        234
+      ],
+      "yaw": 0.2,
+      "pitch": -0.4
+    },
+    {
+      "id": "r2c7",
+      "src": "/frames/character-atlas/r2c7.webp",
+      "sourceRow": 2,
+      "sourceColumn": 7,
+      "sourceBox": [
+        1115,
+        118,
+        1300,
+        234
+      ],
+      "yaw": 0.55,
+      "pitch": -0.4
+    },
+    {
+      "id": "r2c8",
+      "src": "/frames/character-atlas/r2c8.webp",
+      "sourceRow": 2,
+      "sourceColumn": 8,
+      "sourceBox": [
+        1300,
+        118,
+        1486,
+        234
+      ],
+      "yaw": 0.8,
+      "pitch": -0.4
+    },
+    {
+      "id": "r2c9",
+      "src": "/frames/character-atlas/r2c9.webp",
+      "sourceRow": 2,
+      "sourceColumn": 9,
+      "sourceBox": [
+        1486,
+        118,
+        1672,
+        234
+      ],
+      "yaw": 0.85,
+      "pitch": -0.4
+    },
+    {
+      "id": "r3c1",
+      "src": "/frames/character-atlas/r3c1.webp",
+      "sourceRow": 3,
+      "sourceColumn": 1,
+      "sourceBox": [
+        0,
+        234,
+        186,
+        350
+      ],
+      "yaw": -1,
+      "pitch": -0.2
+    },
+    {
+      "id": "r3c2",
+      "src": "/frames/character-atlas/r3c2.webp",
+      "sourceRow": 3,
+      "sourceColumn": 2,
+      "sourceBox": [
+        186,
+        234,
+        372,
+        350
+      ],
+      "yaw": -0.8,
+      "pitch": -0.2
+    },
+    {
+      "id": "r3c3",
+      "src": "/frames/character-atlas/r3c3.webp",
+      "sourceRow": 3,
+      "sourceColumn": 3,
+      "sourceBox": [
+        372,
+        234,
+        557,
+        350
+      ],
+      "yaw": -0.45,
+      "pitch": -0.2
+    },
+    {
+      "id": "r3c4",
+      "src": "/frames/character-atlas/r3c4.webp",
+      "sourceRow": 3,
+      "sourceColumn": 4,
+      "sourceBox": [
+        557,
+        234,
+        743,
+        350
+      ],
+      "yaw": -0.15,
+      "pitch": -0.2
+    },
+    {
+      "id": "r3c5",
+      "src": "/frames/character-atlas/r3c5.webp",
+      "sourceRow": 3,
+      "sourceColumn": 5,
+      "sourceBox": [
+        743,
+        234,
+        929,
+        350
+      ],
+      "yaw": 0,
+      "pitch": -0.2
+    },
+    {
+      "id": "r3c6",
+      "src": "/frames/character-atlas/r3c6.webp",
+      "sourceRow": 3,
+      "sourceColumn": 6,
+      "sourceBox": [
+        929,
+        234,
+        1115,
+        350
+      ],
+      "yaw": 0.2,
+      "pitch": -0.2
+    },
+    {
+      "id": "r3c7",
+      "src": "/frames/character-atlas/r3c7.webp",
+      "sourceRow": 3,
+      "sourceColumn": 7,
+      "sourceBox": [
+        1115,
+        234,
+        1300,
+        350
+      ],
+      "yaw": 0.55,
+      "pitch": -0.2
+    },
+    {
+      "id": "r3c8",
+      "src": "/frames/character-atlas/r3c8.webp",
+      "sourceRow": 3,
+      "sourceColumn": 8,
+      "sourceBox": [
+        1300,
+        234,
+        1486,
+        350
+      ],
+      "yaw": 0.8,
+      "pitch": -0.2
+    },
+    {
+      "id": "r3c9",
+      "src": "/frames/character-atlas/r3c9.webp",
+      "sourceRow": 3,
+      "sourceColumn": 9,
+      "sourceBox": [
+        1486,
+        234,
+        1672,
+        350
+      ],
+      "yaw": 0.85,
+      "pitch": -0.2
+    },
+    {
+      "id": "left",
+      "src": "/frames/character-atlas/left.webp",
+      "sourceRow": 4,
+      "sourceColumn": 1,
+      "sourceBox": [
+        0,
+        350,
+        186,
+        467
+      ],
+      "yaw": -1,
+      "pitch": 0
+    },
+    {
+      "id": "r4c2",
+      "src": "/frames/character-atlas/r4c2.webp",
+      "sourceRow": 4,
+      "sourceColumn": 2,
+      "sourceBox": [
+        186,
+        350,
+        372,
+        467
+      ],
+      "yaw": -0.8,
+      "pitch": 0
+    },
+    {
+      "id": "r4c3",
+      "src": "/frames/character-atlas/r4c3.webp",
+      "sourceRow": 4,
+      "sourceColumn": 3,
+      "sourceBox": [
+        372,
+        350,
+        557,
+        467
+      ],
+      "yaw": -0.45,
+      "pitch": 0
+    },
+    {
+      "id": "r4c4",
+      "src": "/frames/character-atlas/r4c4.webp",
+      "sourceRow": 4,
+      "sourceColumn": 4,
+      "sourceBox": [
+        557,
+        350,
+        743,
+        467
+      ],
+      "yaw": -0.15,
+      "pitch": 0
+    },
+    {
+      "id": "center",
+      "src": "/frames/character-atlas/center.webp",
+      "sourceRow": 4,
+      "sourceColumn": 5,
+      "sourceBox": [
+        743,
+        350,
+        929,
+        467
+      ],
+      "yaw": 0,
+      "pitch": 0
+    },
+    {
+      "id": "r4c6",
+      "src": "/frames/character-atlas/r4c6.webp",
+      "sourceRow": 4,
+      "sourceColumn": 6,
+      "sourceBox": [
+        929,
+        350,
+        1115,
+        467
+      ],
+      "yaw": 0.2,
+      "pitch": 0
+    },
+    {
+      "id": "r4c7",
+      "src": "/frames/character-atlas/r4c7.webp",
+      "sourceRow": 4,
+      "sourceColumn": 7,
+      "sourceBox": [
+        1115,
+        350,
+        1300,
+        467
+      ],
+      "yaw": 0.55,
+      "pitch": 0
+    },
+    {
+      "id": "r4c8",
+      "src": "/frames/character-atlas/r4c8.webp",
+      "sourceRow": 4,
+      "sourceColumn": 8,
+      "sourceBox": [
+        1300,
+        350,
+        1486,
+        467
+      ],
+      "yaw": 0.8,
+      "pitch": 0
+    },
+    {
+      "id": "right",
+      "src": "/frames/character-atlas/right.webp",
+      "sourceRow": 4,
+      "sourceColumn": 9,
+      "sourceBox": [
+        1486,
+        350,
+        1672,
+        467
+      ],
+      "yaw": 0.85,
+      "pitch": 0
+    },
+    {
+      "id": "r5c1",
+      "src": "/frames/character-atlas/r5c1.webp",
+      "sourceRow": 5,
+      "sourceColumn": 1,
+      "sourceBox": [
+        0,
+        467,
+        186,
+        584
+      ],
+      "yaw": -1,
+      "pitch": 0.2
+    },
+    {
+      "id": "r5c2",
+      "src": "/frames/character-atlas/r5c2.webp",
+      "sourceRow": 5,
+      "sourceColumn": 2,
+      "sourceBox": [
+        186,
+        467,
+        372,
+        584
+      ],
+      "yaw": -0.8,
+      "pitch": 0.2
+    },
+    {
+      "id": "r5c3",
+      "src": "/frames/character-atlas/r5c3.webp",
+      "sourceRow": 5,
+      "sourceColumn": 3,
+      "sourceBox": [
+        372,
+        467,
+        557,
+        584
+      ],
+      "yaw": -0.45,
+      "pitch": 0.2
+    },
+    {
+      "id": "r5c4",
+      "src": "/frames/character-atlas/r5c4.webp",
+      "sourceRow": 5,
+      "sourceColumn": 4,
+      "sourceBox": [
+        557,
+        467,
+        743,
+        584
+      ],
+      "yaw": -0.15,
+      "pitch": 0.2
+    },
+    {
+      "id": "r5c5",
+      "src": "/frames/character-atlas/r5c5.webp",
+      "sourceRow": 5,
+      "sourceColumn": 5,
+      "sourceBox": [
+        743,
+        467,
+        929,
+        584
+      ],
+      "yaw": 0,
+      "pitch": 0.2
+    },
+    {
+      "id": "r5c6",
+      "src": "/frames/character-atlas/r5c6.webp",
+      "sourceRow": 5,
+      "sourceColumn": 6,
+      "sourceBox": [
+        929,
+        467,
+        1115,
+        584
+      ],
+      "yaw": 0.2,
+      "pitch": 0.2
+    },
+    {
+      "id": "r5c7",
+      "src": "/frames/character-atlas/r5c7.webp",
+      "sourceRow": 5,
+      "sourceColumn": 7,
+      "sourceBox": [
+        1115,
+        467,
+        1300,
+        584
+      ],
+      "yaw": 0.55,
+      "pitch": 0.2
+    },
+    {
+      "id": "r5c8",
+      "src": "/frames/character-atlas/r5c8.webp",
+      "sourceRow": 5,
+      "sourceColumn": 8,
+      "sourceBox": [
+        1300,
+        467,
+        1486,
+        584
+      ],
+      "yaw": 0.8,
+      "pitch": 0.2
+    },
+    {
+      "id": "r5c9",
+      "src": "/frames/character-atlas/r5c9.webp",
+      "sourceRow": 5,
+      "sourceColumn": 9,
+      "sourceBox": [
+        1486,
+        467,
+        1672,
+        584
+      ],
+      "yaw": 0.85,
+      "pitch": 0.2
+    },
+    {
+      "id": "r6c1",
+      "src": "/frames/character-atlas/r6c1.webp",
+      "sourceRow": 6,
+      "sourceColumn": 1,
+      "sourceBox": [
+        0,
+        584,
+        186,
+        701
+      ],
+      "yaw": -1,
+      "pitch": 0.45
+    },
+    {
+      "id": "r6c2",
+      "src": "/frames/character-atlas/r6c2.webp",
+      "sourceRow": 6,
+      "sourceColumn": 2,
+      "sourceBox": [
+        186,
+        584,
+        372,
+        701
+      ],
+      "yaw": -0.8,
+      "pitch": 0.45
+    },
+    {
+      "id": "r6c3",
+      "src": "/frames/character-atlas/r6c3.webp",
+      "sourceRow": 6,
+      "sourceColumn": 3,
+      "sourceBox": [
+        372,
+        584,
+        557,
+        701
+      ],
+      "yaw": -0.45,
+      "pitch": 0.45
+    },
+    {
+      "id": "r6c4",
+      "src": "/frames/character-atlas/r6c4.webp",
+      "sourceRow": 6,
+      "sourceColumn": 4,
+      "sourceBox": [
+        557,
+        584,
+        743,
+        701
+      ],
+      "yaw": -0.15,
+      "pitch": 0.45
+    },
+    {
+      "id": "r6c5",
+      "src": "/frames/character-atlas/r6c5.webp",
+      "sourceRow": 6,
+      "sourceColumn": 5,
+      "sourceBox": [
+        743,
+        584,
+        929,
+        701
+      ],
+      "yaw": 0,
+      "pitch": 0.45
+    },
+    {
+      "id": "r6c6",
+      "src": "/frames/character-atlas/r6c6.webp",
+      "sourceRow": 6,
+      "sourceColumn": 6,
+      "sourceBox": [
+        929,
+        584,
+        1115,
+        701
+      ],
+      "yaw": 0.2,
+      "pitch": 0.45
+    },
+    {
+      "id": "r6c7",
+      "src": "/frames/character-atlas/r6c7.webp",
+      "sourceRow": 6,
+      "sourceColumn": 7,
+      "sourceBox": [
+        1115,
+        584,
+        1300,
+        701
+      ],
+      "yaw": 0.55,
+      "pitch": 0.45
+    },
+    {
+      "id": "r6c8",
+      "src": "/frames/character-atlas/r6c8.webp",
+      "sourceRow": 6,
+      "sourceColumn": 8,
+      "sourceBox": [
+        1300,
+        584,
+        1486,
+        701
+      ],
+      "yaw": 0.8,
+      "pitch": 0.45
+    },
+    {
+      "id": "r6c9",
+      "src": "/frames/character-atlas/r6c9.webp",
+      "sourceRow": 6,
+      "sourceColumn": 9,
+      "sourceBox": [
+        1486,
+        584,
+        1672,
+        701
+      ],
+      "yaw": 0.85,
+      "pitch": 0.45
+    },
+    {
+      "id": "r7c1",
+      "src": "/frames/character-atlas/r7c1.webp",
+      "sourceRow": 7,
+      "sourceColumn": 1,
+      "sourceBox": [
+        0,
+        701,
+        186,
+        817
+      ],
+      "yaw": -1,
+      "pitch": 0.75
+    },
+    {
+      "id": "r7c2",
+      "src": "/frames/character-atlas/r7c2.webp",
+      "sourceRow": 7,
+      "sourceColumn": 2,
+      "sourceBox": [
+        186,
+        701,
+        372,
+        817
+      ],
+      "yaw": -0.8,
+      "pitch": 0.75
+    },
+    {
+      "id": "r7c3",
+      "src": "/frames/character-atlas/r7c3.webp",
+      "sourceRow": 7,
+      "sourceColumn": 3,
+      "sourceBox": [
+        372,
+        701,
+        557,
+        817
+      ],
+      "yaw": -0.45,
+      "pitch": 0.75
+    },
+    {
+      "id": "r7c4",
+      "src": "/frames/character-atlas/r7c4.webp",
+      "sourceRow": 7,
+      "sourceColumn": 4,
+      "sourceBox": [
+        557,
+        701,
+        743,
+        817
+      ],
+      "yaw": -0.15,
+      "pitch": 0.75
+    },
+    {
+      "id": "r7c5",
+      "src": "/frames/character-atlas/r7c5.webp",
+      "sourceRow": 7,
+      "sourceColumn": 5,
+      "sourceBox": [
+        743,
+        701,
+        929,
+        817
+      ],
+      "yaw": 0,
+      "pitch": 0.75
+    },
+    {
+      "id": "r7c6",
+      "src": "/frames/character-atlas/r7c6.webp",
+      "sourceRow": 7,
+      "sourceColumn": 6,
+      "sourceBox": [
+        929,
+        701,
+        1115,
+        817
+      ],
+      "yaw": 0.2,
+      "pitch": 0.75
+    },
+    {
+      "id": "r7c7",
+      "src": "/frames/character-atlas/r7c7.webp",
+      "sourceRow": 7,
+      "sourceColumn": 7,
+      "sourceBox": [
+        1115,
+        701,
+        1300,
+        817
+      ],
+      "yaw": 0.55,
+      "pitch": 0.75
+    },
+    {
+      "id": "r7c8",
+      "src": "/frames/character-atlas/r7c8.webp",
+      "sourceRow": 7,
+      "sourceColumn": 8,
+      "sourceBox": [
+        1300,
+        701,
+        1486,
+        817
+      ],
+      "yaw": 0.8,
+      "pitch": 0.75
+    },
+    {
+      "id": "r7c9",
+      "src": "/frames/character-atlas/r7c9.webp",
+      "sourceRow": 7,
+      "sourceColumn": 9,
+      "sourceBox": [
+        1486,
+        701,
+        1672,
+        817
+      ],
+      "yaw": 0.85,
+      "pitch": 0.75
+    },
+    {
+      "id": "lower-left",
+      "src": "/frames/character-atlas/lower-left.webp",
+      "sourceRow": 8,
+      "sourceColumn": 1,
+      "sourceBox": [
+        0,
+        817,
+        186,
+        941
+      ],
+      "yaw": -1,
+      "pitch": 1
+    },
+    {
+      "id": "r8c2",
+      "src": "/frames/character-atlas/r8c2.webp",
+      "sourceRow": 8,
+      "sourceColumn": 2,
+      "sourceBox": [
+        186,
+        817,
+        372,
+        941
+      ],
+      "yaw": -0.8,
+      "pitch": 1
+    },
+    {
+      "id": "r8c3",
+      "src": "/frames/character-atlas/r8c3.webp",
+      "sourceRow": 8,
+      "sourceColumn": 3,
+      "sourceBox": [
+        372,
+        817,
+        557,
+        941
+      ],
+      "yaw": -0.45,
+      "pitch": 1
+    },
+    {
+      "id": "r8c4",
+      "src": "/frames/character-atlas/r8c4.webp",
+      "sourceRow": 8,
+      "sourceColumn": 4,
+      "sourceBox": [
+        557,
+        817,
+        743,
+        941
+      ],
+      "yaw": -0.15,
+      "pitch": 1
+    },
+    {
+      "id": "down",
+      "src": "/frames/character-atlas/down.webp",
+      "sourceRow": 8,
+      "sourceColumn": 5,
+      "sourceBox": [
+        743,
+        817,
+        929,
+        941
+      ],
+      "yaw": 0,
+      "pitch": 1
+    },
+    {
+      "id": "r8c6",
+      "src": "/frames/character-atlas/r8c6.webp",
+      "sourceRow": 8,
+      "sourceColumn": 6,
+      "sourceBox": [
+        929,
+        817,
+        1115,
+        941
+      ],
+      "yaw": 0.2,
+      "pitch": 1
+    },
+    {
+      "id": "r8c7",
+      "src": "/frames/character-atlas/r8c7.webp",
+      "sourceRow": 8,
+      "sourceColumn": 7,
+      "sourceBox": [
+        1115,
+        817,
+        1300,
+        941
+      ],
+      "yaw": 0.55,
+      "pitch": 1
+    },
+    {
+      "id": "r8c8",
+      "src": "/frames/character-atlas/r8c8.webp",
+      "sourceRow": 8,
+      "sourceColumn": 8,
+      "sourceBox": [
+        1300,
+        817,
+        1486,
+        941
+      ],
+      "yaw": 0.8,
+      "pitch": 1
+    },
+    {
+      "id": "lower-right",
+      "src": "/frames/character-atlas/lower-right.webp",
+      "sourceRow": 8,
+      "sourceColumn": 9,
+      "sourceBox": [
+        1486,
+        817,
+        1672,
+        941
+      ],
+      "yaw": 0.85,
+      "pitch": 1
+    }
+  ]
+}

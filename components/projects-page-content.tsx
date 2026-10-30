@@ -23,7 +23,12 @@ export function ProjectsPageContent() {
           rel="noreferrer"
         >
           <span>{SITE_COPY.projects.slidesLabel}</span>
-          <ArrowUpRight size="1rem" strokeWidth={2} aria-hidden="true" />
+          <ArrowUpRight
+            className="projects-slide-arrow"
+            size="1rem"
+            strokeWidth={2}
+            aria-hidden="true"
+          />
         </a>
 
         <div className="page-reveal-body page-stagger page-stagger-2">

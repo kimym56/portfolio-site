@@ -2,7 +2,9 @@
 
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence } from "framer-motion";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { ProjectImageLightbox } from "@/components/project-image-lightbox";
 import { createPortal } from "react-dom";
 import type {
   ProjectItem,
@@ -43,9 +45,7 @@ export function ProjectDetail({
   onBack,
 }: ProjectDetailProps) {
   const panelRef = useRef<HTMLElement | null>(null);
-  const dialogRef = useRef<HTMLDivElement | null>(null);
-  const lightboxCloseButtonRef = useRef<HTMLButtonElement | null>(null);
-  const previouslyFocusedElementRef = useRef<HTMLElement | null>(null);
+  const completedRowRevealKeyRef = useRef<string | null>(null);
   const comparisonVisibilityRef = useRef<Record<number, number>>({});
   const [revealedRows, setRevealedRows] = useState<{
     key: string;
@@ -55,6 +55,7 @@ export function ProjectDetail({
     null,
   );
   const [expandedImage, setExpandedImage] = useState<ProjectStandaloneImage | null>(null);
+  const closeLightbox = useCallback(() => setExpandedImage(null), []);
   const resolvedActiveComparisonIndex = shouldReduceMotion
     ? null
     : activeComparisonIndex;
@@ -97,72 +98,92 @@ export function ProjectDetail({
     animateOnFirstOpen ? `page-stagger page-stagger-${step}` : "";
 
   useEffect(() => {
-    if (shouldReduceMotion || typeof IntersectionObserver === "undefined") {
+    const panel = panelRef.current;
+    if (!panel) return;
+    delete panel.dataset.rowReveal;
+    const motionPreference = typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : undefined;
+    if (shouldReduceMotion || motionPreference?.matches) {
+      completedRowRevealKeyRef.current = rowRevealKey;
       return;
     }
+    if (completedRowRevealKeyRef.current === rowRevealKey || typeof IntersectionObserver === "undefined") return;
 
     const detailRows = Array.from(
-      panelRef.current?.querySelectorAll<HTMLElement>("[data-detail-row-index]") ?? [],
+      panel.querySelectorAll<HTMLElement>("[data-detail-row-index]"),
     );
+    if (detailRows.length === 0) return;
 
-    if (detailRows.length === 0) {
-      return;
+    let observer: IntersectionObserver | undefined;
+    let disposed = false;
+    const focusRevealedRows = new Set<HTMLElement>();
+
+    function revealRows(visibleIndexes: number[]) {
+      if (disposed || visibleIndexes.length === 0) return;
+      setRevealedRows((current) => {
+        let changed = false;
+        const next = current.key === rowRevealKey ? { ...current.visible } : {};
+        for (const index of visibleIndexes) {
+          if (!next[index]) {
+            next[index] = true;
+            changed = true;
+          }
+        }
+        if (!changed && current.key === rowRevealKey) return current;
+        return { key: rowRevealKey, visible: next };
+      });
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleIndexes: number[] = [];
+    function revealFocusedRow(event: FocusEvent) {
+      if (disposed || !(event.target instanceof Element)) return;
+      const row = event.target.closest<HTMLElement>("[data-detail-row-index]");
+      if (!row || !panel?.contains(row)) return;
+      // Keep keyboard-revealed content static after focus leaves the row.
+      row.dataset.rowFocusRevealed = "true";
+      focusRevealedRows.add(row);
+      observer?.unobserve(row);
+      revealRows([Number(row.dataset.detailRowIndex)]);
+    }
 
+    function disposeEnhancement() {
+      if (disposed) return;
+      disposed = true;
+      observer?.disconnect();
+      panel?.removeEventListener("focusin", revealFocusedRow);
+      motionPreference?.removeEventListener("change", finishForReducedMotion);
+      for (const row of focusRevealedRows) delete row.dataset.rowFocusRevealed;
+      if (panel) delete panel.dataset.rowReveal;
+    }
+
+    function finishForReducedMotion(event: MediaQueryListEvent) {
+      if (!event.matches) return;
+      // Finish decorative reveals for this project; restoring motion must not replay them.
+      completedRowRevealKeyRef.current = rowRevealKey;
+      disposeEnhancement();
+    }
+
+    try {
+      observer = new IntersectionObserver((entries) => {
+        if (disposed) return;
+        const visibleIndexes: number[] = [];
         for (const entry of entries) {
           const rowIndex = entry.target.getAttribute("data-detail-row-index");
-
-          if (!rowIndex || !(entry.isIntersecting && entry.intersectionRatio >= 0.35)) {
-            continue;
-          }
-
+          if (rowIndex === null || !entry.isIntersecting) continue;
           visibleIndexes.push(Number(rowIndex));
-          observer.unobserve(entry.target);
+          observer?.unobserve(entry.target);
         }
-
-        if (visibleIndexes.length === 0) {
-          return;
-        }
-
-        setRevealedRows((current) => {
-          let changed = false;
-          const next =
-            current.key === rowRevealKey ? { ...current.visible } : {};
-
-          for (const index of visibleIndexes) {
-            if (!next[index]) {
-              next[index] = true;
-              changed = true;
-            }
-          }
-
-          if (!changed && current.key === rowRevealKey) {
-            return current;
-          }
-
-          return {
-            key: rowRevealKey,
-            visible: next,
-          };
-        });
-      },
-      {
-        rootMargin: "0px 0px -12% 0px",
-        threshold: [0, 0.2, 0.35, 0.5, 0.75, 1],
-      },
-    );
-
-    for (const row of detailRows) {
-      observer.observe(row);
+        revealRows(visibleIndexes);
+      }, { rootMargin: "0px", threshold: 0 });
+      for (const row of detailRows) observer.observe(row);
+      panel.addEventListener("focusin", revealFocusedRow);
+      motionPreference?.addEventListener("change", finishForReducedMotion);
+      panel.dataset.rowReveal = "enabled";
+    } catch {
+      disposeEnhancement();
+      return;
     }
-
-    return () => {
-      observer.disconnect();
-    };
+    return disposeEnhancement;
   }, [detailSectionCount, mediaCount, project.id, rowRevealKey, shouldReduceMotion]);
 
   function isVideoComparisonMedia(
@@ -268,66 +289,6 @@ export function ProjectDetail({
     }
   }, [resolvedActiveComparisonIndex]);
 
-  useEffect(() => {
-    if (!expandedImage) {
-      return;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    previouslyFocusedElementRef.current =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    lightboxCloseButtonRef.current?.focus();
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setExpandedImage(null);
-        return;
-      }
-
-      if (event.key !== "Tab" || !dialogRef.current) {
-        return;
-      }
-
-      const focusableElements = Array.from(
-        dialogRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-        ),
-      ).filter((element) => !element.hasAttribute("disabled"));
-
-      if (focusableElements.length === 0) {
-        event.preventDefault();
-        return;
-      }
-
-      const firstElement = focusableElements[0];
-      const lastElement = focusableElements[focusableElements.length - 1];
-      const activeElement =
-        document.activeElement instanceof HTMLElement ? document.activeElement : null;
-
-      if (event.shiftKey) {
-        if (activeElement === firstElement || !dialogRef.current.contains(activeElement)) {
-          event.preventDefault();
-          lastElement.focus();
-        }
-        return;
-      }
-
-      if (activeElement === lastElement || !dialogRef.current.contains(activeElement)) {
-        event.preventDefault();
-        firstElement.focus();
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-      previouslyFocusedElementRef.current?.focus();
-    };
-  }, [expandedImage]);
-
   function getMediaOrientation(item: ProjectMediaItem) {
     return item.width && item.height && item.height > item.width
       ? "portrait"
@@ -385,7 +346,7 @@ export function ProjectDetail({
           src={item.src}
           alt={item.alt}
           fill
-          sizes="(max-width: 720px) 50vw, 25vw"
+          sizes="(max-width: 859px) 100vw, 50vw"
           unoptimized
         />
       );
@@ -441,9 +402,11 @@ export function ProjectDetail({
                 "Original preview",
               )}
             >
-              {renderComparisonMedia(item.referenceMedia, {
-                preload: isActiveComparison ? "auto" : "metadata",
-              })}
+              <div className={styles.mediaComparisonVisual}>
+                {renderComparisonMedia(item.referenceMedia, {
+                  preload: isActiveComparison ? "auto" : "metadata",
+                })}
+              </div>
               <span className={styles.mediaComparisonLabel}>
                 {item.referenceMedia.label}
               </span>
@@ -453,9 +416,11 @@ export function ProjectDetail({
               data-media-role="mimesis"
               aria-label="My Mimesis"
             >
-              {renderComparisonMedia(item, {
-                preload: isActiveComparison ? "auto" : "metadata",
-              })}
+              <div className={styles.mediaComparisonVisual}>
+                {renderComparisonMedia(item, {
+                  preload: isActiveComparison ? "auto" : "metadata",
+                })}
+              </div>
               <span className={styles.mediaComparisonLabel}>My Mimesis</span>
             </div>
           </div>
@@ -617,43 +582,18 @@ export function ProjectDetail({
         </div>
       )}
 
-      {expandedImage && typeof document !== "undefined"
+      {typeof document !== "undefined"
         ? createPortal(
-            <div
-              className={styles.lightbox}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Expanded project image"
-              ref={dialogRef}
-              onClick={() => setExpandedImage(null)}
-            >
-              <div
-                className={styles.lightboxContent}
-                onClick={(event) => event.stopPropagation()}
-              >
-                <button
-                  ref={lightboxCloseButtonRef}
-                  type="button"
-                  className={styles.lightboxCloseButton}
-                  aria-label="Close image preview"
-                  onClick={() => setExpandedImage(null)}
-                >
-                  Close
-                </button>
-                <Image
-                  className={`${styles.lightboxImage} ${
-                    getMediaOrientation(expandedImage) === "portrait"
-                      ? styles.lightboxImagePortrait
-                      : ""
-                  }`}
-                  src={expandedImage.src}
-                  alt={expandedImage.alt}
-                  width={expandedImage.width}
-                  height={expandedImage.height}
-                  sizes="90vw"
+            <AnimatePresence>
+              {expandedImage && (
+                <ProjectImageLightbox
+                  key={expandedImage.src}
+                  image={expandedImage}
+                  shouldReduceMotion={shouldReduceMotion}
+                  onClose={closeLightbox}
                 />
-              </div>
-            </div>,
+              )}
+            </AnimatePresence>,
             document.body,
           )
         : null}

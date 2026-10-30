@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProjectDetail } from "@/components/project-detail";
@@ -23,8 +23,10 @@ const mockIntersectionObservers: MockIntersectionObserver[] = [];
 class MockIntersectionObserver {
   callback: IntersectionObserverCallback;
   elements = new Set<Element>();
+  options?: IntersectionObserverInit;
 
-  constructor(callback: IntersectionObserverCallback) {
+  constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+    this.options = options;
     this.callback = callback;
     mockIntersectionObservers.push(this);
   }
@@ -39,12 +41,12 @@ class MockIntersectionObserver {
 
   takeRecords = vi.fn(() => []);
 
-  trigger(target: Element, intersectionRatio: number) {
+  trigger(target: Element, intersectionRatio: number, isIntersecting = intersectionRatio > 0) {
     this.callback(
       [
         {
           intersectionRatio,
-          isIntersecting: intersectionRatio > 0,
+          isIntersecting,
           target,
         } as IntersectionObserverEntry,
       ],
@@ -195,6 +197,147 @@ describe("ProjectDetail", () => {
     });
   });
 
+  it("reveals tall rows at their first small intersection", async () => {
+    render(<ProjectDetail project={projectWithMedia} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
+    const panel = screen.getByTestId("project-detail-panel");
+    const row = screen.getAllByTestId("project-detail-row")[0];
+    expect(panel).toHaveAttribute("data-row-reveal", "enabled");
+    expect(mockIntersectionObservers[0].options).toEqual({ rootMargin: "0px", threshold: 0 });
+    act(() => mockIntersectionObservers[0].trigger(row, 0.001));
+    await waitFor(() => expect(row).toHaveAttribute("data-row-visibility", "visible"));
+    expect(mockIntersectionObservers[0].unobserve).toHaveBeenCalledWith(row);
+  });
+
+  it("reveals an intersecting row even at zero ratio", async () => {
+    render(<ProjectDetail project={projectWithMedia} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
+    const row = screen.getAllByTestId("project-detail-row")[0];
+    act(() => mockIntersectionObservers[0].trigger(row, 0.7, false));
+    expect(row).toHaveAttribute("data-row-visibility", "hidden");
+    act(() => mockIntersectionObservers[0].trigger(row, 0, true));
+    await waitFor(() => expect(row).toHaveAttribute("data-row-visibility", "visible"));
+  });
+
+  it("leaves the enhancement unarmed without IntersectionObserver", () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
+    render(<ProjectDetail project={projectWithMedia} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
+    expect(screen.getByTestId("project-detail-panel")).not.toHaveAttribute("data-row-reveal");
+  });
+
+  it("leaves content static when observer construction throws", () => {
+    vi.stubGlobal("IntersectionObserver", class { constructor() { throw new Error("Observer unavailable"); } });
+    expect(() => render(<ProjectDetail project={projectWithMedia} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />)).not.toThrow();
+    expect(screen.getByTestId("project-detail-panel")).not.toHaveAttribute("data-row-reveal");
+  });
+
+  it("disconnects and leaves content static when observing a row fails", () => {
+    vi.stubGlobal("IntersectionObserver", class extends MockIntersectionObserver {
+      observe = vi.fn(() => { throw new Error("Cannot observe row"); });
+    });
+    expect(() => render(<ProjectDetail project={projectWithMedia} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />)).not.toThrow();
+    expect(screen.getByTestId("project-detail-panel")).not.toHaveAttribute("data-row-reveal");
+    expect(mockIntersectionObservers[0].disconnect).toHaveBeenCalledOnce();
+  });
+
+  it("shows every row without observers for reduced motion", () => {
+    render(<ProjectDetail shouldReduceMotion project={projectWithMedia} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
+    expect(mockIntersectionObservers).toHaveLength(0);
+    expect(screen.getByTestId("project-detail-panel")).not.toHaveAttribute("data-row-reveal");
+    for (const row of screen.getAllByTestId("project-detail-row")) {
+      expect(row).toHaveAttribute("data-row-visibility", "visible");
+    }
+  });
+
+  it("removes the enhancement marker and disconnects on cleanup", () => {
+    const { unmount } = render(<ProjectDetail project={projectWithMedia} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
+    const panel = screen.getByTestId("project-detail-panel");
+    expect(panel).toHaveAttribute("data-row-reveal", "enabled");
+    unmount();
+    expect(panel).not.toHaveAttribute("data-row-reveal");
+    expect(mockIntersectionObservers[0].disconnect).toHaveBeenCalledOnce();
+  });
+
+  it("does not inherit revealed indexes or stale callbacks across projects", async () => {
+    const { rerender } = render(<ProjectDetail project={projectWithMedia} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
+    const row = screen.getAllByTestId("project-detail-row")[0];
+    const oldObserver = mockIntersectionObservers[0];
+    act(() => oldObserver.trigger(row, 0.7));
+    await waitFor(() => expect(row).toHaveAttribute("data-row-visibility", "visible"));
+    rerender(<ProjectDetail project={{ ...projectWithMedia, id: "another-project" }} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
+    expect(row).toHaveAttribute("data-row-visibility", "hidden");
+    act(() => mockIntersectionObservers[1].trigger(row, 0.7));
+    await waitFor(() => expect(row).toHaveAttribute("data-row-visibility", "visible"));
+    act(() => oldObserver.trigger(row, 0.7));
+    expect(row).toHaveAttribute("data-row-visibility", "visible");
+    expect(oldObserver.disconnect).toHaveBeenCalledOnce();
+  });
+
+  it("keeps keyboard-revealed rows visible after blur and later observer delivery", async () => {
+    render(<ProjectDetail project={projectWithMedia} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
+    const row = screen.getAllByTestId("project-detail-row")[0];
+    const button = within(row).getByRole("button");
+    fireEvent.focusIn(button);
+    await waitFor(() => expect(row).toHaveAttribute("data-row-visibility", "visible"));
+    expect(row).toHaveAttribute("data-row-focus-revealed", "true");
+    fireEvent.focusOut(button);
+    act(() => mockIntersectionObservers[0].trigger(row, 0.7));
+    expect(row).toHaveAttribute("data-row-focus-revealed", "true");
+    expect(row).toHaveAttribute("data-row-visibility", "visible");
+  });
+
+  it("preserves revealed indexes when reduced motion is toggled", async () => {
+    const props = { project: projectWithMedia, backLabel: "Back", visitLabel: "Visit", onBack: vi.fn() };
+    const { rerender } = render(<ProjectDetail {...props} />);
+    const rows = screen.getAllByTestId("project-detail-row");
+    act(() => mockIntersectionObservers[0].trigger(rows[0], 0.7));
+    await waitFor(() => expect(rows[0]).toHaveAttribute("data-row-visibility", "visible"));
+    rerender(<ProjectDetail {...props} shouldReduceMotion />);
+    expect(screen.getByTestId("project-detail-panel")).not.toHaveAttribute("data-row-reveal");
+    for (const row of rows) expect(row).toHaveAttribute("data-row-visibility", "visible");
+    rerender(<ProjectDetail {...props} />);
+    expect(rows[0]).toHaveAttribute("data-row-visibility", "visible");
+    expect(screen.getByTestId("project-detail-panel")).not.toHaveAttribute("data-row-reveal");
+    expect(mockIntersectionObservers).toHaveLength(1);
+  });
+
+  it("skips initial media-query reduced motion without rearming the same project", () => {
+    const preference = { matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() };
+    vi.stubGlobal("matchMedia", vi.fn(() => preference));
+    const props = { project: projectWithMedia, backLabel: "Back", visitLabel: "Visit", onBack: vi.fn() };
+    const { rerender } = render(<ProjectDetail {...props} />);
+    expect(screen.getByTestId("project-detail-panel")).not.toHaveAttribute("data-row-reveal");
+    expect(mockIntersectionObservers).toHaveLength(0);
+    preference.matches = false;
+    rerender(<ProjectDetail {...props} shouldReduceMotion />);
+    rerender(<ProjectDetail {...props} />);
+    expect(screen.getByTestId("project-detail-panel")).not.toHaveAttribute("data-row-reveal");
+    expect(mockIntersectionObservers).toHaveLength(0);
+    rerender(<ProjectDetail {...props} project={{ ...projectWithMedia, id: "fresh-project" }} />);
+    expect(screen.getByTestId("project-detail-panel")).toHaveAttribute("data-row-reveal", "enabled");
+    expect(mockIntersectionObservers).toHaveLength(1);
+  });
+
+  it("disarms row enhancement immediately for runtime reduced motion", () => {
+    let onChange: ((event: MediaQueryListEvent) => void) | undefined;
+    const preference = {
+      matches: false,
+      addEventListener: vi.fn((_type: string, listener: (event: MediaQueryListEvent) => void) => { onChange = listener; }),
+      removeEventListener: vi.fn(),
+    };
+    vi.stubGlobal("matchMedia", vi.fn(() => preference));
+    const props = { project: projectWithMedia, backLabel: "Back", visitLabel: "Visit", onBack: vi.fn() };
+    const { rerender } = render(<ProjectDetail {...props} />);
+    const panel = screen.getByTestId("project-detail-panel");
+    expect(panel).toHaveAttribute("data-row-reveal", "enabled");
+    act(() => onChange?.({ matches: true } as MediaQueryListEvent));
+    expect(panel).not.toHaveAttribute("data-row-reveal");
+    expect(mockIntersectionObservers[0].disconnect).toHaveBeenCalledOnce();
+    expect(preference.removeEventListener).toHaveBeenCalledWith("change", onChange);
+    rerender(<ProjectDetail {...props} shouldReduceMotion />);
+    rerender(<ProjectDetail {...props} />);
+    expect(panel).not.toHaveAttribute("data-row-reveal");
+    expect(mockIntersectionObservers).toHaveLength(1);
+  });
+
   it("uses the shared page stagger sequence only for first-open detail entry", () => {
     const { rerender } = render(
       <ProjectDetail
@@ -282,7 +425,47 @@ describe("ProjectDetail", () => {
 
     await user.click(dialog);
 
-    expect(screen.queryByRole("dialog", { name: "Expanded project image" })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Expanded project image" })).not.toBeInTheDocument());
+  });
+
+  it.each(["Close", "Escape"])("restores trigger focus and previous scroll overflow after %s dismissal", async (dismissal) => {
+    const user = userEvent.setup();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "scroll";
+    try {
+      render(<ProjectDetail project={projectWithMedia} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
+      const trigger = screen.getByRole("button", { name: "View larger image: Sellpath dashboard screenshot" });
+      await user.click(trigger);
+      expect(document.body.style.overflow).toBe("hidden");
+      if (dismissal === "Close") {
+        await user.click(screen.getByRole("button", { name: "Close image preview" }));
+      } else {
+        await user.keyboard("{Escape}");
+      }
+      await waitFor(() => expect(screen.queryByRole("dialog", { name: "Expanded project image" })).not.toBeInTheDocument());
+      expect(trigger).toHaveFocus();
+      expect(document.body.style.overflow).toBe("scroll");
+    } finally {
+      document.body.style.overflow = previousOverflow;
+    }
+  });
+
+  it("keeps focus and scroll locked until the lightbox exit finishes", async () => {
+    const user = userEvent.setup();
+    render(<ProjectDetail project={projectWithMedia} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
+    const trigger = screen.getByRole("button", { name: "View larger image: Sellpath dashboard screenshot" });
+    await user.click(trigger);
+    const close = screen.getByRole("button", { name: "Close image preview" });
+    await waitFor(() => expect(screen.getByRole("dialog")).toHaveStyle({ opacity: "1" }));
+    fireEvent.click(close);
+    expect(screen.getByRole("dialog", { name: "Expanded project image" })).toBeInTheDocument();
+    expect(document.body.style.overflow).toBe("hidden");
+    expect(close).toHaveFocus();
+    expect(fireEvent.keyDown(window, { key: "Tab" })).toBe(false);
+    expect(close).toHaveFocus();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(trigger).toHaveFocus();
+    expect(document.body.style.overflow).not.toBe("hidden");
   });
 
   it("renders custom project detail sections with a left-starting media rhythm", async () => {
@@ -376,6 +559,20 @@ describe("ProjectDetail", () => {
     const mediaRows = screen.getAllByTestId("project-detail-row");
     const comparisonFigures = mediaRows.map((row) => within(row).getByRole("figure"));
 
+    for (const figure of comparisonFigures) {
+      expect(figure.querySelectorAll("video")).toHaveLength(2);
+      for (const role of ["original", "mimesis"]) {
+        const pane = figure.querySelector(`[data-media-role="${role}"]`)!;
+        const visual = pane.querySelector(":scope > div")!;
+        expect(pane.children).toHaveLength(2);
+        expect(visual.className).toContain("mediaComparisonVisual");
+        expect(visual).not.toHaveAttribute("aria-hidden");
+        expect(visual).not.toHaveAttribute("role");
+        expect(visual.querySelectorAll("video")).toHaveLength(1);
+        expect(pane.querySelectorAll(":scope > span")).toHaveLength(1);
+      }
+    }
+
     expect(mediaRows).toHaveLength(3);
     expect(mediaRows[0]).toHaveAttribute("data-media-side", "left");
     expect(mediaRows[1]).toHaveAttribute("data-media-side", "right");
@@ -459,5 +656,26 @@ describe("ProjectDetail", () => {
       screen.queryByRole("link", { name: /Open My Mimesis/i }),
     ).not.toBeInTheDocument();
     expect(screen.queryByText("What This Project Is")).not.toBeInTheDocument();
+  });
+
+  it("renders image comparisons once inside the same passive visual wrappers", () => {
+    const project: ProjectItem = {
+      ...projectWithMedia,
+      media: [{
+        type: "image", src: "/images/projects/mimesis.png", alt: "Mimesis image", caption: "Comparison", width: 800, height: 600,
+        referenceMedia: { type: "image", src: "/images/projects/original.png", alt: "Original image", label: "Original", width: 800, height: 600 },
+      }],
+    };
+    const { container } = render(<ProjectDetail project={project} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
+    for (const [role, alt, src] of [["original", "Original image", "/images/projects/original.png"], ["mimesis", "Mimesis image", "/images/projects/mimesis.png"]]) {
+      const pane = container.querySelector(`[data-media-role="${role}"]`)!;
+      const visual = pane.querySelector(":scope > div")!;
+      expect(visual.className).toContain("mediaComparisonVisual");
+      expect(visual.querySelectorAll("img")).toHaveLength(1);
+      expect(within(visual as HTMLElement).getByAltText(alt)).toHaveAttribute("src", src);
+      expect(pane.querySelectorAll(":scope > span")).toHaveLength(1);
+      expect(pane).not.toHaveAttribute("tabindex");
+    }
+    expect(container.querySelectorAll("video")).toHaveLength(0);
   });
 });

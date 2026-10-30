@@ -14,12 +14,17 @@
   row-gap: 0.5rem;
 }
 
+.brand {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  grid-column: 1 / span 2;
+}
+
 .logo {
-  align-self: center;
   font-family: var(--font-bold), "Noto Serif KR", serif;
   font-size: 1rem;
   font-weight: 700;
-  grid-column: 1 / span 2;
   letter-spacing: 0.08em;
   line-height: var(--rhythm-step);
 }
@@ -36,7 +41,8 @@
   align-items: center;
   border-radius: var(--radius-md);
   color: var(--text-muted);
-  display: inline-flex;
+  display: inline-grid;
+  justify-items: center;
   font-size: 1rem;
   font-weight: 500;
   line-height: var(--rhythm-step);
@@ -44,10 +50,32 @@
   padding: 0 0.75rem;
 }
 
+.navLabel,
+.navLabelReserve {
+  grid-area: 1 / 1;
+}
+
+/* Reserve the bold label width so emphasis never shifts neighboring links. */
+.navLabelReserve {
+  visibility: hidden;
+  font-weight: 800;
+}
+
 .navLink:hover,
 .navLink:active,
 .navLink[aria-current="page"] {
   font-weight: 800;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navLabel {
+    transform-origin: center;
+    transition: transform 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .navLink:active .navLabel {
+    transform: scale(0.97);
+  }
 }
 
 .controls {
@@ -58,8 +86,51 @@
   justify-self: end;
 }
 
+.menuToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menuBarFirst,
+.menuBarSecond {
+  transform-origin: center;
+  transition: transform 160ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.menuBarFirst {
+  transform: translateY(-3.5px);
+}
+
+.menuBarSecond {
+  transform: translateY(3.5px);
+}
+
+.menuToggle[aria-expanded="true"] .menuBarFirst {
+  transform: rotate(45deg);
+}
+
+.menuToggle[aria-expanded="true"] .menuBarSecond {
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuBarFirst,
+  .menuBarSecond {
+    transition: none;
+  }
+}
+
 @media (max-width: 64rem) {
-  .logo {
+  .brand {
     grid-column: 1 / span 2;
   }
 
@@ -74,17 +145,121 @@
 }
 
 @media (max-width: 48rem) {
-  .logo {
-    grid-column: 1 / span 2;
+  .inner {
+    grid-template-rows: var(--shell-height);
+    row-gap: 0;
   }
 
-  .nav {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-    flex-wrap: wrap;
+  .brand {
+    grid-column: 1 / span 3;
+    grid-row: 1;
   }
 
-  .controls {
-    grid-column: 3 / span 2;
+  .menuToggle {
+    display: inline-flex;
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
+    flex-shrink: 0;
+  }
+
+  .nav,
+  .controls,
+  .brand > button {
+    display: none;
+  }
+
+  :global(html):has(.mobileMenu[open]),
+  :global(body):has(.mobileMenu[open]) {
+    overflow: hidden;
+  }
+}
+
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mobileMenu[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileMenu::backdrop {
+  background: transparent;
+}
+
+.mobileTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--shell-height);
+  flex-shrink: 0;
+  padding-inline: var(--layout-padding);
+  background: var(--bg);
+  box-shadow: inset 0 -0.0625rem 0 var(--border);
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block: 2rem;
+}
+
+.mobileBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0 var(--layout-padding) max(1.5rem, env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(20px);
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.mobileMenu[data-closing="true"] .mobileBody {
+  opacity: 0;
+}
+
+.mobileNav .navLink {
+  justify-items: start;
+  min-height: 3rem;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+.mobileControls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+@starting-style {
+  .mobileMenu[open] .mobileBody {
+    opacity: 0;
+  }
+
+  .mobileTop .menuToggle[aria-expanded="true"] .menuBarFirst {
+    transform: translateY(-3.5px);
+  }
+
+  .mobileTop .menuToggle[aria-expanded="true"] .menuBarSecond {
+    transform: translateY(3.5px);
   }
 }

@@ -46,16 +46,13 @@
   display: flex;
   padding: 1.5rem 0;
   text-align: left;
-  transition:
-    transform 150ms ease,
-    color 150ms ease;
+  transition: color 150ms ease;
   width: 100%;
 }
 
 .cardButton:hover,
 .cardButton:active {
   color: color-mix(in srgb, var(--text) 86%, var(--text-muted));
-  transform: translateX(0.1875rem);
 }
 
 .content {
@@ -84,9 +81,9 @@
   color: var(--text-muted);
   display: flex;
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 500;
   grid-column: 7 / span 3;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   line-height: var(--rhythm-step);
   min-height: 3rem;
   text-align: left;
@@ -113,7 +110,7 @@
   display: flex;
   flex-wrap: wrap;
   grid-column: 7 / span 4;
-  row-gap: 1.5rem;
+  row-gap: 0.5rem;
 }
 
 .action {
@@ -128,9 +125,21 @@
   min-height: 3rem;
 }
 
-.cardButton:hover .action,
-.cardButton:active .action {
-  transform: translateX(0.125rem);
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .content,
+  .action {
+    transition: transform 150ms ease;
+  }
+
+  .cardButton:hover .content,
+  .cardButton:active .content {
+    transform: translateX(0.1875rem);
+  }
+
+  .cardButton:hover .action,
+  .cardButton:active .action {
+    transform: translateX(0.125rem);
+  }
 }
 
 @keyframes projectCardRevealForward {
@@ -186,20 +195,44 @@
 @media (max-width: 48rem) {
   .content {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    row-gap: 1.5rem;
+    row-gap: 0.75rem;
   }
 
-  .heading,
+  .heading {
+    grid-column: 1 / -2;
+    grid-row: 1;
+  }
+
+  .title {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
   .role,
   .description,
-  .stack,
-  .action {
+  .stack {
     grid-column: 1 / -1;
   }
 
+  .role {
+    grid-row: 2;
+    min-height: 1.5rem;
+  }
+
+  .description {
+    grid-row: 3;
+  }
+
+  .stack {
+    grid-row: 4;
+    margin-top: 0.75rem;
+  }
+
   .action {
-    justify-content: flex-start;
-    justify-self: start;
+    grid-column: -2 / -1;
+    grid-row: 1;
+    justify-self: end;
+    min-height: 2.25rem;
   }
 }
 

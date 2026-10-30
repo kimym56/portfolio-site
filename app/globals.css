@@ -139,6 +139,19 @@ html[data-grid-overlay="visible"] .grid-overlay {
   visibility: visible;
 }
 
+html[data-dev-features="hidden"] [data-dev-feature] {
+  display: none;
+}
+
+html:not([data-character-debug="visible"]) [data-character-debug-feature] {
+  display: none;
+}
+
+html[data-dev-features="hidden"] .grid-overlay {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .page {
   width: 100%;
   padding-block: var(--rhythm-step);
@@ -284,7 +297,7 @@ html[data-grid-overlay="visible"] .grid-overlay {
 .projects-card > .page-title,
 .contact-card > .page-title {
   grid-column: 1 / span 6;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .about-card > .page-subtitle,
@@ -306,21 +319,29 @@ html[data-grid-overlay="visible"] .grid-overlay {
   justify-self: end;
   line-height: var(--rhythm-step);
   min-height: var(--rhythm-step);
-  transition:
-    color 150ms ease,
-    transform 150ms ease;
+  transition: color 150ms ease;
   white-space: nowrap;
 }
 
 .projects-card > .projects-slide-link:hover,
 .projects-card > .projects-slide-link:active {
   color: var(--text);
-  transform: translateX(0.125rem);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .projects-slide-arrow {
+    transition: transform 150ms ease;
+  }
+
+  .projects-slide-link:hover .projects-slide-arrow,
+  .projects-slide-link:active .projects-slide-arrow {
+    transform: translateX(0.125rem);
+  }
 }
 
 .about-tech-stack {
   display: grid;
-  gap: var(--rhythm-step);
+  gap: 0.5rem;
   grid-column: 1 / span 7;
   margin: 0;
   max-width: 72ch;
@@ -330,7 +351,7 @@ html[data-grid-overlay="visible"] .grid-overlay {
   display: flex;
   flex-wrap: wrap;
   column-gap: 0.5rem;
-  row-gap: var(--rhythm-step);
+  row-gap: 0.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -400,6 +421,14 @@ html[data-grid-overlay="visible"] .grid-overlay {
   line-height: var(--rhythm-step);
 }
 
+.about-character {
+  grid-column: 8 / -1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  justify-self: end;
+  max-width: 30rem;
+}
+
 .projects-card {
   padding-block: 1.5rem;
 }
@@ -420,7 +449,7 @@ html[data-grid-overlay="visible"] .grid-overlay {
 
 .contact-list {
   display: grid;
-  gap: var(--rhythm-step);
+  gap: 0.5rem;
   grid-column: 1 / span 7;
   list-style: none;
   margin-top: 0;
@@ -437,8 +466,8 @@ html[data-grid-overlay="visible"] .grid-overlay {
   gap: 1rem;
   justify-content: flex-start;
   line-height: var(--rhythm-step);
-  min-height: 3rem;
-  padding: 0.75rem 0;
+  min-height: var(--rhythm-step);
+  padding: 0;
   transition: color 120ms ease;
 }
 
@@ -479,6 +508,10 @@ html[data-grid-overlay="visible"] .grid-overlay {
 }
 
 @media (max-width: 64rem) {
+  .about-character {
+    grid-column: 7 / -1;
+  }
+
   .page-title {
     font-size: 2.5rem;
   }
@@ -504,6 +537,13 @@ html[data-grid-overlay="visible"] .grid-overlay {
 }
 
 @media (max-width: 48rem) {
+  .about-character {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: center;
+    max-width: 24rem;
+  }
+
   .page-title {
     font-size: 2.25rem;
   }

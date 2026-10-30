@@ -1,0 +1,121 @@
+<style>
+  #palette-candidates-board { color: var(--foreground); }
+  #palette-candidates-board .palette-options { display: grid; gap: 24px; }
+  #palette-candidates-board .palette-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+  #palette-candidates-board .palette-heading h3 { margin: 0; }
+  #palette-candidates-board .palette-swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  #palette-candidates-board .palette-color { min-width: 0; }
+  #palette-candidates-board .palette-mark { display: block; height: 54px; border-radius: 5px; margin-bottom: 6px; background: var(--swatch); }
+  #palette-candidates-board .color-name { display: block; color: var(--foreground); }
+  #palette-candidates-board .palette-color code { color: var(--muted-foreground); }
+  #palette-candidates-board .intro-sample { margin-top: 14px; padding: 16px; background: var(--sample-paper); color: var(--sample-ink); border-radius: 6px; display: flex; flex-wrap: wrap; gap: 10px 18px; }
+  #palette-candidates-board .intro-sample span { white-space: nowrap; }
+  #palette-candidates-board .sample-ux { color: var(--ux); border-bottom: 1px dotted currentColor; }
+  #palette-candidates-board .sample-design { color: var(--design); outline: 1px solid currentColor; padding-inline: 3px; }
+  #palette-candidates-board .sample-code { color: var(--code); font-family: ui-monospace, monospace; }
+  #palette-candidates-board .sample-interaction { color: var(--interaction); text-decoration: underline; text-underline-offset: 4px; }
+  #palette-candidates-board .base-colors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px; }
+  #palette-candidates-board .base-colors .palette-mark { height: 32px; box-shadow: inset 0 0 0 1px var(--border); }
+  #palette-candidates-board .board-controls { margin-bottom: 16px; }
+  @media (max-width: 480px) {
+    #palette-candidates-board .palette-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+<div id="palette-candidates-board">
+  <div class="viz-controls board-controls">
+    <label class="form-check form-switch">
+      <input id="palette-candidates-dark" class="form-check-input" type="checkbox">
+      <span class="form-check-label">Dark preview</span>
+    </label>
+  </div>
+  <div class="base-colors" aria-label="Shared base colors">
+    <div class="palette-color">
+      <span class="palette-mark" data-base="paper" style="--swatch:#FBFBFA" role="img" aria-label="Paper, #FBFBFA"></span>
+      <span class="color-name">Paper</span><code data-base-code="paper">#FBFBFA</code>
+    </div>
+    <div class="palette-color">
+      <span class="palette-mark" data-base="ink" style="--swatch:#1B1B1A" role="img" aria-label="Ink, #1B1B1A"></span>
+      <span class="color-name">Ink</span><code data-base-code="ink">#1B1B1A</code>
+    </div>
+  </div>
+  <div class="palette-options">
+    <section data-palette="cobalt" aria-label="Ink and cobalt palette">
+      <div class="palette-heading"><h3>Ink + cobalt</h3><span class="viz-badge">Recommended</span></div>
+      <div class="palette-swatches">
+        <div class="palette-color" data-color="0"><span class="palette-mark" style="--swatch:#244BFF" role="img" aria-label="Cobalt, #244BFF"></span><span class="color-name">Cobalt</span><code>#244BFF</code></div>
+        <div class="palette-color" data-color="1"><span class="palette-mark" style="--swatch:#C94B22" role="img" aria-label="Burnt orange, #C94B22"></span><span class="color-name">Burnt orange</span><code>#C94B22</code></div>
+      </div>
+      <div class="intro-sample" aria-label="Cobalt intro text sample" style="--sample-paper:#FBFBFA;--sample-ink:#1B1B1A;--ux:#244BFF;--design:#244BFF;--code:#244BFF;--interaction:#C94B22">
+        <span class="sample-ux">UX and HCI</span><span class="sample-design">design</span><span class="sample-code">‹ frontend ›</span><span class="sample-interaction">interaction</span>
+      </div>
+    </section>
+    <section data-palette="orange" aria-label="Ink and orange palette">
+      <div class="palette-heading"><h3>Ink + orange</h3></div>
+      <div class="palette-swatches">
+        <div class="palette-color" data-color="0"><span class="palette-mark" style="--swatch:#B7431D" role="img" aria-label="Burnt orange, #B7431D"></span><span class="color-name">Burnt orange</span><code>#B7431D</code></div>
+        <div class="palette-color" data-color="1"><span class="palette-mark" style="--swatch:#58534D" role="img" aria-label="Graphite, #58534D"></span><span class="color-name">Graphite</span><code>#58534D</code></div>
+      </div>
+      <div class="intro-sample" aria-label="Orange intro text sample" style="--sample-paper:#FBFBFA;--sample-ink:#1B1B1A;--ux:#B7431D;--design:#B7431D;--code:#58534D;--interaction:#B7431D">
+        <span class="sample-ux">UX and HCI</span><span class="sample-design">design</span><span class="sample-code">‹ frontend ›</span><span class="sample-interaction">interaction</span>
+      </div>
+    </section>
+    <section data-palette="vivid" aria-label="Vivid multicolor palette">
+      <div class="palette-heading"><h3>Vivid multicolor</h3></div>
+      <div class="palette-swatches">
+        <div class="palette-color" data-color="0"><span class="palette-mark" style="--swatch:#06705C" role="img" aria-label="Emerald, #06705C"></span><span class="color-name">Emerald</span><code>#06705C</code></div>
+        <div class="palette-color" data-color="1"><span class="palette-mark" style="--swatch:#853EAA" role="img" aria-label="Plum, #853EAA"></span><span class="color-name">Plum</span><code>#853EAA</code></div>
+        <div class="palette-color" data-color="2"><span class="palette-mark" style="--swatch:#254ACC" role="img" aria-label="Cobalt, #254ACC"></span><span class="color-name">Cobalt</span><code>#254ACC</code></div>
+        <div class="palette-color" data-color="3"><span class="palette-mark" style="--swatch:#B9452D" role="img" aria-label="Vermilion, #B9452D"></span><span class="color-name">Vermilion</span><code>#B9452D</code></div>
+      </div>
+      <div class="intro-sample" aria-label="Multicolor intro text sample" style="--sample-paper:#FBFBFA;--sample-ink:#1B1B1A;--ux:#06705C;--design:#853EAA;--code:#254ACC;--interaction:#B9452D">
+        <span class="sample-ux">UX and HCI</span><span class="sample-design">design</span><span class="sample-code">‹ frontend ›</span><span class="sample-interaction">interaction</span>
+      </div>
+    </section>
+  </div>
+  <span class="sr-only" id="palette-candidates-status" aria-live="polite"></span>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('palette-candidates-board');
+  const toggle = root.querySelector('#palette-candidates-dark');
+  const colors = {
+    cobalt: { light: ['#244BFF', '#C94B22'], dark: ['#8AA7FF', '#FF9A68'], map: [0, 0, 0, 1] },
+    orange: { light: ['#B7431D', '#58534D'], dark: ['#FFAE7A', '#D2C5B7'], map: [0, 0, 1, 0] },
+    vivid: { light: ['#06705C', '#853EAA', '#254ACC', '#B9452D'], dark: ['#77D9B7', '#D6A3FF', '#94B2FF', '#FFAD91'], map: [0, 1, 2, 3] }
+  };
+  const saved = window.openai?.widgetState;
+  toggle.checked = saved?.privateContent?.dark === true;
+  function render() {
+    const mode = toggle.checked ? 'dark' : 'light';
+    const base = toggle.checked ? { paper: '#151514', ink: '#F2F2EF' } : { paper: '#FBFBFA', ink: '#1B1B1A' };
+    for (const [key, hex] of Object.entries(base)) {
+      root.querySelector(`[data-base="${key}"]`).style.setProperty('--swatch', hex);
+      root.querySelector(`[data-base="${key}"]`).setAttribute('aria-label', `${key}, ${hex}`);
+      root.querySelector(`[data-base-code="${key}"]`).textContent = hex;
+    }
+    root.querySelectorAll('[data-palette]').forEach(section => {
+      const palette = colors[section.dataset.palette];
+      section.querySelectorAll('[data-color]').forEach(item => {
+        const hex = palette[mode][Number(item.dataset.color)];
+        item.querySelector('.palette-mark').style.setProperty('--swatch', hex);
+        item.querySelector('.palette-mark').setAttribute('aria-label', `${item.querySelector('.color-name').textContent}, ${hex}`);
+        item.querySelector('code').textContent = hex;
+      });
+      const sample = section.querySelector('.intro-sample');
+      sample.style.setProperty('--sample-paper', base.paper);
+      sample.style.setProperty('--sample-ink', base.ink);
+      ['ux', 'design', 'code', 'interaction'].forEach((name, index) => sample.style.setProperty(`--${name}`, palette[mode][palette.map[index]]));
+    });
+  }
+  toggle.addEventListener('change', () => {
+    render();
+    root.querySelector('#palette-candidates-status').textContent = toggle.checked ? 'Dark palette colors shown.' : 'Light palette colors shown.';
+    window.openai?.setWidgetState?.({ modelContent: { palettePreviewMode: toggle.checked ? 'dark' : 'light' }, privateContent: { dark: toggle.checked } })?.catch(() => {});
+  });
+  window.addEventListener('openai:set_globals', event => {
+    const state = event.detail?.globals?.widgetState;
+    if (state?.privateContent && typeof state.privateContent.dark === 'boolean') { toggle.checked = state.privateContent.dark; render(); }
+  });
+  render();
+})();
+</script>

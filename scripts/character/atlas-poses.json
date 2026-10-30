@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "kind": "atlas",
+    "path": "/Users/yongminkim/Downloads/ChatGPT Image Oct 7, 2026, 12_06_21 AM.png",
+    "sha256": "319f67ac3070ec1f18f53b2e84de3c33bbe86a915d2a4da2dbd97d19d8db30ad",
+    "width": 1672,
+    "height": 941,
+    "rows": 8,
+    "columns": 9
+  },
+  "xCuts": [
+    0,
+    186,
+    372,
+    557,
+    743,
+    929,
+    1115,
+    1300,
+    1486,
+    1672
+  ],
+  "yCuts": [
+    0,
+    118,
+    234,
+    350,
+    467,
+    584,
+    701,
+    817,
+    941
+  ],
+  "yawByColumn": [
+    -1,
+    -0.8,
+    -0.45,
+    -0.15,
+    0,
+    0.2,
+    0.55,
+    0.8,
+    0.85
+  ],
+  "pitchByRow": [
+    -0.65,
+    -0.4,
+    -0.2,
+    0,
+    0.2,
+    0.45,
+    0.75,
+    1
+  ],
+  "coordinateMeaning": "Qualitative visual ordinal estimates, not physical angles or calibrated angular distances",
+  "canvas": {
+    "width": 224,
+    "height": 126,
+    "cropOrigin": [
+      19,
+      1
+    ]
+  },
+  "faceReference": {
+    "sourceCell": "r4c5",
+    "nativeEyeMidpoint": [
+      91,
+      55
+    ],
+    "paddedEyeMidpoint": [
+      110,
+      56
+    ],
+    "method": "Manual midpoint of visible pupil centers in neutral native r4c5; integer native pixels, approximate \u00b11 px"
+  },
+  "matte": {
+    "edgeBandNativePixels": 2,
+    "cornerPatchPixels": 3,
+    "tolerance": 24
+  },
+  "watermark": {
+    "tool": "allenk/GeminiWatermarkTool v0.3.2",
+    "status": "reviewed-unmarked",
+    "stage": "reviewed-unmarked skip",
+    "toolInvoked": false,
+    "reason": "Full atlas and all native crops reviewed: no visible watermark; no removal or video ROI repair applied"
+  },
+  "canonical": {
+    "center": "r4c5",
+    "up": "r1c5",
+    "upper-right": "r1c9",
+    "right": "r4c9",
+    "lower-right": "r8c9",
+    "down": "r8c5",
+    "lower-left": "r8c1",
+    "left": "r4c1",
+    "upper-left": "r1c1"
+  }
+}

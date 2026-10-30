@@ -37,7 +37,7 @@ describe("projects vertical rhythm", () => {
     const stackRuleBody = getRuleBody(gridCss, ".stack");
     const actionRuleBody = getRuleBody(gridCss, ".action");
 
-    expect(sectionRuleBody).toMatch(/margin-top:\s*1\.5rem;/);
+    expect(sectionRuleBody).toMatch(/margin-top:\s*0\.75rem;/);
     expect(detailSectionRuleBody).toMatch(/margin-top:\s*0;/);
     expect(togglesRuleBody).toMatch(/--toggle-gap:\s*1rem;/);
     expect(togglesRuleBody).toMatch(/margin-bottom:\s*0;/);
@@ -52,10 +52,10 @@ describe("projects vertical rhythm", () => {
     expect(titleRuleBody).toMatch(/line-height:\s*3rem;/);
     expect(titleRuleBody).not.toMatch(/clamp\(/);
     expect(stackRuleBody).toMatch(/column-gap:\s*0\.5rem;/);
-    expect(stackRuleBody).toMatch(/row-gap:\s*1\.5rem;/);
+    expect(stackRuleBody).toMatch(/row-gap:\s*0\.5rem;/);
     expect(actionRuleBody).toMatch(/min-height:\s*3rem;/);
     expect(gridCss).toMatch(
-      /@media \(max-width:\s*48rem\)\s*\{[\s\S]*\.content\s*\{[\s\S]*row-gap:\s*1\.5rem;/,
+      /@media \(max-width:\s*48rem\)\s*\{[\s\S]*\.content\s*\{[^}]*row-gap:\s*0\.75rem;/,
     );
   });
 
@@ -114,7 +114,7 @@ describe("projects vertical rhythm", () => {
     expect(sectionBlockRuleBody).toMatch(/gap:\s*1\.5rem;/);
     expect(sectionLabelRuleBody).toMatch(/font-size:\s*0\.875rem;/);
     expect(sectionLabelRuleBody).toMatch(/line-height:\s*var\(--rhythm-step\);/);
-    expect(metaListRuleBody).toMatch(/gap:\s*1\.5rem;/);
+    expect(metaListRuleBody).toMatch(/gap:\s*0\.5rem;/);
     expect(metaListRuleBody).toMatch(/margin:\s*1\.5rem 0 0;/);
   });
 });

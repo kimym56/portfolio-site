@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "public/character.mp4",
+    "sha256": "0fd062f25fcf13ec48f97786e434df1100c0649a1c87623b6ff8349ffee4511e",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "decodedFrameCount": 240
+  },
+  "coordinateConvention": "screen left = negative yaw; up = negative pitch; normalized apparent orientation estimates, not measured physical angles",
+  "faceReference": {
+    "sourceFrame": 239,
+    "x": 0.49635416666666665,
+    "y": 0.4388888888888889,
+    "sourcePixels": [
+      953,
+      474
+    ],
+    "method": "Manually reviewed approximate midpoint of pupils (858,478) and (1048,470); fixed for all poses; uncertainty ~4 source pixels"
+  },
+  "anchors": [
+    {
+      "sourceFrame": 24,
+      "yaw": 0,
+      "pitch": -0.7
+    },
+    {
+      "sourceFrame": 30,
+      "yaw": 0,
+      "pitch": -0.95
+    },
+    {
+      "sourceFrame": 36,
+      "yaw": 0,
+      "pitch": -1,
+      "name": "up"
+    },
+    {
+      "sourceFrame": 42,
+      "yaw": 0.15,
+      "pitch": -1
+    },
+    {
+      "sourceFrame": 48,
+      "yaw": 0.5,
+      "pitch": -1
+    },
+    {
+      "sourceFrame": 54,
+      "yaw": 1,
+      "pitch": -1,
+      "name": "upper-right"
+    },
+    {
+      "sourceFrame": 60,
+      "yaw": 1,
+      "pitch": -0.7
+    },
+    {
+      "sourceFrame": 66,
+      "yaw": 1,
+      "pitch": -0.3
+    },
+    {
+      "sourceFrame": 72,
+      "yaw": 1,
+      "pitch": -0.1
+    },
+    {
+      "sourceFrame": 78,
+      "yaw": 1,
+      "pitch": 0,
+      "name": "right"
+    },
+    {
+      "sourceFrame": 84,
+      "yaw": 1,
+      "pitch": 0.45
+    },
+    {
+      "sourceFrame": 90,
+      "yaw": 1,
+      "pitch": 0.9
+    },
+    {
+      "sourceFrame": 96,
+      "yaw": 1,
+      "pitch": 1,
+      "name": "lower-right"
+    },
+    {
+      "sourceFrame": 102,
+      "yaw": 0.75,
+      "pitch": 1
+    },
+    {
+      "sourceFrame": 108,
+      "yaw": 0.45,
+      "pitch": 1
+    },
+    {
+      "sourceFrame": 114,
+      "yaw": 0.15,
+      "pitch": 1
+    },
+    {
+      "sourceFrame": 120,
+      "yaw": 0,
+      "pitch": 1
+    },
+    {
+      "sourceFrame": 126,
+      "yaw": 0,
+      "pitch": 1,
+      "name": "down"
+    },
+    {
+      "sourceFrame": 144,
+      "yaw": -0.2,
+      "pitch": 1
+    },
+    {
+      "sourceFrame": 150,
+      "yaw": -0.55,
+      "pitch": 1
+    },
+    {
+      "sourceFrame": 156,
+      "yaw": -1,
+      "pitch": 1,
+      "name": "lower-left"
+    },
+    {
+      "sourceFrame": 174,
+      "yaw": -1,
+      "pitch": 0.5
+    },
+    {
+      "sourceFrame": 180,
+      "yaw": -1,
+      "pitch": 0.2
+    },
+    {
+      "sourceFrame": 186,
+      "yaw": -1,
+      "pitch": 0,
+      "name": "left"
+    },
+    {
+      "sourceFrame": 198,
+      "yaw": -1,
+      "pitch": -0.45
+    },
+    {
+      "sourceFrame": 204,
+      "yaw": -1,
+      "pitch": -0.85
+    },
+    {
+      "sourceFrame": 210,
+      "yaw": -1,
+      "pitch": -1,
+      "name": "upper-left"
+    },
+    {
+      "sourceFrame": 216,
+      "yaw": -0.75,
+      "pitch": -0.65
+    },
+    {
+      "sourceFrame": 222,
+      "yaw": -0.3,
+      "pitch": -0.25
+    },
+    {
+      "sourceFrame": 228,
+      "yaw": -0.05,
+      "pitch": -0.03
+    },
+    {
+      "sourceFrame": 234,
+      "yaw": 0,
+      "pitch": 0
+    },
+    {
+      "sourceFrame": 239,
+      "yaw": 0,
+      "pitch": 0,
+      "name": "center"
+    }
+  ],
+  "excludedRanges": [
+    {
+      "start": 0,
+      "end": 23,
+      "reason": "Initial open-mouth smile and expression settling; not the final neutral center"
+    },
+    {
+      "start": 132,
+      "end": 140,
+      "reason": "Blink and eyelid closing/reopening around frames 133\u2013139; conservative boundary exclusion"
+    },
+    {
+      "start": 162,
+      "end": 169,
+      "reason": "Blink and eyelid closing/reopening around frames 163\u2013168; conservative boundary exclusion"
+    },
+    {
+      "start": 190,
+      "end": 196,
+      "reason": "Blink and eyelid closing/reopening around frames 191\u2013195; conservative boundary exclusion"
+    }
+  ],
+  "metadataInterpolation": "Linear coordinates only between adjacent visually reviewed anchors; never create image pixels; omit all excluded frames and do not extrapolate before frame24 or after239",
+  "missingCanonicalPoses": [],
+  "sourceLimitations": [
+    "Perimeter sweep plus final upper-left-to-center return supplies sparse interior coverage, not a dense 2D grid",
+    "Shoulder/clothing drift exceeds <=1 CSS pixel gate at 480 CSS width; directional assets must not be promoted under strict constraints",
+    "Low-contrast sparkle watermark changes shape on bottom-right background; must be removed only in background pixels",
+    "Nonneutral mouth and blink ranges excluded; remaining smile shape differs with orientation"
+  ],
+  "promotion": {
+    "trackingApprovedUnderStrictBodyGate": false,
+    "fallbackSourceFrame": 239,
+    "authorization": "User explicitly approved: Enable tracking with source body movement. This relaxes only source-body stationarity, never cursor-driven transforms."
+  }
+}

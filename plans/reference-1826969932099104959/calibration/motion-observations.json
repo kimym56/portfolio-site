@@ -1,0 +1,2034 @@
+{
+  "method": "Real Chromium requestAnimationFrame samples of actual RotatingRole, with reference glyph textures. No fake clock.",
+  "frames": [
+    {
+      "time_s": -0.002801999988079075,
+      "exit": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(14.56px)"
+      }
+    },
+    {
+      "time_s": 0.016200000011920936,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.999243, 0.0389005, 0, 0, -0.0389005, 0.999243, 0, 0, 0, 0, 1)",
+        "opacity": "0.988307",
+        "filter": "blur(0.100111px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(14.56px)"
+      }
+    },
+    {
+      "time_s": 0.022900000011920923,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.996922, 0.0784018, 0, 0, -0.0784018, 0.996922, 0, 0, 0, 0, 1)",
+        "opacity": "0.972418",
+        "filter": "blur(0.231572px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(14.56px)"
+      }
+    },
+    {
+      "time_s": 0.03010000001192094,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.991663, 0.128862, 0, 0, -0.128862, 0.991663, 0, 0, 0, 0, 1)",
+        "opacity": "0.947219",
+        "filter": "blur(0.435611px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(14.56px)"
+      }
+    },
+    {
+      "time_s": 0.03700000001192092,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.9833, 0.181989, 0, 0, -0.181989, 0.9833, 0, 0, 0, 0, 1)",
+        "opacity": "0.915118",
+        "filter": "blur(0.692884px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(14.56px)"
+      }
+    },
+    {
+      "time_s": 0.05150000001192092,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.953907, 0.300103, 0, 0, -0.300103, 0.953907, 0, 0, 0, 0, 1)",
+        "opacity": "0.825202",
+        "filter": "blur(1.42756px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(14.56px)"
+      }
+    },
+    {
+      "time_s": 0.05840000001192095,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.934272, 0.356562, 0, 0, -0.356562, 0.934272, 0, 0, 0, 0, 1)",
+        "opacity": "0.774612",
+        "filter": "blur(1.8647px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(14.56px)"
+      }
+    },
+    {
+      "time_s": 0.07230000001192093,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.884656, 0.466244, 0, 0, -0.466244, 0.884656, 0, 0, 0, 0, 1)",
+        "opacity": "0.666654",
+        "filter": "blur(2.89408px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(14.56px)"
+      }
+    },
+    {
+      "time_s": 0.08540000001192095,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.827548, 0.561395, 0, 0, -0.561395, 0.827548, 0, 0, 0, 0, 1)",
+        "opacity": "0.566826",
+        "filter": "blur(4.00623px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(14.56px)"
+      }
+    },
+    {
+      "time_s": 0.0927000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.792329, 0.610095, 0, 0, -0.610095, 0.792329, 0, 0, 0, 0, 1)",
+        "opacity": "0.514558",
+        "filter": "blur(4.66551px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(14.56px)"
+      }
+    },
+    {
+      "time_s": 0.09940000001192095,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.75836, 0.651836, 0, 0, -0.651836, 0.75836, 0, 0, 0, 0, 1)",
+        "opacity": "0.469319",
+        "filter": "blur(5.28484px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(14.56px)"
+      }
+    },
+    {
+      "time_s": 0.11330000001192093,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.68437, 0.729135, 0, 0, -0.729135, 0.68437, 0, 0, 0, 0, 1)",
+        "opacity": "0.384389",
+        "filter": "blur(6.58148px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.00063674, -1, 0, 0, 1, 0.00063674, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(14.5557px)"
+      }
+    },
+    {
+      "time_s": 0.12070000001192091,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.643819, 0.765178, 0, 0, -0.765178, 0.643819, 0, 0, 0, 0, 1)",
+        "opacity": "0.344051",
+        "filter": "blur(7.26284px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.00704898, -0.999975, 0, 0, 0.999975, 0.00704898, 0, 0, 0, 0, 1)",
+        "opacity": "1.30195e-05",
+        "filter": "blur(14.5124px)"
+      }
+    },
+    {
+      "time_s": 0.12710000001192093,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.608491, 0.79356, 0, 0, -0.79356, 0.608491, 0, 0, 0, 0, 1)",
+        "opacity": "0.311772",
+        "filter": "blur(7.84px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.0188477, -0.999822, 0, 0, 0.999822, 0.0188477, 0, 0, 0, 0, 1)",
+        "opacity": "0.00138389",
+        "filter": "blur(14.4328px)"
+      }
+    },
+    {
+      "time_s": 0.13410000001192093,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.56986, 0.821742, 0, 0, -0.821742, 0.56986, 0, 0, 0, 0, 1)",
+        "opacity": "0.279093",
+        "filter": "blur(8.45396px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.0393919, -0.999224, 0, 0, 0.999224, 0.0393919, 0, 0, 0, 0, 1)",
+        "opacity": "0.00565888",
+        "filter": "blur(14.2941px)"
+      }
+    },
+    {
+      "time_s": 0.14100000001192092,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.532042, 0.846718, 0, 0, -0.846718, 0.532042, 0, 0, 0, 0, 1)",
+        "opacity": "0.249417",
+        "filter": "blur(9.03799px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.0685273, -0.997649, 0, 0, 0.997649, 0.0685273, 0, 0, 0, 0, 1)",
+        "opacity": "0.0130126",
+        "filter": "blur(14.0964px)"
+      }
+    },
+    {
+      "time_s": 0.14800000001192093,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.49418, 0.86936, 0, 0, -0.86936, 0.49418, 0, 0, 0, 0, 1)",
+        "opacity": "0.221723",
+        "filter": "blur(9.60629px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.108182, -0.994131, 0, 0, 0.994131, 0.108182, 0, 0, 0, 0, 1)",
+        "opacity": "0.023995",
+        "filter": "blur(13.8247px)"
+      }
+    },
+    {
+      "time_s": 0.15560000001192095,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.45389, 0.891058, 0, 0, -0.891058, 0.45389, 0, 0, 0, 0, 1)",
+        "opacity": "0.194223",
+        "filter": "blur(10.1935px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.163681, -0.986513, 0, 0, 0.986513, 0.163681, 0, 0, 0, 0, 1)",
+        "opacity": "0.0403424",
+        "filter": "blur(13.4365px)"
+      }
+    },
+    {
+      "time_s": 0.1687000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.387092, 0.922041, 0, 0, -0.922041, 0.387092, 0, 0, 0, 0, 1)",
+        "opacity": "0.152565",
+        "filter": "blur(11.1285px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.289091, -0.957302, 0, 0, 0.957302, 0.289091, 0, 0, 0, 0, 1)",
+        "opacity": "0.0805195",
+        "filter": "blur(12.5067px)"
+      }
+    },
+    {
+      "time_s": 0.1827000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.320322, 0.947309, 0, 0, -0.947309, 0.320322, 0, 0, 0, 0, 1)",
+        "opacity": "0.115237",
+        "filter": "blur(12.0172px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.450477, -0.892788, 0, 0, 0.892788, 0.450477, 0, 0, 0, 0, 1)",
+        "opacity": "0.141526",
+        "filter": "blur(11.1376px)"
+      }
+    },
+    {
+      "time_s": 0.19740000001192096,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.256245, 0.966612, 0, 0, -0.966612, 0.256245, 0, 0, 0, 0, 1)",
+        "opacity": "0.0830626",
+        "filter": "blur(12.8292px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.61537, -0.788239, 0, 0, 0.788239, 0.61537, 0, 0, 0, 0, 1)",
+        "opacity": "0.224553",
+        "filter": "blur(9.4224px)"
+      }
+    },
+    {
+      "time_s": 0.20360000001192094,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.231233, 0.972898, 0, 0, -0.972898, 0.231233, 0, 0, 0, 0, 1)",
+        "opacity": "0.0714318",
+        "filter": "blur(13.1356px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.675713, -0.737165, 0, 0, 0.737165, 0.675713, 0, 0, 0, 0, 1)",
+        "opacity": "0.264086",
+        "filter": "blur(8.68277px)"
+      }
+    },
+    {
+      "time_s": 0.21050000001192093,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.204864, 0.97879, 0, 0, -0.97879, 0.204864, 0, 0, 0, 0, 1)",
+        "opacity": "0.0597353",
+        "filter": "blur(13.4523px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.73457, -0.678533, 0, 0, 0.678533, 0.73457, 0, 0, 0, 0, 1)",
+        "opacity": "0.310035",
+        "filter": "blur(7.88492px)"
+      }
+    },
+    {
+      "time_s": 0.21740000001192095,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.180074, 0.983653, 0, 0, -0.983653, 0.180074, 0, 0, 0, 0, 1)",
+        "opacity": "0.0492809",
+        "filter": "blur(13.7442px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.784654, -0.619933, 0, 0, 0.619933, 0.784654, 0, 0, 0, 0, 1)",
+        "opacity": "0.356992",
+        "filter": "blur(7.13122px)"
+      }
+    },
+    {
+      "time_s": 0.22510000001192093,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.154302, 0.988024, 0, 0, -0.988024, 0.154302, 0, 0, 0, 0, 1)",
+        "opacity": "0.0389974",
+        "filter": "blur(14.0416px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.830946, -0.556353, 0, 0, 0.556353, 0.830946, 0, 0, 0, 0, 1)",
+        "opacity": "0.409316",
+        "filter": "blur(6.35363px)"
+      }
+    },
+    {
+      "time_s": 0.23130000001192094,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.135016, 0.990843, 0, 0, -0.990843, 0.135016, 0, 0, 0, 0, 1)",
+        "opacity": "0.03172",
+        "filter": "blur(14.2602px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.8617, -0.507418, 0, 0, 0.507418, 0.8617, 0, 0, 0, 0, 1)",
+        "opacity": "0.450587",
+        "filter": "blur(5.77876px)"
+      }
+    },
+    {
+      "time_s": 0.23900000001192093,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.112892, 0.993607, 0, 0, -0.993607, 0.112892, 0, 0, 0, 0, 1)",
+        "opacity": "0.0238598",
+        "filter": "blur(14.5066px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.892975, -0.450107, 0, 0, 0.450107, 0.892975, 0, 0, 0, 0, 1)",
+        "opacity": "0.5",
+        "filter": "blur(5.12705px)"
+      }
+    },
+    {
+      "time_s": 0.24510000001192095,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.0968039, 0.995303, 0, 0, -0.995303, 0.0968039, 0, 0, 0, 0, 1)",
+        "opacity": "0.0185137",
+        "filter": "blur(14.6828px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.913129, -0.40767, 0, 0, 0.40767, 0.913129, 0, 0, 0, 0, 1)",
+        "opacity": "0.537312",
+        "filter": "blur(4.65697px)"
+      }
+    },
+    {
+      "time_s": 0.25230000001192093,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.0794488, 0.996839, 0, 0, -0.996839, 0.0794488, 0, 0, 0, 0, 1)",
+        "opacity": "0.0131551",
+        "filter": "blur(14.8699px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.932543, -0.361059, 0, 0, 0.361059, 0.932543, 0, 0, 0, 0, 1)",
+        "opacity": "0.578996",
+        "filter": "blur(4.1506px)"
+      }
+    },
+    {
+      "time_s": 0.25930000001192094,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.0642639, 0.997933, 0, 0, -0.997933, 0.0642639, 0, 0, 0, 0, 1)",
+        "opacity": "0.00888644",
+        "filter": "blur(15.0311px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.947644, -0.319329, 0, 0, 0.319329, 0.947644, 0, 0, 0, 0, 1)",
+        "opacity": "0.616952",
+        "filter": "blur(3.70431px)"
+      }
+    },
+    {
+      "time_s": 0.27290000001192094,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.0394748, 0.999221, 0, 0, -0.999221, 0.0394748, 0, 0, 0, 0, 1)",
+        "opacity": "0.00308064",
+        "filter": "blur(15.2886px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.968775, -0.24794, 0, 0, 0.24794, 0.968775, 0, 0, 0, 0, 1)",
+        "opacity": "0.683441",
+        "filter": "blur(2.95131px)"
+      }
+    },
+    {
+      "time_s": 0.2877000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.0194579, 0.999811, 0, 0, -0.999811, 0.0194579, 0, 0, 0, 0, 1)",
+        "opacity": "0.000213403",
+        "filter": "blur(15.4907px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.982999, -0.183612, 0, 0, 0.183612, 0.982999, 0, 0, 0, 0, 1)",
+        "opacity": "0.745499",
+        "filter": "blur(2.27705px)"
+      }
+    },
+    {
+      "time_s": 0.2945000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.0126487, 0.99992, 0, 0, -0.99992, 0.0126487, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.558px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.987395, -0.158275, 0, 0, 0.158275, 0.987395, 0, 0, 0, 0, 1)",
+        "opacity": "0.770715",
+        "filter": "blur(2.0104px)"
+      }
+    },
+    {
+      "time_s": 0.30090000001192097,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.00759181, 0.999971, 0, 0, -0.999971, 0.00759181, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.6073px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.990619, -0.13665, 0, 0, 0.13665, 0.990619, 0, 0, 0, 0, 1)",
+        "opacity": "0.792702",
+        "filter": "blur(1.78136px)"
+      }
+    },
+    {
+      "time_s": 0.3078000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.00359101, 0.999994, 0, 0, -0.999994, 0.00359101, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.6459px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.993296, -0.1156, 0, 0, 0.1156, 0.993296, 0, 0, 0, 0, 1)",
+        "opacity": "0.814628",
+        "filter": "blur(1.55632px)"
+      }
+    },
+    {
+      "time_s": 0.3146000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.00110381, 0.999999, 0, 0, -0.999999, 0.00110381, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.6696px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.995283, -0.0970097, 0, 0, 0.0970097, 0.995283, 0, 0, 0, 0, 1)",
+        "opacity": "0.834541",
+        "filter": "blur(1.35502px)"
+      }
+    },
+    {
+      "time_s": 0.32860000001192086,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.997892, -0.0648995, 0, 0, 0.0648995, 0.997892, 0, 0, 0, 0, 1)",
+        "opacity": "0.870697",
+        "filter": "blur(0.998168px)"
+      }
+    },
+    {
+      "time_s": 0.342500000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.999184, -0.040382, 0, 0, 0.040382, 0.999184, 0, 0, 0, 0, 1)",
+        "opacity": "0.900817",
+        "filter": "blur(0.711437px)"
+      }
+    },
+    {
+      "time_s": 0.3501000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.999557, -0.0297572, 0, 0, 0.0297572, 0.999557, 0, 0, 0, 0, 1)",
+        "opacity": "0.915108",
+        "filter": "blur(0.579824px)"
+      }
+    },
+    {
+      "time_s": 0.3563000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.999748, -0.0224299, 0, 0, 0.0224299, 0.999748, 0, 0, 0, 0, 1)",
+        "opacity": "0.92572",
+        "filter": "blur(0.484481px)"
+      }
+    },
+    {
+      "time_s": 0.36320000001192093,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.999878, -0.0156091, 0, 0, 0.0156091, 0.999878, 0, 0, 0, 0, 1)",
+        "opacity": "0.936489",
+        "filter": "blur(0.39028px)"
+      }
+    },
+    {
+      "time_s": 0.3702000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.99995, -0.0100465, 0, 0, 0.0100465, 0.99995, 0, 0, 0, 0, 1)",
+        "opacity": "0.946356",
+        "filter": "blur(0.306772px)"
+      }
+    },
+    {
+      "time_s": 0.3841000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0.999996, -0.00275978, 0, 0, 0.00275978, 0.999996, 0, 0, 0, 0, 1)",
+        "opacity": "0.963029",
+        "filter": "blur(0.174176px)"
+      }
+    },
+    {
+      "time_s": 0.40490000001192095,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "0.98148",
+        "filter": "blur(0.0494471px)"
+      }
+    },
+    {
+      "time_s": 0.412000000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "0.986176",
+        "filter": "blur(0.025003px)"
+      }
+    },
+    {
+      "time_s": 0.42650000001192095,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "0.993483",
+        "filter": "blur(0.000914315px)"
+      }
+    },
+    {
+      "time_s": 0.4472000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "0.99909",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.47440000001192095,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.5028000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.5159000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.543900000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.5723000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.6001000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.6139000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.634500000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.6412000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.6483000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.6620000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.6687000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.675900000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.682900000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.6896000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.6974000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.7035000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.710900000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.717400000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.7251000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.731300000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.7382000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.7459000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.7599000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.7662000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.773400000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.786800000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.793900000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.800800000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.808500000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.814500000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.821500000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.8286000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.8358000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.843000000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.8499000000119208,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.857000000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.863500000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.8709000000119208,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.8773000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.8848000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.8917000000119211,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.8979000000119208,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.9056000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.9120000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.918800000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.925700000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.9331000000119208,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.939700000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.9473000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.953700000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.960700000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.9678000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.9749000000119208,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.982000000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.9884000000119209,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 0.995500000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.0028000000119208,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.009700000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.016700000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.0229000000119208,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.030300000011921,
+      "exit": {
+        "transform": "matrix3d(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1)",
+        "opacity": "0",
+        "filter": "blur(15.68px)"
+      },
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.037600000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.044000000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.051000000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.0576000000119208,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.0651000000119208,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.071500000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.0787000000119211,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.0856000000119208,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.092500000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.100100000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.106300000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.1133000000119209,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.120200000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.1278000000119208,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.134000000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.141300000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.1484000000119208,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.154900000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.162700000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.169500000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.1761000000119208,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.182800000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.189600000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.196500000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.203600000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.211200000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.2180000000119209,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.225100000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.232000000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.2389000000119208,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.245900000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.2523000000119209,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.259800000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.266100000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.2729000000119208,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.2806000000119209,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.287000000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.294500000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.301500000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.308300000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.3153000000119208,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.321500000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.329200000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.3354000000119208,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.3431000000119209,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.350000000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.357000000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.3639000000119208,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.370900000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.377500000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.384800000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.391700000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.398600000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.404800000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.412000000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.418700000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.426500000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.432800000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.4404000000119208,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.447200000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.4541000000119209,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.461200000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.467400000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.475100000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.482000000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.4889000000119208,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.495900000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    },
+    {
+      "time_s": 1.502000000011921,
+      "exit": null,
+      "enter": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "opacity": "1",
+        "filter": "blur(0px)"
+      }
+    }
+  ]
+}

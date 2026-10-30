@@ -36,7 +36,7 @@ describe("project motion consistency", () => {
       /@keyframes projectOnceReveal\s*\{[\s\S]*?\n\}/,
     );
 
-    expect(filterReveal).toMatch(/transform:\s*translateY\(10px\);/);
+    expect(filterReveal).toMatch(/transform:\s*translateY\((?:10px|0\.625rem)\);/);
     expect(filterReveal).not.toMatch(/filter:/);
   });
 
@@ -44,19 +44,22 @@ describe("project motion consistency", () => {
     const detailCss = readFile("components/project-detail.module.css");
 
     expect(detailCss).toMatch(
-      /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{[\s\S]*\.detailRow\[data-row-visibility="hidden"\]\s+\.detailCopy,\s*\.detailRow\[data-row-visibility="hidden"\]\s+\.mediaCard\s*\{[\s\S]*opacity:\s*0;[\s\S]*transform:\s*translateY\(10px\);/,
+      /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{[\s\S]*\.panel\[data-row-reveal="enabled"\]\s+\.detailRow\[data-row-visibility="hidden"\]\s+\.detailCopy,\s*\.panel\[data-row-reveal="enabled"\]\s+\.detailRow\[data-row-visibility="hidden"\]\s+\.mediaCard\s*\{[\s\S]*opacity:\s*0;[\s\S]*transform:\s*translateY\((?:10px|0\.625rem)\);/,
     );
     expect(detailCss).toMatch(
-      /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{[\s\S]*\.detailRow\[data-row-visibility="visible"\]\s+\.detailCopy,\s*\.detailRow\[data-row-visibility="visible"\]\s+\.mediaCard\s*\{[\s\S]*animation:\s*projectDetailRowReveal\s+600ms\s+ease\s+both;/,
+      /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{[\s\S]*\.panel\[data-row-reveal="enabled"\]\s+\.detailRow\[data-row-visibility="visible"\]\s+\.detailCopy,\s*\.panel\[data-row-reveal="enabled"\]\s+\.detailRow\[data-row-visibility="visible"\]\s+\.mediaCard\s*\{[\s\S]*animation:\s*projectDetailRowReveal\s+600ms\s+ease\s+both;/,
     );
     expect(detailCss).toMatch(
-      /\.detailRow\[data-row-visibility="visible"\]\s+\.mediaCard\s*\{[\s\S]*animation-delay:\s*120ms;/,
+      /\.panel\[data-row-reveal="enabled"\]\s+\.detailRow\[data-row-visibility="visible"\]\s+\.mediaCard\s*\{[\s\S]*animation-delay:\s*120ms;/,
+    );
+    expect(detailCss).toMatch(
+      /\.panel\[data-row-reveal="enabled"\]\s+\.detailRow:focus-within\s+\.detailCopy,\s*\.panel\[data-row-reveal="enabled"\]\s+\.detailRow:focus-within\s+\.mediaCard,\s*\.panel\[data-row-reveal="enabled"\]\s+\.detailRow\[data-row-focus-revealed="true"\]\s+\.detailCopy,\s*\.panel\[data-row-reveal="enabled"\]\s+\.detailRow\[data-row-focus-revealed="true"\]\s+\.mediaCard\s*\{[^}]*animation:\s*none;[^}]*opacity:\s*1;[^}]*transform:\s*none;/,
     );
     expect(detailCss).toMatch(
       /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.detailRow\s+\.detailCopy,\s*\.detailRow\s+\.mediaCard\s*\{[\s\S]*animation:\s*none;[\s\S]*opacity:\s*1;[\s\S]*transform:\s*none;/,
     );
     expect(detailCss).toMatch(
-      /@keyframes\s+projectDetailRowReveal\s*\{[\s\S]*opacity:\s*0;[\s\S]*transform:\s*translateY\(10px\);[\s\S]*opacity:\s*1;[\s\S]*transform:\s*none;/,
+      /@keyframes\s+projectDetailRowReveal\s*\{[\s\S]*opacity:\s*0;[\s\S]*transform:\s*translateY\((?:10px|0\.625rem)\);[\s\S]*opacity:\s*1;[\s\S]*transform:\s*none;/,
     );
   });
 });

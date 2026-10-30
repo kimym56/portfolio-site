@@ -88,6 +88,9 @@ describe("SiteHeader", () => {
     expect(screen.queryByLabelText("Language selector")).not.toBeInTheDocument();
     expect(screen.getByText("theme-toggle")).toBeInTheDocument();
     expect(screen.getByText("grid-overlay-toggle")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Toggle cursor debug overlay" })).toHaveAttribute("aria-pressed", "false");
+    const devToggle = screen.getByRole("button", { name: "Toggle dev features" });
+    expect(screen.getByRole("link", { name: "YMKim" }).nextElementSibling).toBe(devToggle);
   });
 
   it("hides the grid overlay toggle when the shell disables it", () => {
@@ -104,6 +107,8 @@ describe("SiteHeader", () => {
     );
 
     expect(screen.queryByText("grid-overlay-toggle")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Toggle dev features" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Toggle cursor debug overlay" })).not.toBeInTheDocument();
     expect(screen.getByText("theme-toggle")).toBeInTheDocument();
   });
 

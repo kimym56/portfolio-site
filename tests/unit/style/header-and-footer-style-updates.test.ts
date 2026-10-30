@@ -9,7 +9,7 @@ describe("header/footer style updates", () => {
 
     expect(cssContent).toMatch(/\[aria-current="page"\]/);
     expect(cssContent).toMatch(/\.navLink:hover,[\s\S]*?font-weight:\s*800;/);
-    expect(cssContent).not.toMatch(/\.navLink\s*\{[\s\S]*?\bborder:/);
+    expect(cssContent).not.toMatch(/\.navLink\s*\{[^}]*\bborder:/);
     expect(cssContent).not.toMatch(/border-color:\s*var\(--border\);/);
     expect(cssContent).not.toMatch(/background:\s*var\(--surface-soft\);/);
   });

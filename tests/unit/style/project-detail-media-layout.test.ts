@@ -41,21 +41,21 @@ describe("project detail media layout", () => {
     );
   });
 
-  it("expands hovered comparison media halves without resizing the outer frame", () => {
+  it("keeps pointer halves fixed while revealing a full canvas with clip-path", () => {
     const cssContent = readProjectDetailCss();
-
-    expect(cssContent).toMatch(
-      /\.mediaComparisonFrame\s*\{[\s\S]*?display:\s*flex;[\s\S]*?overflow:\s*hidden;[\s\S]*?width:\s*100%;/,
-    );
-    expect(cssContent).toMatch(
-      /\.mediaComparisonPane\s*\{[\s\S]*?flex:\s*1 1 50%;/,
-    );
-    expect(cssContent).toMatch(
-      /@media \(hover:\s*hover\) and \(pointer:\s*fine\)\s*\{[\s\S]*?\.mediaComparisonFrame:hover \.mediaComparisonPane[\s\S]*?flex-basis:\s*0%;[\s\S]*?\.mediaComparisonFrame \.mediaComparisonPane:hover[\s\S]*?flex-basis:\s*100%;/,
-    );
-    expect(cssContent).toMatch(
-      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\.mediaComparisonPane\s*\{[\s\S]*?transition:\s*none;/,
-    );
+    expect(cssContent).toMatch(/\.mediaComparisonFrame\s*\{[^}]*display:\s*flex;[^}]*overflow:\s*hidden;[^}]*width:\s*100%;/);
+    expect(cssContent).toMatch(/\.mediaComparisonPane\s*\{[^}]*flex:\s*0 0 50%;/);
+    expect(cssContent).toMatch(/\.mediaComparisonVisual\s*\{[^}]*background:\s*var\(--surface\);[^}]*pointer-events:\s*none;/);
+    expect(cssContent).toContain("@supports (clip-path: inset(0 50% 0 0)) and selector(:has(*))");
+    expect(cssContent).toMatch(/\.mediaComparisonVisual\s*\{[^}]*position:\s*absolute;[^}]*width:\s*200%;/);
+    for (const mask of ["inset(0 50% 0 0)", "inset(0 0 0 0)", "inset(0 100% 0 0)"]) {
+      expect(cssContent).toContain(`clip-path: ${mask};`);
+    }
+    expect(cssContent).toContain('@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
+    expect(cssContent).toContain('transition: clip-path 300ms cubic-bezier(0.645, 0.045, 0.355, 1);');
+    expect(cssContent).toMatch(/@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\.mediaComparisonVisual\s*\{[^}]*transition:\s*none;/);
+    expect(cssContent).toMatch(/\.mediaComparisonPane\[data-media-role="mimesis"\] \.mediaComparisonLabel\s*\{[^}]*left:\s*auto;[^}]*right:\s*0.5rem;/);
+    expect(cssContent).not.toMatch(/transition:\s*flex|flex-basis:|flex-grow:/);
   });
 
   it("fills both comparison halves with media content", () => {

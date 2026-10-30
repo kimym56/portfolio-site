@@ -1,0 +1,218 @@
+{
+  "method": "Nearest image-state match for first S (80x170 ROI at x284,y270), native timestamps, every second ROI pixel. Linear fit t_slow=a*t_normal+b. Approximate recorded playback ratio, not CSS timing/source verification.",
+  "slowdown_ratio": 0.5103263977575121,
+  "offset_seconds": 3.642775986022061,
+  "fit_rms_seconds": 0.28187292927242946,
+  "matches": [
+    {
+      "normal_frame": 28,
+      "normal_time": 0.483333,
+      "slow_frame": 202,
+      "slow_time": 3.683333,
+      "pixel_mse": 22.411
+    },
+    {
+      "normal_frame": 29,
+      "normal_time": 0.5,
+      "slow_frame": 204,
+      "slow_time": 3.716667,
+      "pixel_mse": 122.12
+    },
+    {
+      "normal_frame": 30,
+      "normal_time": 0.516667,
+      "slow_frame": 206,
+      "slow_time": 3.75,
+      "pixel_mse": 115.584
+    },
+    {
+      "normal_frame": 31,
+      "normal_time": 0.533333,
+      "slow_frame": 208,
+      "slow_time": 3.783333,
+      "pixel_mse": 132.689
+    },
+    {
+      "normal_frame": 32,
+      "normal_time": 0.55,
+      "slow_frame": 211,
+      "slow_time": 3.833333,
+      "pixel_mse": 81.163
+    },
+    {
+      "normal_frame": 33,
+      "normal_time": 0.566667,
+      "slow_frame": 214,
+      "slow_time": 3.883333,
+      "pixel_mse": 35.198
+    },
+    {
+      "normal_frame": 34,
+      "normal_time": 0.583333,
+      "slow_frame": 217,
+      "slow_time": 3.933333,
+      "pixel_mse": 22.649
+    },
+    {
+      "normal_frame": 35,
+      "normal_time": 0.6,
+      "slow_frame": 220,
+      "slow_time": 4.0,
+      "pixel_mse": 12.207
+    },
+    {
+      "normal_frame": 36,
+      "normal_time": 0.616667,
+      "slow_frame": 221,
+      "slow_time": 4.016667,
+      "pixel_mse": 25.988
+    },
+    {
+      "normal_frame": 37,
+      "normal_time": 0.633333,
+      "slow_frame": 222,
+      "slow_time": 4.033333,
+      "pixel_mse": 67.05
+    },
+    {
+      "normal_frame": 38,
+      "normal_time": 0.65,
+      "slow_frame": 223,
+      "slow_time": 4.05,
+      "pixel_mse": 122.225
+    },
+    {
+      "normal_frame": 39,
+      "normal_time": 0.666667,
+      "slow_frame": 225,
+      "slow_time": 4.083333,
+      "pixel_mse": 212.249
+    },
+    {
+      "normal_frame": 40,
+      "normal_time": 0.683333,
+      "slow_frame": 225,
+      "slow_time": 4.083333,
+      "pixel_mse": 398.529
+    },
+    {
+      "normal_frame": 41,
+      "normal_time": 0.7,
+      "slow_frame": 226,
+      "slow_time": 4.1,
+      "pixel_mse": 752.653
+    },
+    {
+      "normal_frame": 42,
+      "normal_time": 0.716667,
+      "slow_frame": 240,
+      "slow_time": 4.333333,
+      "pixel_mse": 1022.278
+    },
+    {
+      "normal_frame": 43,
+      "normal_time": 0.733333,
+      "slow_frame": 246,
+      "slow_time": 4.45,
+      "pixel_mse": 702.137
+    },
+    {
+      "normal_frame": 44,
+      "normal_time": 0.75,
+      "slow_frame": 251,
+      "slow_time": 4.533333,
+      "pixel_mse": 507.007
+    },
+    {
+      "normal_frame": 45,
+      "normal_time": 0.766667,
+      "slow_frame": 258,
+      "slow_time": 4.65,
+      "pixel_mse": 289.0
+    },
+    {
+      "normal_frame": 46,
+      "normal_time": 0.8,
+      "slow_frame": 201,
+      "slow_time": 3.666667,
+      "pixel_mse": 635.446
+    },
+    {
+      "normal_frame": 47,
+      "normal_time": 0.816667,
+      "slow_frame": 201,
+      "slow_time": 3.666667,
+      "pixel_mse": 196.076
+    },
+    {
+      "normal_frame": 49,
+      "normal_time": 0.85,
+      "slow_frame": 201,
+      "slow_time": 3.666667,
+      "pixel_mse": 28.382
+    },
+    {
+      "normal_frame": 50,
+      "normal_time": 0.866667,
+      "slow_frame": 201,
+      "slow_time": 3.666667,
+      "pixel_mse": 73.442
+    }
+  ],
+  "reliable_outgoing_phase_fit": {
+    "slowdown_ratio": 2.8214294896516026,
+    "rms_seconds": 0.010581259432144427,
+    "matches": [
+      {
+        "normal_frame": 29,
+        "normal_time": 0.5,
+        "slow_frame": 204,
+        "slow_time": 3.716667,
+        "pixel_mse": 122.12
+      },
+      {
+        "normal_frame": 30,
+        "normal_time": 0.516667,
+        "slow_frame": 206,
+        "slow_time": 3.75,
+        "pixel_mse": 115.584
+      },
+      {
+        "normal_frame": 31,
+        "normal_time": 0.533333,
+        "slow_frame": 208,
+        "slow_time": 3.783333,
+        "pixel_mse": 132.689
+      },
+      {
+        "normal_frame": 32,
+        "normal_time": 0.55,
+        "slow_frame": 211,
+        "slow_time": 3.833333,
+        "pixel_mse": 81.163
+      },
+      {
+        "normal_frame": 33,
+        "normal_time": 0.566667,
+        "slow_frame": 214,
+        "slow_time": 3.883333,
+        "pixel_mse": 35.198
+      },
+      {
+        "normal_frame": 34,
+        "normal_time": 0.583333,
+        "slow_frame": 217,
+        "slow_time": 3.933333,
+        "pixel_mse": 22.649
+      },
+      {
+        "normal_frame": 35,
+        "normal_time": 0.6,
+        "slow_frame": 220,
+        "slow_time": 4.0,
+        "pixel_mse": 12.207
+      }
+    ]
+  },
+  "full_cycle_fit_rejected": "Unconstrained nearest-state matching confuses incoming/settled frames with pre-motion state; original full-cycle linear ratio is invalid. Outgoing phase gives approximate ratio only; confirm incoming landmarks separately."
+}
