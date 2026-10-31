@@ -23,7 +23,7 @@
 .stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
   isolation: isolate;
   padding-bottom: 1rem;
   container-type: inline-size;
@@ -78,9 +78,7 @@
   .note[data-revealed="true"] .story { --vellum: var(--vellum-readable); }
 }
 
-.note[data-story-layout="layered"] .story { align-self: stretch; }
-
-.note[data-story-layout="split"] .stage { gap: 2rem; }
+.note[data-story-layout="split"] .stage { gap: 2rem; grid-auto-rows: 1fr; }
 .note[data-story-layout="split"] .overview,
 .note[data-story-layout="split"] .story { grid-area: auto; margin: 0; }
 
@@ -91,10 +89,6 @@
   .note[data-story-layout="split"] :is(.overview, .story) {
     min-height: 68cqi;
     padding: clamp(1.5rem, 2.75cqi, 3rem);
-  }
-  .note[data-story-layout="split"] .story {
-    position: sticky;
-    top: 2rem;
   }
 }
 

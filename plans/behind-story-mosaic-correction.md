@@ -101,3 +101,9 @@ All 13 story browser checks passed, including layout geometry, keyboard/reduced-
 Changed both paper sheets and the header from the fast 280ms ease-out to a 600ms transition using `cubic-bezier(0.645, 0.045, 0.355, 1)`. This gives the large horizontal movement a gentler start and finish in both directions. Keyboard and reduced-motion changes remain immediate. Existing layout animation remains interruptible and does not scale text.
 
 All 13 story browser checks, TypeScript, targeted ESLint, and whitespace checks passed. Frame sampling in both directions confirmed a roughly 600ms settle, zero vertical translation, unit text scale, and both sheets moving together. Rapid reversal settled in the requested Split View.
+
+## Equal paper heights — 2026-10-31
+
+Both sheets now stretch to the taller content in the shared grid row. Stacked mobile sheets use equal fractional rows, and the story sheet no longer has an independent sticky position. This preserves equal paper heights and aligned edges without measuring content in JavaScript or cropping it.
+
+The new height assertion first failed with a 1,305px difference, then passed after the CSS correction. All 13 story browser checks and targeted lint passed. Separate browser measurements confirmed identical sheet heights in desktop Split View (2,121px), Layered View (2,216.72px), and mobile Split View (2,139px). Inspected the aligned bottom edges in `/tmp/mosu-paper-equal-height-bottoms.png`.

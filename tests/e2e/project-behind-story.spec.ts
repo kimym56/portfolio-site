@@ -79,6 +79,7 @@ for (const title of ["Sellpath", "Mimesis"]) {
     const boxes = await Promise.all([overview.boundingBox(), paper.boundingBox()]);
     expect(boxes[0]!.x + boxes[0]!.width).toBeLessThan(boxes[1]!.x);
     expect(Math.abs(boxes[0]!.y - boxes[1]!.y)).toBeLessThan(1);
+    expect(Math.abs(boxes[0]!.height - boxes[1]!.height)).toBeLessThan(1);
     const image = await page.getByTestId("project-detail-row").first().locator("figure").boundingBox();
     expect(image!.x).toBeGreaterThanOrEqual(boxes[0]!.x);
     expect(image!.y + image!.height).toBeLessThanOrEqual(boxes[0]!.y + boxes[0]!.height);
@@ -96,6 +97,7 @@ for (const title of ["Sellpath", "Mimesis"]) {
     const layeredOverview = await overview.boundingBox();
     const layeredStory = await paper.boundingBox();
     expect(Math.abs(layeredStory!.y - layeredOverview!.y)).toBeLessThan(1);
+    expect(Math.abs(layeredStory!.height - layeredOverview!.height)).toBeLessThan(1);
     expect(layeredStory!.x).toBeLessThan(layeredOverview!.x + layeredOverview!.width);
     const layeredTop = await overview.evaluate((element) => element.getBoundingClientRect().top + scrollY);
     expect(layeredTop).toBeCloseTo(originalTop, 0);
@@ -242,6 +244,11 @@ for (const theme of ["light", "dark"]) {
     await page.getByRole("button", { name: "Switch to split view" }).click();
     await expect(body).toBeVisible();
     await noteInViewport(page);
+    const paperHeights = await page.getByTestId("project-behind-story").evaluate((element) => [
+      element.querySelector('[data-testid="project-story-overview"]')!.getBoundingClientRect().height,
+      element.querySelector('[aria-label^="Behind story"]')!.getBoundingClientRect().height,
+    ]);
+    expect(Math.abs(paperHeights[0] - paperHeights[1])).toBeLessThan(1);
     await page.screenshot({ path: test.info().outputPath(`story-${theme}-320.png`), fullPage: true });
   });
 }
