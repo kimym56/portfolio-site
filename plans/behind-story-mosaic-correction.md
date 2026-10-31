@@ -95,3 +95,9 @@ Browser measurements now show both sheets at document y=360px in both modes on S
 Inspected MOSU menu photographs from 2023 and September 2026, including the physically layered food/wine menu, and checked its official 2024 print menu. Reference links and the material interpretation are recorded in `behind-story-design-research.md` and its Korean translation. The sheet CSS now uses neutral off-white stock, fine static grain, plain edges, shallow contact shadows, an 8px registration offset, and 1.25px diffusion. Removed inset frames and the broad warm gradient. Revealed story text gets a more opaque paper backing, with an analogous charcoal palette in dark mode. Centered placement, the stable vertical anchor, and existing motion remain intact.
 
 All 13 story browser checks passed, including layout geometry, keyboard/reduced-motion behavior, enlarged text in both themes, reveal focus, and lightbox use. Desktop light/dark and narrow-screen previews were inspected under `/tmp/mosu-paper-*.png`. This update changes CSS and research notes only; it adds no dependencies or downloaded photographic assets.
+
+## Slower split/layered motion — 2026-10-31
+
+Changed both paper sheets and the header from the fast 280ms ease-out to a 600ms transition using `cubic-bezier(0.645, 0.045, 0.355, 1)`. This gives the large horizontal movement a gentler start and finish in both directions. Keyboard and reduced-motion changes remain immediate. Existing layout animation remains interruptible and does not scale text.
+
+All 13 story browser checks, TypeScript, targeted ESLint, and whitespace checks passed. Frame sampling in both directions confirmed a roughly 600ms settle, zero vertical translation, unit text scale, and both sheets moving together. Rapid reversal settled in the requested Split View.

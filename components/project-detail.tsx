@@ -59,8 +59,8 @@ export function ProjectDetail({
   const [splitStory, setSplitStory] = useState(true);
   const [animateLayout, setAnimateLayout] = useState(false);
   const layoutTransition = {
-    duration: animateLayout && !shouldReduceMotion ? 0.28 : 0,
-    ease: [0.25, 1, 0.5, 1] as const,
+    duration: animateLayout && !shouldReduceMotion ? 0.6 : 0,
+    ease: [0.645, 0.045, 0.355, 1] as const,
   };
   const closeLightbox = useCallback(() => setExpandedImage(null), []);
   const resolvedActiveComparisonIndex = shouldReduceMotion

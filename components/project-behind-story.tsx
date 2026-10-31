@@ -45,7 +45,7 @@ export function ProjectBehindStory({
       <div className={styles.stage} id={`${id}-stage`}>
         <motion.div
           layout="position"
-          transition={{ duration: animateLayout && !shouldReduceMotion ? 0.28 : 0, ease: [0.25, 1, 0.5, 1] }}
+          transition={{ duration: animateLayout && !shouldReduceMotion ? 0.6 : 0, ease: [0.645, 0.045, 0.355, 1] }}
           className={styles.overview}
           inert={!split}
           data-testid="project-story-overview"
@@ -54,7 +54,7 @@ export function ProjectBehindStory({
         </motion.div>
         <motion.section
           layout="position"
-          transition={{ duration: animateLayout && !shouldReduceMotion ? 0.28 : 0, ease: [0.25, 1, 0.5, 1] }}
+          transition={{ duration: animateLayout && !shouldReduceMotion ? 0.6 : 0, ease: [0.645, 0.045, 0.355, 1] }}
           className={styles.story}
           aria-label={`Behind story · ${projectTitle}`}
         >
