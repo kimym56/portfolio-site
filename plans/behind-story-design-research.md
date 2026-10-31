@@ -206,3 +206,11 @@ Compare the recommended foldout with a clearly labeled mosaic reveal using the s
 For a future implementation, check desktop and mobile layouts, both alternating row directions, a project without media, both themes, keyboard operation, reduced motion, increased text size, and rapid open/close reversals. Inspect that existing media comparison, lightbox, and row reveal behavior remains independent.
 
 The first version should contain one clear invitation, one short story, and one restrained unfold. Reserve split/overlap for a story whose visual evidence makes the comparison useful.
+
+## MOSU menu reference — 2026-10-31
+
+The user selected MOSU Seoul's physical layered menu as the reference for the implemented two-paper presentation. A [September 2026 visit](https://mania.kr/g2/bbs/board.php?bo_table=freetalk&wr_id=15192433) includes a [close-up of the combined food and wine sheets](https://cdn.mania.kr/nbamania/file/2609/freetalk_15192433_20260911172520_3c5b634141d1ea2d.jpg): the two lists register vertically through translucent paper. The visible material is pale, matte-looking, and minimally decorated, with fine cut edges and ample space between entries. The photographs do not establish the exact paper stock or weight.
+
+An [earlier menu photograph](https://seoulshopper.com/blogs/restaurants/mosu-3-star-michelin) and [MOSU's official 2024 menu PDF](https://cdn.data.mosuseoul.com/Dinner-20240728141332.pdf) also show restrained typography and plain, unframed pages.
+
+Applied to the portfolio: neutral off-white stock, a thin translucent foreground, subtle static grain, fine outer edges, shallow contact shadows, generous paragraph spacing, and an 8px horizontal offset. Removed the decorative inset frames and broad warm gradients. Reduce diffusion to 1.25px so the layer reads as thin paper; increase foreground opacity after reveal for readable paragraphs. This adapts the material and registration rather than reproducing MOSU's logo, menu text, or dish/pairing content structure. Existing project typography, centered overlap, stable vertical anchor, mosaic, and motion behavior remain in place. Dark mode uses an analogous muted charcoal paper.
