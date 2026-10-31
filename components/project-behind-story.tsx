@@ -47,11 +47,17 @@ export function ProjectBehindStory({
           layout="position"
           transition={{ duration: animateLayout && !shouldReduceMotion ? 0.28 : 0, ease: [0.25, 1, 0.5, 1] }}
           className={styles.overview}
+          inert={!split}
           data-testid="project-story-overview"
         >
           {children}
         </motion.div>
-        <section className={styles.story} aria-label={`Behind story · ${projectTitle}`}>
+        <motion.section
+          layout="position"
+          transition={{ duration: animateLayout && !shouldReduceMotion ? 0.28 : 0, ease: [0.25, 1, 0.5, 1] }}
+          className={styles.story}
+          aria-label={`Behind story · ${projectTitle}`}
+        >
           <div className={styles.controls}>
             <span className={styles.label}>Behind story</span>
           </div>
@@ -92,7 +98,7 @@ export function ProjectBehindStory({
               <p>{story.reflection}</p>
             </div>
           </div>
-        </section>
+        </motion.section>
       </div>
     </div>
   );

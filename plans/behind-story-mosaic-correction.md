@@ -81,3 +81,11 @@ Pointer view changes use 280ms position-only layout motion through the existing 
 Verification: 29/29 focused unit tests, 13/13 story browser tests, and 2/2 existing comparison geometry checks passed. New checks cover every section belonging to the original sheet, centered compact width and matching header width, portrait story proportions, continuous backing-sheet height, position-only animation without text scaling, and static keyboard layout changes. TypeScript, targeted ESLint, and whitespace checks passed. Desktop light/dark and narrow-screen captures were inspected; examples are `/tmp/portrait-split-desktop.png`, `/tmp/portrait-split-dark.png`, `/tmp/portrait-layered-desktop.png`, and `/tmp/portrait-layered-story.png`.
 
 Rollback baseline for this correction is commit `814eccf`; the original pre-feature checkpoint remains `4c9b124`. Unrelated About-page work is excluded.
+
+## Keep Layered View centered without dropping down — 2026-10-31
+
+The previous layered arrangement incorrectly placed Behind story in a second grid row and moved the header toggle to another row. On Sellpath this pushed the original sheet down by 72px and the story sheet more than 2,000px below it.
+
+Both real sheets now share the same grid area in Layered View, with the vellum story sheet in front and a small horizontal offset. Removed the simulated backing sheet and the extra layered-only header row. The summary has the same maximum reading width in both modes, keeping the paper's vertical anchor stable. Both sheets use the existing position-only layout transition. The covered original sheet is inert while layered, so keyboard focus cannot enter obscured image controls; Split View restores those controls and preserves story state.
+
+Browser measurements now show both sheets at document y=360px in both modes on Sellpath, with no scroll change. Updated regression checks verify overlapping sheet tops, the original sheet's unchanged vertical position, compact horizontal centering, enlarged-text layout, and lightbox access in Split View. All 29 focused unit tests and 13 story browser checks passed, along with TypeScript, targeted ESLint, and whitespace checks. Inspected desktop light/dark and mobile captures include `/tmp/behind-story-layered-no-drop.png` and `/tmp/behind-story-layered-no-drop-revealed.png`.

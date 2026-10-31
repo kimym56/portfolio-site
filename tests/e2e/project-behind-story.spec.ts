@@ -87,14 +87,18 @@ for (const title of ["Sellpath", "Mimesis"]) {
     }
     expect(boxes[1]!.height).toBeGreaterThan(boxes[1]!.width);
     const splitWidth = await page.getByTestId("project-detail-panel").evaluate((el) => el.getBoundingClientRect().width);
+    const originalTop = await overview.evaluate((element) => element.getBoundingClientRect().top + scrollY);
     const layered = page.getByRole("button", { name: "Switch to layered view" });
     await layered.click();
     await expect(note).toHaveAttribute("data-story-layout", "layered");
     await expect(body).toBeVisible();
     await expect(overview).toHaveCount(1);
-    const backingHeight = await note.evaluate((element) =>
-      parseFloat(getComputedStyle(element.firstElementChild!, "::before").height));
-    expect(backingHeight).toBeGreaterThan((await overview.boundingBox())!.height);
+    const layeredOverview = await overview.boundingBox();
+    const layeredStory = await paper.boundingBox();
+    expect(Math.abs(layeredStory!.y - layeredOverview!.y)).toBeLessThan(1);
+    expect(layeredStory!.x).toBeLessThan(layeredOverview!.x + layeredOverview!.width);
+    const layeredTop = await overview.evaluate((element) => element.getBoundingClientRect().top + scrollY);
+    expect(layeredTop).toBeCloseTo(originalTop, 0);
     const panel = page.getByTestId("project-detail-panel");
     const layeredBox = await panel.boundingBox();
     expect(layeredBox!.width).toBeLessThan(splitWidth * 0.65);
@@ -230,10 +234,10 @@ for (const theme of ["light", "dark"]) {
     const target = await summary.boundingBox();
     expect(target!.width).toBeGreaterThanOrEqual(44);
     expect(target!.height).toBeGreaterThanOrEqual(44);
-    const imageBottom = await page.getByTestId("project-detail-row").first()
-      .locator("figure").evaluate((el) => el.getBoundingClientRect().bottom);
+    const overviewTop = await page.getByTestId("project-story-overview")
+      .evaluate((el) => el.getBoundingClientRect().top);
     const storyTop = await noteRegionTop(page);
-    expect(imageBottom).toBeLessThanOrEqual(storyTop);
+    expect(storyTop).toBeCloseTo(overviewTop, 0);
     await noteInViewport(page);
     await page.getByRole("button", { name: "Switch to split view" }).click();
     await expect(body).toBeVisible();
@@ -273,6 +277,7 @@ test("lightbox use preserves an open story", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const { note, summary } = await openProject(page);
   await summary.click();
+  await page.getByRole("button", { name: "Switch to split view" }).click();
   const image = page.getByRole("button", { name: /View larger image:/ }).first();
   await image.click();
   await expect(page.getByRole("dialog", { name: "Expanded project image" })).toBeVisible();

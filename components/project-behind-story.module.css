@@ -56,12 +56,12 @@
 }
 
 .story {
-  grid-area: 2 / 1;
+  grid-area: 1 / 1;
   z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  margin-top: -2rem;
+  margin-top: 0;
   margin-left: 1.25rem;
   background: var(--paper);
 }
@@ -70,27 +70,7 @@
   .story { background: var(--vellum); backdrop-filter: blur(6px); }
 }
 
-/* The vellum sheet continues behind the entire case study in layered view. */
-.note[data-story-layout="layered"] .stage::before {
-  content: "";
-  grid-area: 1 / 1 / 3 / 2;
-  align-self: stretch;
-  z-index: -1;
-  margin: 1.25rem 0 0 1.25rem;
-  border: 1px solid var(--paper-edge);
-  outline: 1px solid color-mix(in srgb, var(--paper-edge) 45%, transparent);
-  outline-offset: -8px;
-  background: var(--vellum);
-  box-shadow: 0 16px 40px -20px var(--paper-shadow);
-  pointer-events: none;
-}
-.note[data-story-layout="layered"] .story {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-.note[data-story-layout="layered"] .story::before { display: none; }
+.note[data-story-layout="layered"] .story { align-self: stretch; }
 
 .note[data-story-layout="split"] .stage { gap: 2rem; }
 .note[data-story-layout="split"] .overview,
@@ -112,8 +92,7 @@
 
 @media (max-width: 599px) {
   .overview { margin-right: 0.5rem; padding-bottom: 3.5rem; }
-  .note[data-story-layout="layered"] .stage::before { margin-left: 0.5rem; }
-  .story { margin-left: 0.5rem; margin-top: -1.5rem; }
+  .story { margin-left: 0.5rem; }
 }
 
 .controls {
@@ -220,7 +199,6 @@
     --paper-muted: CanvasText;
     --paper-edge: CanvasText;
   }
-  .note[data-story-layout="layered"] .stage::before,
   .overview,
   .story {
     border-color: CanvasText;
