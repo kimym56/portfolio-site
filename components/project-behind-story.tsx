@@ -40,6 +40,7 @@ export function ProjectBehindStory({
       data-story-layout={split ? "split" : "layered"}
       data-revealed={revealed}
       data-animate={animateEntry && !shouldReduceMotion}
+      data-layout-animate={animateLayout && !shouldReduceMotion}
       data-reduced-motion={shouldReduceMotion}
     >
       <div className={styles.stage} id={`${id}-stage`}>
@@ -58,22 +59,20 @@ export function ProjectBehindStory({
           className={styles.story}
           aria-label={`Behind story · ${projectTitle}`}
         >
-          <div className={styles.controls}>
-            <span className={styles.label}>Behind story</span>
-          </div>
+          {!revealed ? <span className={styles.label}>Behind story</span> : null}
+          <button
+            type="button"
+            ref={revealButtonRef}
+            className={styles.revealButton}
+            aria-expanded={revealed}
+            aria-controls={`${id}-body`}
+            onClick={toggleStory}
+          >
+            {revealed ? <EyeOff size={14} strokeWidth={1.5} aria-hidden="true" /> : <Eye size={14} strokeWidth={1.5} aria-hidden="true" />}
+            {revealed ? "Hide story" : "Reveal story"}
+          </button>
 
           <div className={styles.revealArea}>
-            <button
-              type="button"
-              ref={revealButtonRef}
-              className={styles.revealButton}
-              aria-expanded={revealed}
-              aria-controls={`${id}-body`}
-              onClick={toggleStory}
-            >
-              {revealed ? <EyeOff size={14} strokeWidth={1.5} aria-hidden="true" /> : <Eye size={14} strokeWidth={1.5} aria-hidden="true" />}
-              {revealed ? "Hide story" : "Reveal story"}
-            </button>
             {!revealed ? (
               <button
                 type="button"

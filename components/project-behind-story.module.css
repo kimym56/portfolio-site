@@ -62,16 +62,28 @@
 .story {
   grid-area: 1 / 1;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: minmax(44px, auto) auto 1fr;
   gap: 2rem;
+  isolation: isolate;
   margin-top: 0;
   margin-left: 0.5rem;
   background: var(--paper);
 }
 
+.story::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  opacity: 1;
+  pointer-events: none;
+}
+.note[data-story-layout="layered"] .story::after { opacity: 0; }
+
 @supports (backdrop-filter: blur(1px)) {
-  .note[data-story-layout="layered"] .story {
+  .story {
     background: var(--vellum);
     backdrop-filter: blur(1.25px);
   }
@@ -96,15 +108,9 @@
   .overview { padding-bottom: 3.5rem; }
 }
 
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-}
-
 .label {
+  grid-area: 1 / 1;
+  align-self: center;
   color: var(--paper-muted);
   font-size: 0.8125rem;
   letter-spacing: 0.02em;
@@ -112,12 +118,12 @@
 }
 
 .revealButton {
+  grid-area: 2 / 1;
+  place-self: center;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-}
-
-.revealButton {
   min-width: 44px;
   min-height: 44px;
   padding: 0;
@@ -142,16 +148,15 @@
   cursor: pointer;
 }
 
-.revealArea { position: relative; margin-block: 2rem; }
+.revealArea { grid-area: 2 / 1; position: relative; margin-block: 2rem; }
 
 .revealButton[aria-expanded="false"] {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
   color: var(--paper-ink);
   white-space: nowrap;
+}
+.revealButton[aria-expanded="true"] {
+  grid-area: 1 / 1;
+  justify-self: start;
 }
 
 .mosaic {
@@ -185,6 +190,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .note[data-layout-animate="true"] .story::after {
+    transition: opacity 600ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
   .note[data-animate="true"][data-revealed="true"] .body {
     animation: storyEnter 260ms cubic-bezier(0.25, 1, 0.5, 1);
   }
@@ -202,7 +210,8 @@
     --paper-edge: CanvasText;
   }
   .overview::before,
-  .story::before { display: none; }
+  .story::before,
+  .story::after { display: none; }
   .overview,
   .story {
     border-color: CanvasText;

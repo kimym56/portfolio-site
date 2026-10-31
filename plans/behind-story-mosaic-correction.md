@@ -107,3 +107,11 @@ All 13 story browser checks, TypeScript, targeted ESLint, and whitespace checks 
 Both sheets now stretch to the taller content in the shared grid row. Stacked mobile sheets use equal fractional rows, and the story sheet no longer has an independent sticky position. This preserves equal paper heights and aligned edges without measuring content in JavaScript or cropping it.
 
 The new height assertion first failed with a 1,305px difference, then passed after the CSS correction. All 13 story browser checks and targeted lint passed. Separate browser measurements confirmed identical sheet heights in desktop Split View (2,121px), Layered View (2,216.72px), and mobile Split View (2,139px). Inspected the aligned bottom edges in `/tmp/mosu-paper-equal-height-bottoms.png`.
+
+## Title links, header disclosure and coherent overlap — 2026-11-01
+
+Replaced the separate Visit project action with a small underlined domain link beside each project title. The header uses the same row arrangement in both views, preserving a centered toggle and a stable vertical anchor. In the story sheet, the persistent disclosure button replaces the top-left Behind story label with Hide story when revealed; the button remains the same DOM element so keyboard and mosaic activation retain focus.
+
+Executed animation plan 027 after the focused improve-animations audit. The foreground's opaque coating now fades during the existing 600ms slide instead of changing material immediately. Its CSS opacity transition is interruptible; backdrop blur remains static. Runtime reduced-motion changes are read when the toggle is activated. Equal sheet heights, centered overlap and keyboard access are preserved.
+
+Final verification: 29 unit tests and 18 browser cases passed, together with TypeScript, targeted lint and whitespace checks. All four project links were checked at desktop/mobile sizes in light/dark themes; visual captures are under `/tmp/project-title-link-*` and `/tmp/project-header-hide-*`. Recorded overlap frames were inspected.

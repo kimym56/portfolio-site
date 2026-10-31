@@ -1,5 +1,11 @@
 # Animation improvement plans
 
+## Project paper overlap — 2026-10-31
+
+| Order | Plan | Status | Dependency |
+| --- | --- | --- | --- |
+| 27 | [Crossfade the paper coating during overlap](027-crossfade-project-paper-overlap.md) | Done; verified inline | Existing MOSU papers, equal heights and user-approved 600ms transition |
+
 Current About photo treatment: **plain 500ms CSS crossfade, no blur or zoom.** The user reported that the shared blur/haze hurts their eyes, so that treatment was removed along with its animation controller and extra wrappers. Sharp captions, preloaded images, instant keyboard changes, and the reduced-motion 120ms fade remain. [025](025-unify-about-photo-memory-dissolve.md) records the superseded experiment and current comfort revision; do not restore its historical shared-blur target.
 
 | Order | Plan | Status | Dependency |

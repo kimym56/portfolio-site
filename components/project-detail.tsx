@@ -529,7 +529,20 @@ export function ProjectDetail({
                 <ArrowLeft aria-hidden="true" size="1rem" strokeWidth={2} />
                 <span className="visually-hidden">{backLabel}</span>
               </button>
-              <h2 className={styles.title}>{project.title}</h2>
+              <div className={styles.titleAndLink}>
+                <h2 className={styles.title}>{project.title}</h2>
+                <a
+                  href={project.url}
+                  className={styles.visitLink}
+                  aria-label={`${visitLabel}: ${project.title}`}
+                  title={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{new URL(project.url).hostname.replace(/^www\./, "")}</span>
+                  <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.5} />
+                </a>
+              </div>
             </div>
             <p
               className={[styles.role, entryStaggerClassName(1)].filter(Boolean).join(" ")}
@@ -547,7 +560,9 @@ export function ProjectDetail({
               className={styles.viewToggle}
               aria-label={splitStory ? "Switch to layered view" : "Switch to split view"}
               onClick={(event) => {
-                setAnimateLayout(event.detail > 0);
+                setAnimateLayout(
+                  event.detail > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+                );
                 setSplitStory((current) => !current);
               }}
             >
@@ -555,17 +570,6 @@ export function ProjectDetail({
             </motion.button>
           ) : null}
 
-          <motion.a
-            layout="position"
-            transition={layoutTransition}
-            href={project.url}
-            className={styles.visitLink}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {visitLabel}
-            <ArrowUpRight aria-hidden="true" size="1rem" strokeWidth={2} />
-          </motion.a>
         </div>
 
         <motion.section

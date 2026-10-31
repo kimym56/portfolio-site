@@ -39,6 +39,7 @@ describe("ProjectBehindStory", () => {
     expect(screen.getByText(story.constraint)).toBeVisible();
     const hide = screen.getByRole("button", { name: "Hide story" });
     expect(hide).toHaveFocus();
+    expect(screen.queryByText("Behind story")).not.toBeInTheDocument();
     expect(hide).toHaveAttribute("aria-expanded", "true");
     await user.click(hide);
     expect(screen.getByRole("button", { name: "Reveal Behind story from mosaic" })).toBeVisible();

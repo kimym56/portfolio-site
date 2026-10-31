@@ -147,6 +147,42 @@ test("view changes move the paper without scaling text and keyboard changes stay
   await expect(overview).toHaveCSS("transform", "none");
 });
 
+test("paper coating blends during overlap and stays instant for keyboard and reduced motion", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const { note } = await openProject(page);
+  const paper = note.getByRole("region", { name: "Behind story · Sellpath" });
+  const opacity = () => paper.evaluate((element) => Number(getComputedStyle(element, "::after").opacity));
+  await expect.poll(opacity).toBe(0);
+  await page.getByRole("button", { name: "Switch to split view" }).focus();
+  await page.keyboard.press("Enter");
+  expect(await opacity()).toBe(1);
+  await paper.evaluate((element) => {
+    element.addEventListener("transitionrun", (event) => {
+      const transitionEvent = event as TransitionEvent;
+      if (event.target !== element || transitionEvent.propertyName !== "opacity" || transitionEvent.pseudoElement !== "::after") return;
+      const transition = element.getAnimations({ subtree: true }).find((animation) =>
+        animation instanceof CSSTransition && animation.transitionProperty === "opacity");
+      transition?.pause();
+      if (transition) transition.currentTime = 300;
+    }, { once: true });
+  });
+  await page.getByRole("button", { name: "Switch to layered view" }).click();
+  await expect.poll(() => paper.evaluate((element) =>
+    element.getAnimations({ subtree: true }).some((animation) => animation.playState === "paused"))).toBe(true);
+  const middle = await opacity();
+  expect(middle).toBeGreaterThan(0);
+  expect(middle).toBeLessThan(1);
+  await paper.evaluate((element) => element.getAnimations({ subtree: true }).forEach((animation) => animation.play()));
+  await page.getByRole("button", { name: "Switch to split view" }).click();
+  await expect.poll(opacity).toBe(1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: "Switch to layered view" }).click();
+  expect(await opacity()).toBe(0);
+  await expect(note).toHaveAttribute("data-layout-animate", "false");
+  await expect(note.getByTestId("project-story-overview")).toHaveCSS("transform", "none");
+});
+
 test("pointer entrance is finite; rapid closing cancels it; reduced motion stays static", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const { note, summary, body } = await openProject(page);

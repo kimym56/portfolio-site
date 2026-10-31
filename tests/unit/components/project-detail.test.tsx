@@ -211,6 +211,10 @@ it("omits the story invitation when no story is authored", () => {
 
     expect(backButton).toBeInTheDocument();
     expect(headerTitleRow).toContainElement(backButton);
+    const projectLink = screen.getByRole("link", { name: "Visit project: Sellpath" });
+    expect(headerTitleRow).toContainElement(projectLink);
+    expect(projectLink).toHaveTextContent("sellpath.ai");
+    expect(screen.queryByText("Visit project")).not.toBeInTheDocument();
     expect(within(headerTitleRow).getByRole("heading", { name: "Sellpath" })).toBeInTheDocument();
     expect(within(headerTitleRow).queryByText("Frontend Engineer")).not.toBeInTheDocument();
     expect(screen.getByTestId("project-detail-header-role")).toHaveTextContent(
