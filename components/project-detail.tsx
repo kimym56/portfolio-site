@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ProjectBehindStory } from "@/components/project-behind-story";
 import { ProjectImageLightbox } from "@/components/project-image-lightbox";
@@ -56,7 +56,12 @@ export function ProjectDetail({
     null,
   );
   const [expandedImage, setExpandedImage] = useState<ProjectStandaloneImage | null>(null);
-  const [splitStory, setSplitStory] = useState(false);
+  const [splitStory, setSplitStory] = useState(true);
+  const [animateLayout, setAnimateLayout] = useState(false);
+  const layoutTransition = {
+    duration: animateLayout && !shouldReduceMotion ? 0.28 : 0,
+    ease: [0.25, 1, 0.5, 1] as const,
+  };
   const closeLightbox = useCallback(() => setExpandedImage(null), []);
   const resolvedActiveComparisonIndex = shouldReduceMotion
     ? null
@@ -465,16 +470,51 @@ export function ProjectDetail({
     );
   }
 
+  const projectContent = (
+    <section
+      className={[styles.detailRows, entryStaggerClassName(3)].filter(Boolean).join(" ")}
+      aria-label={`${project.title} project details`}
+    >
+      {detailSections.map((section, index) => {
+        const mediaItem = project.media?.[index];
+        const firstMediaSide = project.mediaStartSide ?? "right";
+        const mediaSide = index % 2 === 0
+          ? firstMediaSide
+          : firstMediaSide === "right" ? "left" : "right";
+        return (
+          <section
+            key={section.id}
+            className={`${styles.detailRow} ${mediaItem ? styles.detailRowWithMedia : styles.detailRowTextOnly}`}
+            data-detail-row-index={index}
+            data-media-side={mediaItem ? mediaSide : undefined}
+            data-row-visibility={
+              shouldReduceMotion || (revealedRows.key === rowRevealKey && revealedRows.visible[index])
+                ? "visible" : "hidden"
+            }
+            data-testid="project-detail-row"
+          >
+            <div className={styles.detailCopy}>
+              <h3 className={styles.sectionTitle}>{section.title}</h3>
+              {renderSectionBody(section)}
+            </div>
+            {mediaItem ? renderMedia(mediaItem, index) : null}
+          </section>
+        );
+      })}
+    </section>
+  );
+
   return (
     <article
       className={styles.panel}
+      data-paper-layout={project.behindStory ? (splitStory ? "split" : "layered") : undefined}
       data-once-reveal={animateOnFirstOpen ? "animated" : "static"}
       data-testid="project-detail-panel"
       ref={panelRef}
     >
       <header className={styles.header}>
         <div className={styles.headerTop}>
-          <div className={styles.headerCopy}>
+          <motion.div layout="position" transition={layoutTransition} className={styles.headerCopy}>
             <div
               className={[styles.headerTitleRow, entryStaggerClassName(0)]
                 .filter(Boolean)
@@ -497,20 +537,27 @@ export function ProjectDetail({
             >
               {project.role}
             </p>
-          </div>
+          </motion.div>
 
           {project.behindStory ? (
-            <button
+            <motion.button
+              layout="position"
+              transition={layoutTransition}
               type="button"
               className={styles.viewToggle}
               aria-label={splitStory ? "Switch to layered view" : "Switch to split view"}
-              onClick={() => setSplitStory((current) => !current)}
+              onClick={(event) => {
+                setAnimateLayout(event.detail > 0);
+                setSplitStory((current) => !current);
+              }}
             >
               {splitStory ? "Layered view" : "Split view"}
-            </button>
+            </motion.button>
           ) : null}
 
-          <a
+          <motion.a
+            layout="position"
+            transition={layoutTransition}
             href={project.url}
             className={styles.visitLink}
             target="_blank"
@@ -518,112 +565,35 @@ export function ProjectDetail({
           >
             {visitLabel}
             <ArrowUpRight aria-hidden="true" size="1rem" strokeWidth={2} />
-          </a>
+          </motion.a>
         </div>
 
-        <section className={styles.summaryBlock} aria-labelledby={`${project.id}-summary`}>
+        <motion.section
+          layout="position"
+          transition={layoutTransition}
+          className={styles.summaryBlock}
+          aria-labelledby={`${project.id}-summary`}
+        >
           <p
             id={`${project.id}-summary`}
             className={[styles.summary, entryStaggerClassName(2)].filter(Boolean).join(" ")}
           >
             {project.details.summary}
           </p>
-        </section>
+        </motion.section>
       </header>
 
-      {project.media && project.media.length > 0 ? (
-        <section
-          className={[styles.detailRows, entryStaggerClassName(3)].filter(Boolean).join(" ")}
-          aria-label={`${project.title} project details`}
+      {project.behindStory ? (
+        <ProjectBehindStory
+          projectTitle={project.title}
+          story={project.behindStory}
+          split={splitStory}
+          animateLayout={animateLayout}
+          shouldReduceMotion={shouldReduceMotion}
         >
-          {detailSections.map((section, index) => {
-            const mediaItem = project.media?.[index];
-            const firstMediaSide = project.mediaStartSide ?? "right";
-            const mediaSide =
-              index % 2 === 0
-                ? firstMediaSide
-                : firstMediaSide === "right"
-                  ? "left"
-                  : "right";
-
-            return (
-              <section
-                key={section.id}
-                className={`${styles.detailRow} ${
-                  mediaItem ? styles.detailRowWithMedia : styles.detailRowTextOnly
-                }`}
-                data-detail-row-index={index}
-                data-media-side={mediaItem ? mediaSide : undefined}
-                data-row-visibility={
-                  shouldReduceMotion
-                  || (revealedRows.key === rowRevealKey && revealedRows.visible[index])
-                    ? "visible"
-                    : "hidden"
-                }
-                data-testid="project-detail-row"
-              >
-                <div className={styles.detailCopy}>
-                  {index === 0 && project.behindStory ? (
-                    <ProjectBehindStory
-                      projectTitle={project.title}
-                      story={project.behindStory}
-                      split={splitStory}
-                      media={mediaItem ? renderMedia(mediaItem, index) : undefined}
-                      mediaSide={mediaSide}
-                      shouldReduceMotion={shouldReduceMotion}
-                    >
-                      <h3 className={styles.sectionTitle}>{section.title}</h3>
-                      {renderSectionBody(section)}
-                    </ProjectBehindStory>
-                  ) : (
-                    <>
-                      <h3 className={styles.sectionTitle}>{section.title}</h3>
-                      {renderSectionBody(section)}
-                    </>
-                  )}
-                </div>
-                {mediaItem && !(index === 0 && project.behindStory) ? renderMedia(mediaItem, index) : null}
-              </section>
-            );
-          })}
-        </section>
-      ) : (
-        <div className={[styles.detailRows, entryStaggerClassName(3)].filter(Boolean).join(" ")}>
-          {detailSections.map((section, index) => (
-            <section
-              key={section.id}
-              className={`${styles.detailRow} ${styles.detailRowTextOnly}`}
-              data-detail-row-index={index}
-              data-row-visibility={
-                shouldReduceMotion
-                || (revealedRows.key === rowRevealKey && revealedRows.visible[index])
-                  ? "visible"
-                  : "hidden"
-              }
-              data-testid="project-detail-row"
-            >
-              <div className={styles.detailCopy}>
-                {index === 0 && project.behindStory ? (
-                  <ProjectBehindStory
-                    projectTitle={project.title}
-                    story={project.behindStory}
-                    split={splitStory}
-                    shouldReduceMotion={shouldReduceMotion}
-                  >
-                    <h3 className={styles.sectionTitle}>{section.title}</h3>
-                    {renderSectionBody(section)}
-                  </ProjectBehindStory>
-                ) : (
-                  <>
-                    <h3 className={styles.sectionTitle}>{section.title}</h3>
-                    {renderSectionBody(section)}
-                  </>
-                )}
-              </div>
-            </section>
-          ))}
-        </div>
-      )}
+          {projectContent}
+        </ProjectBehindStory>
+      ) : projectContent}
 
       {typeof document !== "undefined"
         ? createPortal(

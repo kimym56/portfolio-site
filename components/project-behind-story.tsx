@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { Eye, EyeOff } from "lucide-react";
 import { useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import type { ProjectBehindStoryContent } from "@/lib/projects";
@@ -9,8 +10,7 @@ interface ProjectBehindStoryProps {
   projectTitle: string;
   story: ProjectBehindStoryContent;
   children: ReactNode;
-  media?: ReactNode;
-  mediaSide?: "left" | "right";
+  animateLayout?: boolean;
   split?: boolean;
   shouldReduceMotion?: boolean;
 }
@@ -19,8 +19,7 @@ export function ProjectBehindStory({
   projectTitle,
   story,
   children,
-  media,
-  mediaSide = "right",
+  animateLayout = false,
   split = false,
   shouldReduceMotion = false,
 }: ProjectBehindStoryProps) {
@@ -44,10 +43,14 @@ export function ProjectBehindStory({
       data-reduced-motion={shouldReduceMotion}
     >
       <div className={styles.stage} id={`${id}-stage`}>
-        <div className={styles.overview} data-testid="project-story-overview" data-media-side={media ? mediaSide : undefined}>
-          <div className={styles.overviewCopy}>{children}</div>
-          {media ? <div className={styles.overviewMedia}>{media}</div> : null}
-        </div>
+        <motion.div
+          layout="position"
+          transition={{ duration: animateLayout && !shouldReduceMotion ? 0.28 : 0, ease: [0.25, 1, 0.5, 1] }}
+          className={styles.overview}
+          data-testid="project-story-overview"
+        >
+          {children}
+        </motion.div>
         <section className={styles.story} aria-label={`Behind story · ${projectTitle}`}>
           <div className={styles.controls}>
             <span className={styles.label}>Behind story</span>

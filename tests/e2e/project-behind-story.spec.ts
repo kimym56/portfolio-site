@@ -9,6 +9,9 @@ async function openProject(page: Page, title = "Sellpath") {
     name: new RegExp(title, "i"),
   }).click();
   const note = page.getByTestId("project-behind-story");
+  await expect(note).toHaveAttribute("data-story-layout", "split");
+  // Exercise the compact arrangement first; projects initially show both sheets.
+  await page.getByRole("button", { name: "Switch to layered view" }).click();
   const summary = note.locator('button[aria-controls$="-body"]').first();
   const body = page.getByTestId("project-behind-story-body");
   await summary.scrollIntoViewIfNeeded();
@@ -79,14 +82,64 @@ for (const title of ["Sellpath", "Mimesis"]) {
     const image = await page.getByTestId("project-detail-row").first().locator("figure").boundingBox();
     expect(image!.x).toBeGreaterThanOrEqual(boxes[0]!.x);
     expect(image!.y + image!.height).toBeLessThanOrEqual(boxes[0]!.y + boxes[0]!.height);
+    for (const row of await page.getByTestId("project-detail-row").all()) {
+      expect(await overview.evaluate((sheet, section) => sheet.contains(section), await row.elementHandle())).toBe(true);
+    }
+    expect(boxes[1]!.height).toBeGreaterThan(boxes[1]!.width);
+    const splitWidth = await page.getByTestId("project-detail-panel").evaluate((el) => el.getBoundingClientRect().width);
     const layered = page.getByRole("button", { name: "Switch to layered view" });
     await layered.click();
     await expect(note).toHaveAttribute("data-story-layout", "layered");
     await expect(body).toBeVisible();
     await expect(overview).toHaveCount(1);
+    const backingHeight = await note.evaluate((element) =>
+      parseFloat(getComputedStyle(element.firstElementChild!, "::before").height));
+    expect(backingHeight).toBeGreaterThan((await overview.boundingBox())!.height);
+    const panel = page.getByTestId("project-detail-panel");
+    const layeredBox = await panel.boundingBox();
+    expect(layeredBox!.width).toBeLessThan(splitWidth * 0.65);
+    const contentCenter = await panel.evaluate((el) => {
+      const rect = el.parentElement!.getBoundingClientRect();
+      return rect.x + rect.width / 2;
+    });
+    expect(Math.abs(layeredBox!.x + layeredBox!.width / 2 - contentCenter)).toBeLessThan(2);
+    const header = await panel.locator("header").boundingBox();
+    expect(header!.width).toBeCloseTo(layeredBox!.width, 0);
+
     await expect(page.getByRole("button", { name: "Switch to split view" })).toBeFocused();
   });
 }
+
+test("view changes move the paper without scaling text and keyboard changes stay static", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const { note } = await openProject(page);
+  const overview = note.getByTestId("project-story-overview");
+  const split = page.getByRole("button", { name: "Switch to split view" });
+  await split.focus();
+  await page.keyboard.press("Enter");
+  await expect(note).toHaveAttribute("data-story-layout", "split");
+  await expect(overview).toHaveCSS("transform", "none");
+  const [frames] = await Promise.all([
+    overview.evaluate(async (element) => {
+      const samples = [];
+      for (let i = 0; i < 36; i++) {
+        await new Promise(requestAnimationFrame);
+        const transform = getComputedStyle(element).transform;
+        const matrix = new DOMMatrixReadOnly(transform);
+        samples.push({ transform, scaleX: matrix.a, scaleY: matrix.d });
+      }
+      return samples;
+    }),
+    page.getByRole("button", { name: "Switch to layered view" }).click(),
+  ]);
+  expect(frames.some((frame) => frame.transform !== "none")).toBe(true);
+  for (const frame of frames) {
+    expect(frame.scaleX).toBeCloseTo(1, 3);
+    expect(frame.scaleY).toBeCloseTo(1, 3);
+  }
+  await expect(overview).toHaveCSS("transform", "none");
+});
 
 test("pointer entrance is finite; rapid closing cancels it; reduced motion stays static", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -199,7 +252,7 @@ async function noteInViewport(page: Page) {
 }
 
 async function noteRegionTop(page: Page) {
-  return page.getByTestId("project-behind-story").getByRole("region")
+  return page.getByTestId("project-behind-story").getByRole("region", { name: /^Behind story/ })
     .evaluate((el) => el.getBoundingClientRect().top);
 }
 

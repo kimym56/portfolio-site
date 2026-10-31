@@ -109,7 +109,7 @@ const behindStoryFixture = {
 
 describe("ProjectDetail", () => {
 it.each(["left", "right", "none"] as const)(
-  "places one project story in the first text block with %s media",
+  "places every project section on the original sheet with %s media",
   (side) => {
     const project: ProjectItem = {
       ...projectWithMedia,
@@ -121,13 +121,14 @@ it.each(["left", "right", "none"] as const)(
       visitLabel="Visit" onBack={vi.fn()} shouldReduceMotion />);
     const note = screen.getByTestId("project-behind-story");
     const rows = screen.getAllByTestId("project-detail-row");
-    expect(rows[0]).toContainElement(note);
+    const overview = within(note).getByTestId("project-story-overview");
+    for (const row of rows) expect(overview).toContainElement(row);
     expect(note.closest("figure")).toBeNull();
     expect(note.parentElement).toContainElement(screen.getByText("Sellpath overview"));
     expect(screen.getAllByTestId("project-behind-story")).toHaveLength(1);
     expect(note).toHaveAttribute("data-revealed", "false");
     expect(within(note).getByRole("button", { name: "Reveal Behind story from mosaic" })).toBeInTheDocument();
-    const viewToggle = screen.getByRole("button", { name: "Switch to split view" });
+    const viewToggle = screen.getByRole("button", { name: "Switch to layered view" });
     expect(viewToggle.closest("header")).toContainElement(screen.getByRole("heading", { name: "Sellpath" }));
     expect(note).not.toContainElement(viewToggle);
     expect(note).toHaveAttribute("data-reduced-motion", "true");
