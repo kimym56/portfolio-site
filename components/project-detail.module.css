@@ -178,6 +178,8 @@
   max-width: 72ch;
 }
 
+.detailRowTextOnly:has([data-story-layout]) { max-width: none; }
+
 .detailCopy {
   min-width: 0;
   order: 1;
@@ -426,17 +428,17 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .panel[data-row-reveal="enabled"] .detailRow[data-row-visibility="hidden"] .detailCopy,
-  .panel[data-row-reveal="enabled"] .detailRow[data-row-visibility="hidden"] .mediaCard {
+  .panel[data-row-reveal="enabled"] .detailRow[data-row-visibility="hidden"] > .mediaCard {
     opacity: 0;
     transform: translateY(0.625rem);
   }
 
   .panel[data-row-reveal="enabled"] .detailRow[data-row-visibility="visible"] .detailCopy,
-  .panel[data-row-reveal="enabled"] .detailRow[data-row-visibility="visible"] .mediaCard {
+  .panel[data-row-reveal="enabled"] .detailRow[data-row-visibility="visible"] > .mediaCard {
     animation: projectDetailRowReveal 600ms ease both;
   }
 
-  .panel[data-row-reveal="enabled"] .detailRow[data-row-visibility="visible"] .mediaCard {
+  .panel[data-row-reveal="enabled"] .detailRow[data-row-visibility="visible"] > .mediaCard {
     animation-delay: 120ms;
   }
 
@@ -480,17 +482,9 @@
     order: 2;
   }
 
-  .detailRowWithMedia:has([data-story-layout="split"]) > .detailCopy,
-  .detailRowWithMedia:has([data-story-layout="split"]) > .mediaCard {
+  .detailRowWithMedia:has([data-story-layout]) > .detailCopy {
     grid-column: 1 / -1;
-  }
-
-  .detailRowWithMedia:has([data-story-layout="split"]) > .detailCopy {
     order: 1;
-  }
-
-  .detailRowWithMedia:has([data-story-layout="split"]) > .mediaCard {
-    order: 2;
   }
 
   .detailRowWithMedia[data-media-side="right"] .mediaCard[data-media-orientation="portrait"] {
@@ -500,6 +494,11 @@
   .detailRowWithMedia[data-media-side="left"] .mediaCard[data-media-orientation="portrait"] {
     justify-self: end;
   }
+}
+
+.detailRow:has([data-story-layout]) :is(.mediaImage, .mediaVideo, .mediaComparisonFrame) {
+  height: 16rem;
+  border-radius: 0.125rem;
 }
 
 @supports (clip-path: inset(0 50% 0 0)) and selector(:has(*)) {

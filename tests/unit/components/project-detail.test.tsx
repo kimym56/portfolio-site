@@ -131,6 +131,11 @@ it.each(["left", "right", "none"] as const)(
     expect(viewToggle.closest("header")).toContainElement(screen.getByRole("heading", { name: "Sellpath" }));
     expect(note).not.toContainElement(viewToggle);
     expect(note).toHaveAttribute("data-reduced-motion", "true");
+    if (side !== "none") {
+      expect(within(note).getByTestId("project-story-overview")).toContainElement(
+        screen.getByAltText("Sellpath dashboard screenshot"),
+      );
+    }
   },
 );
 

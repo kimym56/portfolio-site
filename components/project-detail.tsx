@@ -568,6 +568,8 @@ export function ProjectDetail({
                       projectTitle={project.title}
                       story={project.behindStory}
                       split={splitStory}
+                      media={mediaItem ? renderMedia(mediaItem, index) : undefined}
+                      mediaSide={mediaSide}
                       shouldReduceMotion={shouldReduceMotion}
                     >
                       <h3 className={styles.sectionTitle}>{section.title}</h3>
@@ -580,7 +582,7 @@ export function ProjectDetail({
                     </>
                   )}
                 </div>
-                {mediaItem ? renderMedia(mediaItem, index) : null}
+                {mediaItem && !(index === 0 && project.behindStory) ? renderMedia(mediaItem, index) : null}
               </section>
             );
           })}

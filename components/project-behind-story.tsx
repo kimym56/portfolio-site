@@ -9,6 +9,8 @@ interface ProjectBehindStoryProps {
   projectTitle: string;
   story: ProjectBehindStoryContent;
   children: ReactNode;
+  media?: ReactNode;
+  mediaSide?: "left" | "right";
   split?: boolean;
   shouldReduceMotion?: boolean;
 }
@@ -17,6 +19,8 @@ export function ProjectBehindStory({
   projectTitle,
   story,
   children,
+  media,
+  mediaSide = "right",
   split = false,
   shouldReduceMotion = false,
 }: ProjectBehindStoryProps) {
@@ -40,7 +44,10 @@ export function ProjectBehindStory({
       data-reduced-motion={shouldReduceMotion}
     >
       <div className={styles.stage} id={`${id}-stage`}>
-        <div className={styles.overview} data-testid="project-story-overview">{children}</div>
+        <div className={styles.overview} data-testid="project-story-overview" data-media-side={media ? mediaSide : undefined}>
+          <div className={styles.overviewCopy}>{children}</div>
+          {media ? <div className={styles.overviewMedia}>{media}</div> : null}
+        </div>
         <section className={styles.story} aria-label={`Behind story · ${projectTitle}`}>
           <div className={styles.controls}>
             <span className={styles.label}>Behind story</span>

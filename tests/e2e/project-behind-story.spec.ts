@@ -77,7 +77,8 @@ for (const title of ["Sellpath", "Mimesis"]) {
     expect(boxes[0]!.x + boxes[0]!.width).toBeLessThan(boxes[1]!.x);
     expect(Math.abs(boxes[0]!.y - boxes[1]!.y)).toBeLessThan(1);
     const image = await page.getByTestId("project-detail-row").first().locator("figure").boundingBox();
-    expect(image!.y).toBeGreaterThanOrEqual(Math.max(boxes[0]!.y + boxes[0]!.height, boxes[1]!.y + boxes[1]!.height));
+    expect(image!.x).toBeGreaterThanOrEqual(boxes[0]!.x);
+    expect(image!.y + image!.height).toBeLessThanOrEqual(boxes[0]!.y + boxes[0]!.height);
     const layered = page.getByRole("button", { name: "Switch to layered view" });
     await layered.click();
     await expect(note).toHaveAttribute("data-story-layout", "layered");
@@ -176,10 +177,10 @@ for (const theme of ["light", "dark"]) {
     const target = await summary.boundingBox();
     expect(target!.width).toBeGreaterThanOrEqual(44);
     expect(target!.height).toBeGreaterThanOrEqual(44);
-    const imageTop = await page.getByTestId("project-detail-row").first()
-      .locator("figure").evaluate((el) => el.getBoundingClientRect().top);
-    const storyBottom = await body.evaluate((el) => el.getBoundingClientRect().bottom);
-    expect(imageTop).toBeGreaterThanOrEqual(storyBottom);
+    const imageBottom = await page.getByTestId("project-detail-row").first()
+      .locator("figure").evaluate((el) => el.getBoundingClientRect().bottom);
+    const storyTop = await noteRegionTop(page);
+    expect(imageBottom).toBeLessThanOrEqual(storyTop);
     await noteInViewport(page);
     await page.getByRole("button", { name: "Switch to split view" }).click();
     await expect(body).toBeVisible();
@@ -195,6 +196,11 @@ async function noteInViewport(page: Page) {
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(320);
   }
+}
+
+async function noteRegionTop(page: Page) {
+  return page.getByTestId("project-behind-story").getByRole("region")
+    .evaluate((el) => el.getBoundingClientRect().top);
 }
 
 test("no-media project opens and another project starts closed", async ({ page }) => {
