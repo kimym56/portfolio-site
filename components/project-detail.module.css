@@ -77,7 +77,7 @@
 .headerTop {
   align-items: start;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 1.5rem;
 }
 
@@ -89,10 +89,12 @@
 }
 
 .headerTitleRow {
-  align-items: center;
+  align-items: flex-start;
   display: flex;
   gap: 1.5rem;
 }
+
+.headerTitleRow > .backButton { margin-top: 1rem; }
 
 .titleAndLink {
   display: flex;
@@ -144,10 +146,11 @@
 .visitLink:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
 .viewToggle {
-  grid-column: 1;
-  grid-row: 2;
-  justify-self: center;
-  min-width: 44px;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  min-width: 5rem;
+  text-align: right;
   min-height: 3rem;
   padding: 0;
   border: 0;
@@ -601,6 +604,11 @@
       transition: clip-path 300ms cubic-bezier(0.645, 0.045, 0.355, 1);
     }
   }
+}
+
+@media (max-width: 599px) {
+  .headerTop,
+  .headerTitleRow { gap: 0.75rem; }
 }
 
 @keyframes projectDetailRowReveal {

@@ -115,3 +115,9 @@ Replaced the separate Visit project action with a small underlined domain link b
 Executed animation plan 027 after the focused improve-animations audit. The foreground's opaque coating now fades during the existing 600ms slide instead of changing material immediately. Its CSS opacity transition is interruptible; backdrop blur remains static. Runtime reduced-motion changes are read when the toggle is activated. Equal sheet heights, centered overlap and keyboard access are preserved.
 
 Final verification: 29 unit tests and 18 browser cases passed, together with TypeScript, targeted lint and whitespace checks. All four project links were checked at desktop/mobile sizes in light/dark themes; visual captures are under `/tmp/project-title-link-*` and `/tmp/project-header-hide-*`. Recorded overlap frames were inspected.
+
+## View toggle beside the title — 2026-11-01
+
+Moved the Split/Layered toggle to the top-right header column, on the same row as the title in both views. The control reserves 5rem in both states, so changing its label cannot alter title wrapping. Narrow layouts use smaller header gaps; the back arrow stays aligned to the title even when the domain link wraps below it.
+
+Verified all four project headers at desktop, 390px and 320px: title/toggle tops align, the control ends at the header's right edge, and there is no horizontal overflow. Final 320px measurements also confirm unchanged paper-top positions between views for every project. Six focused geometry/control browser checks and whitespace checks passed after the responsive refinement; the preceding full 18-case story/control run also passed.
