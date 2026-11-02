@@ -25,7 +25,7 @@
 .stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto repeat(var(--paper-row-count), auto auto auto);
+  grid-template-rows: 44px repeat(var(--paper-row-count), auto auto auto);
   isolation: isolate;
   padding-bottom: 1rem;
 }
@@ -79,7 +79,10 @@
 
 .label,
 .revealButton {
-  grid-row: 1;
+  position: absolute;
+  grid-area: auto;
+  top: 0.5rem;
+  left: 0.5rem;
   align-self: start;
   display: inline-flex;
   align-items: center;
@@ -87,18 +90,25 @@
   color: var(--paper-muted);
   font-size: 0.8125rem;
   line-height: var(--rhythm-step);
+  padding-inline: 0.75rem;
 }
 
 .revealButton {
   justify-self: start;
   gap: 0.375rem;
   min-width: 44px;
-  padding: 0;
+  padding-block: 0;
   border: 0;
   background: transparent;
   text-align: left;
   cursor: pointer;
   pointer-events: auto;
+}
+
+.revealButton[aria-expanded="true"] {
+  justify-content: center;
+  width: 44px;
+  padding: 0;
 }
 
 .projectRow { min-width: 0; display: grid; grid-template-rows: subgrid; }
@@ -180,17 +190,6 @@
   .overview,
   .story { padding: clamp(1.5rem, 2.75cqi, 3rem); }
   .story { grid-column: 2; border-color: var(--paper-edge); }
-  .note[data-story-layout="split"] .revealButton {
-    position: absolute;
-    grid-area: auto;
-    top: 0.5rem;
-    right: 0.5rem;
-    justify-self: end;
-    justify-content: center;
-    width: 44px;
-    gap: 0;
-  }
-  .note[data-story-layout="split"] .revealLabel { display: none; }
   .note[data-story-layout="layered"] .label { opacity: 0; }
   .note[data-story-layout="split"] .story::after { opacity: 1; }
   /* Fixed widths and shared rows keep type, media, and page height unchanged.

@@ -68,8 +68,7 @@ export function ProjectBehindStory({
             aria-controls={`${id}-body`}
             onClick={toggleStory}
           >
-            {revealed ? <EyeOff size={14} strokeWidth={1.5} aria-hidden="true" /> : <Eye size={14} strokeWidth={1.5} aria-hidden="true" />}
-            <span className={styles.revealLabel}>{revealed ? "Hide story" : "Behind story"}</span>
+            {revealed ? <EyeOff size={14} strokeWidth={1.5} aria-hidden="true" /> : "Behind story"}
           </button>
           {!revealed ? (
             <div className={styles.revealArea}>
