@@ -1,8 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Eye, EyeOff } from "lucide-react";
-import { useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { Children, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import type { ProjectBehindStoryContent } from "@/lib/projects";
 import styles from "./project-behind-story.module.css";
 
@@ -11,7 +10,6 @@ interface ProjectBehindStoryProps {
   story: ProjectBehindStoryContent;
   children: ReactNode;
   animateLayout?: boolean;
-  mobileLayered?: boolean;
   split?: boolean;
   shouldReduceMotion?: boolean;
 }
@@ -21,7 +19,6 @@ export function ProjectBehindStory({
   story,
   children,
   animateLayout = false,
-  mobileLayered = false,
   split = false,
   shouldReduceMotion = false,
 }: ProjectBehindStoryProps) {
@@ -29,6 +26,8 @@ export function ProjectBehindStory({
   const revealButtonRef = useRef<HTMLButtonElement>(null);
   const [revealed, setRevealed] = useState(false);
   const [animateEntry, setAnimateEntry] = useState(false);
+  const rows = Children.toArray(children);
+  const notes = [story.constraint, story.decision, story.reflection];
 
   function toggleStory(event: MouseEvent<HTMLButtonElement>) {
     setAnimateEntry(event.detail > 0);
@@ -44,24 +43,18 @@ export function ProjectBehindStory({
       data-animate={animateEntry && !shouldReduceMotion}
       data-layout-animate={animateLayout && !shouldReduceMotion}
       data-reduced-motion={shouldReduceMotion}
+      style={{ "--paper-row-count": Math.max(rows.length, notes.length) } as CSSProperties}
     >
       <div className={styles.stage} id={`${id}-stage`}>
-        <motion.div
-          layout="position"
-          transition={{ duration: animateLayout && !shouldReduceMotion ? 0.6 : 0, ease: [0.645, 0.045, 0.355, 1] }}
-          className={styles.overview}
-          inert={!split && !(mobileLayered && !revealed)}
-          data-testid="project-story-overview"
-        >
-          {children}
-        </motion.div>
-        <motion.section
-          layout="position"
-          transition={{ duration: animateLayout && !shouldReduceMotion ? 0.6 : 0, ease: [0.645, 0.045, 0.355, 1] }}
-          className={styles.story}
-          aria-label={`Behind story · ${projectTitle}`}
-        >
-          {!revealed && !mobileLayered ? <span className={styles.label}>Behind story</span> : null}
+        <section className={styles.overview} aria-label={`${projectTitle} project details`} data-testid="project-story-overview">
+          <span className={styles.label}>Project</span>
+          {rows.map((row, index) => (
+            <div className={styles.projectRow} style={{ gridRow: `${index * 3 + 2} / span 3` }} key={index}>
+              {row}
+            </div>
+          ))}
+        </section>
+        <section className={styles.story} aria-label={`Behind story · ${projectTitle}`}>
           <button
             type="button"
             ref={revealButtonRef}
@@ -72,35 +65,36 @@ export function ProjectBehindStory({
             onClick={toggleStory}
           >
             {revealed ? <EyeOff size={14} strokeWidth={1.5} aria-hidden="true" /> : <Eye size={14} strokeWidth={1.5} aria-hidden="true" />}
-            {revealed ? "Hide story" : mobileLayered ? "Behind story" : "Reveal story"}
+            {revealed ? "Hide story" : "Behind story"}
           </button>
-
-          <div className={styles.revealArea}>
-            {!revealed ? (
-              <button
-                type="button"
-                className={styles.mosaicButton}
-                aria-label="Reveal Behind story from mosaic"
-                aria-controls={`${id}-body`}
-                aria-expanded={false}
-                onClick={(event) => {
-                  toggleStory(event);
-                  revealButtonRef.current?.focus({ preventScroll: true });
-                }}
-              >
-                <span className={styles.mosaic} aria-hidden="true" data-testid="story-mosaic">
-                  {story.constraint}
-                </span>
-              </button>
-            ) : null}
-
-            <div className={styles.body} id={`${id}-body`} hidden={!revealed} data-testid="project-behind-story-body">
-              <p>{story.constraint}</p>
-              <p>{story.decision}</p>
-              <p>{story.reflection}</p>
+          {!revealed ? (
+            <div className={styles.revealArea}>
+              {notes.map((text, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  className={styles.mosaicButton}
+                  style={{ gridRow: index * 3 + 2 }}
+                  aria-label={`Reveal Behind story from mosaic${index ? ` ${index + 1}` : ""}`}
+                  aria-controls={`${id}-body`}
+                  aria-expanded={false}
+                  onClick={(event) => {
+                    toggleStory(event);
+                    revealButtonRef.current?.focus({ preventScroll: true });
+                  }}
+                >
+                  <span className={styles.mosaic} aria-hidden="true" data-testid="story-mosaic">{text}</span>
+                  <span className={styles.mosaicPrompt} aria-hidden="true"><Eye size={14} strokeWidth={1.5} />Reveal story</span>
+                </button>
+              ))}
             </div>
+          ) : null}
+          <div className={styles.body} id={`${id}-body`} hidden={!revealed} data-testid="project-behind-story-body">
+            {notes.map((text, index) => (
+              <p className={styles.storyRow} style={{ gridRow: index * 3 + 2 }} key={index}>{text}</p>
+            ))}
           </div>
-        </motion.section>
+        </section>
       </div>
     </div>
   );

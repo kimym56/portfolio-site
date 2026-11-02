@@ -129,3 +129,18 @@ Below 1000px, both sheets share the centered layered arrangement and the Split/L
 Desktop retains its existing view toggle, animation and mosaic disclosure. Its selected view is stored independently of the responsive arrangement, so resizing through mobile does not erase the desktop preference or story state. Mobile CSS starts layered before hydration and never performs the removed split-to-stacked transition. This decision supersedes the proposed mobile layout crossfade in plan 029; the desktop geometry proposal in plan 028 remains separate.
 
 Final verification: 25 Chromium story/control cases and 29 focused unit tests passed, along with TypeScript, targeted ESLint and whitespace checks. Coverage includes the 999/1000px boundary, desktop preference retention, mobile image/lightbox access, disclosure focus and inert state, touch, reduced motion, and 320px enlarged-text reflow in both themes. Closed, open and closed-again mobile screenshots were inspected at `/tmp/mobile-layered-original-front.png`, `/tmp/mobile-layered-story-front.png` and `/tmp/mobile-layered-original-return.png`. Unrelated About-page and animation-audit changes are excluded from this commit.
+
+## 2026-11-02 — MOSU complementary paper rows
+
+Reference: `plans/mosu-paper-prd-argon.md`. Adapt its complementary whitespace and cotton/vellum material to the portfolio's existing controls.
+
+- Desktop starts with two equal sheets. Layered view translates both sheets to the center while preserving their widths, heights, and top edge. The header follows the centered sheet; its text wrapping stays consistent between modes.
+- Every project section uses shared intrinsic grid rows: original copy, its story note, then original media. CSS subgrid aligns both sheets without fixed content heights, DOM clones, or measurement state.
+- The three story paragraphs occupy the first three sections' reserved spaces. Remaining sections retain their original copy and media. Longer text grows both sheets equally.
+- Mobile has one visible paper and no view toggle. Mosaic text reveals the story in place. Original copy, images, lightboxes, and comparison media stay accessible with the story open or closed. This supersedes the earlier mobile front-sheet swapping behavior.
+- Desktop movement uses reversible 600ms CSS transform transitions. Paper coating fades with the same timing. Disclosure uses a short opacity entrance. Keyboard and reduced-motion interaction stay immediate.
+- Light mode uses warm cotton, alabaster vellum, static fine grain, and sepia story text; dark mode keeps the charcoal equivalent. A small edge offset makes the desktop stack visible.
+
+Rollback checkpoint before this change: `de94b8f`.
+
+Verification: 21 story browser tests and 10 existing detail-control browser tests; 29 focused unit tests; TypeScript; targeted ESLint; whitespace check. Browser checks cover all four projects at the desktop breakpoint, stable dimensions during travel and reversal, story/copy/media separation, retained view preference, mobile disclosure with image access, and 320px enlarged-font reflow in both themes.

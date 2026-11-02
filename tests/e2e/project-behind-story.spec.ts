@@ -23,7 +23,7 @@ async function openProject(page: Page, title = "Sellpath") {
   await expect(note).toHaveCount(1);
   await expect(note.getByRole("region", { name: `Behind story · ${title}` })).toBeVisible();
   if (desktop) await expect(page.getByRole("button", { name: "Switch to split view" })).toBeVisible();
-  if (desktop) await expect(note.getByTestId("story-mosaic")).toBeVisible();
+  if (desktop) await expect(note.getByTestId("story-mosaic").first()).toBeVisible();
   // Settle existing page/row entrances without a fixed sleep.
   await expect.poll(() => summary.evaluate((element) => {
     for (let node: Element | null = element; node; node = node.parentElement) {
@@ -46,7 +46,7 @@ test("mobile stays layered without a view toggle and desktop retains its selecte
   await expect(originalImage).toBeFocused();
   await summary.click();
   await expect(body).toBeVisible();
-  await expect(note.getByTestId("project-story-overview")).toHaveAttribute("inert");
+  await expect(note.getByTestId("project-story-overview")).not.toHaveAttribute("inert");
   await summary.click();
   await expect(body).toBeHidden();
   await expect(note.getByTestId("project-story-overview")).not.toHaveAttribute("inert");
@@ -92,9 +92,9 @@ test("keyboard opens immediately, preserves focus, and hides closed content", as
 
 test("clicking the visible mosaic reveals the story and retains a focused control", async ({ page }) => {
   const { note, summary, body } = await openProject(page);
-  const mosaic = note.getByRole("button", { name: "Reveal Behind story from mosaic" });
+  const mosaic = note.getByRole("button", { name: "Reveal Behind story from mosaic", exact: true });
   await expect(mosaic).toBeVisible();
-  await expect(note.getByTestId("story-mosaic")).not.toHaveCSS("filter", "none");
+  await expect(note.getByTestId("story-mosaic").first()).not.toHaveCSS("filter", "none");
   await expect(body).toBeHidden();
   await mosaic.click({ position: { x: 8, y: 8 } });
   await expect(body).toBeVisible();
@@ -126,7 +126,7 @@ for (const title of ["Sellpath", "Mimesis"]) {
       expect(await overview.evaluate((sheet, section) => sheet.contains(section), await row.elementHandle())).toBe(true);
     }
     expect(boxes[1]!.height).toBeGreaterThan(boxes[1]!.width);
-    const splitWidth = await page.getByTestId("project-detail-panel").evaluate((el) => el.getBoundingClientRect().width);
+    const splitWidth = await page.getByTestId("project-detail-panel").locator("header").evaluate((el) => el.getBoundingClientRect().width);
     const originalTop = await overview.evaluate((element) => element.getBoundingClientRect().top + scrollY);
     const layered = page.getByRole("button", { name: "Switch to layered view" });
     await layered.click();
@@ -141,7 +141,7 @@ for (const title of ["Sellpath", "Mimesis"]) {
     const layeredTop = await overview.evaluate((element) => element.getBoundingClientRect().top + scrollY);
     expect(layeredTop).toBeCloseTo(originalTop, 0);
     const panel = page.getByTestId("project-detail-panel");
-    const layeredBox = await panel.boundingBox();
+    const layeredBox = await panel.locator("header").boundingBox();
     expect(layeredBox!.width).toBeLessThan(splitWidth * 0.65);
     const contentCenter = await panel.evaluate((el) => {
       const rect = el.parentElement!.getBoundingClientRect();
@@ -183,7 +183,7 @@ test("view changes move the paper without scaling text and keyboard changes stay
     expect(frame.scaleX).toBeCloseTo(1, 3);
     expect(frame.scaleY).toBeCloseTo(1, 3);
   }
-  await expect(overview).toHaveCSS("transform", "none");
+  await expect.poll(() => overview.evaluate(el => el.getAnimations().every(a => a.playState !== "running"))).toBe(true);
 });
 
 test("paper coating blends during overlap and stays instant for keyboard and reduced motion", async ({ page }) => {
@@ -192,19 +192,21 @@ test("paper coating blends during overlap and stays instant for keyboard and red
   const { note } = await openProject(page);
   const paper = note.getByRole("region", { name: "Behind story · Sellpath" });
   const opacity = () => paper.evaluate((element) => Number(getComputedStyle(element, "::after").opacity));
-  await expect.poll(opacity).toBe(0);
+  await expect.poll(opacity).toBe(0.1);
   await page.getByRole("button", { name: "Switch to split view" }).focus();
   await page.keyboard.press("Enter");
   expect(await opacity()).toBe(1);
   await paper.evaluate((element) => {
+    let inspected = false;
     element.addEventListener("transitionrun", (event) => {
       const transitionEvent = event as TransitionEvent;
-      if (event.target !== element || transitionEvent.propertyName !== "opacity" || transitionEvent.pseudoElement !== "::after") return;
+      if (inspected || event.target !== element || transitionEvent.propertyName !== "opacity" || transitionEvent.pseudoElement !== "::after") return;
+      inspected = true;
       const transition = element.getAnimations({ subtree: true }).find((animation) =>
         animation instanceof CSSTransition && animation.transitionProperty === "opacity");
       transition?.pause();
       if (transition) transition.currentTime = 300;
-    }, { once: true });
+    });
   });
   await page.getByRole("button", { name: "Switch to layered view" }).click();
   await expect.poll(() => paper.evaluate((element) =>
@@ -217,16 +219,17 @@ test("paper coating blends during overlap and stays instant for keyboard and red
   await expect.poll(opacity).toBe(1);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.getByRole("button", { name: "Switch to layered view" }).click();
-  expect(await opacity()).toBe(0);
+  expect(await opacity()).toBe(0.1);
   await expect(note).toHaveAttribute("data-layout-animate", "false");
-  await expect(note.getByTestId("project-story-overview")).toHaveCSS("transform", "none");
+  await expect(note.getByTestId("project-story-overview")).toHaveCSS("transition-duration", "0s");
 });
 
 test("pointer entrance is finite; rapid closing cancels it; reduced motion stays static", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const { note, summary, body } = await openProject(page);
   // Capture the entrance as it starts, even on a slow test runner.
-  await body.evaluate((element) => {
+  const paragraph = body.locator("p").first();
+  await paragraph.evaluate((element) => {
     element.addEventListener("animationstart", () => {
       const animation = element.getAnimations()[0];
       if (!animation) return;
@@ -235,20 +238,20 @@ test("pointer entrance is finite; rapid closing cancels it; reduced motion stays
     }, { once: true });
   });
   await summary.click();
-  await expect(body).toHaveCSS("animation-duration", "0.26s");
-  await expect(body).toHaveCSS("animation-timing-function", "cubic-bezier(0.25, 1, 0.5, 1)");
-  await expect.poll(() => body.evaluate((element) =>
+  await expect(paragraph).toHaveCSS("animation-duration", "0.22s");
+  await expect(paragraph).toHaveCSS("animation-timing-function", "ease-out");
+  await expect.poll(() => paragraph.evaluate((element) =>
     element.getAnimations()[0]?.playState)).toBe("paused");
-  const frame = await body.evaluate((element) => ({
+  const frame = await paragraph.evaluate((element) => ({
     opacity: Number(getComputedStyle(element).opacity),
     y: new DOMMatrixReadOnly(getComputedStyle(element).transform).m42,
   }));
   expect(frame.opacity).toBeGreaterThan(0);
   expect(frame.opacity).toBeLessThan(1);
-  expect(frame.y).toBeGreaterThan(0);
+  expect(frame.y).toBe(0);
   expect(frame.y).toBeLessThan(8);
   // Resume the inspection pause before testing real user interaction.
-  await body.evaluate((element) => element.getAnimations().forEach((animation) => animation.play()));
+  await paragraph.evaluate((element) => element.getAnimations().forEach((animation) => animation.play()));
   await summary.click();
   await expect(note).toHaveAttribute("data-revealed", "false");
   await expect(body).toBeHidden();
@@ -378,4 +381,99 @@ test.describe("touch disclosure", () => {
     await summary.tap();
     await expect(body).toBeHidden();
   });
+});
+
+for (const title of ["Sellpath", "Mimesis", "Website", "dsskills"]) {
+  test(`${title} pairs notes between copy and media without moving or resizing the sheets`, async ({ page }) => {
+    await page.setViewportSize({ width: 1000, height: 1000 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const { note, summary, body } = await openProject(page, title);
+    const overview = note.getByTestId("project-story-overview");
+    const geometry = () => overview.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return { width: r.width, height: r.height, top: r.top + scrollY };
+    });
+    const closed = await geometry();
+    await summary.click();
+    expect(await geometry()).toEqual(closed);
+    const positions = await note.evaluate(el => {
+      const rows = [...el.querySelectorAll('[data-testid="project-detail-row"]')];
+      return [...el.querySelectorAll('[data-testid="project-behind-story-body"] p')].map((paragraph, index) => {
+        const copy = rows[index]?.querySelector('h3')?.parentElement;
+        const media = rows[index]?.querySelector('figure');
+        const r = paragraph.getBoundingClientRect();
+        return { top: r.top, bottom: r.bottom, copyBottom: copy?.getBoundingClientRect().bottom, mediaTop: media?.getBoundingClientRect().top };
+      });
+    });
+    for (const position of positions) {
+      if (position.copyBottom !== undefined) expect(position.top).toBeGreaterThanOrEqual(position.copyBottom - 1);
+      if (position.mediaTop !== undefined) expect(position.bottom).toBeLessThanOrEqual(position.mediaTop + 1);
+    }
+    await page.getByRole("button", { name: "Switch to split view" }).click();
+    expect(await geometry()).toEqual(closed);
+    await expect(body).toBeVisible();
+    await page.getByRole("button", { name: "Switch to layered view" }).click();
+    expect(await geometry()).toEqual(closed);
+  });
+}
+
+test("mobile mosaic reveals in place and leaves project media usable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const { note, summary, body } = await openProject(page);
+  const mosaic = note.getByRole("button", { name: "Reveal Behind story from mosaic", exact: true });
+  await mosaic.click();
+  await expect(body).toBeVisible();
+  await expect(summary).toBeFocused();
+  const image = page.getByRole("button", { name: /View larger image:/ }).first();
+  await image.click();
+  await expect(page.getByRole("dialog", { name: "Expanded project image" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(image).toBeFocused();
+  await expect(body).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath("mosu-mobile.png"), fullPage: true });
+});
+
+test("paper travel keeps geometry stable and reverses from its current position", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/projects");
+  await page.getByTestId("project-card").getByRole("button", { name: /sellpath/i }).click();
+  const note = page.getByTestId("project-behind-story");
+  await expect(note).toHaveAttribute("data-story-layout", "split");
+  const frames = await note.evaluate(async el => {
+    const sheet = el.querySelector('[data-testid="project-story-overview"]')!;
+    const toggle = document.querySelector<HTMLButtonElement>('button[aria-label="Switch to layered view"]')!;
+    const sample = () => {
+      const r = sheet.getBoundingClientRect();
+      return { x: r.x, y: r.y + scrollY, width: r.width, height: r.height };
+    };
+    const initial = sample();
+    // MouseEvent.detail distinguishes pointer from keyboard in the component.
+    toggle.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+    const samples = [];
+    let reversed = false;
+    let reverseX = initial.x;
+    const start = performance.now();
+    while (performance.now() - start < 1000) {
+      await new Promise(requestAnimationFrame);
+      samples.push(sample());
+      if (!reversed && performance.now() - start > 220) {
+        reverseX = sample().x;
+        toggle.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+        reversed = true;
+      }
+    }
+    return { initial, samples, reverseX };
+  });
+  expect(frames.reverseX).toBeGreaterThan(frames.initial.x + 10);
+  for (const sample of frames.samples) {
+    expect(sample.width).toBeCloseTo(frames.initial.width, 1);
+    expect(sample.height).toBeCloseTo(frames.initial.height, 1);
+    expect(sample.y).toBeCloseTo(frames.initial.y, 1);
+  }
+  expect(frames.samples.at(-1)!.x).toBeCloseTo(frames.initial.x, 0);
+  for (let index = 1; index < frames.samples.length; index++) {
+    expect(Math.abs(frames.samples[index].x - frames.samples[index - 1].x)).toBeLessThan(80);
+  }
 });

@@ -8,10 +8,20 @@
 .panel[data-paper-layout] {
   width: 100%;
   margin-inline: auto;
+  max-width: 82rem;
+  container-type: inline-size;
 }
 
-.panel[data-paper-layout="layered"] {
-  max-width: 40rem;
+.panel[data-paper-layout] .header { width: 100%; margin-inline: auto; }
+
+@media (min-width: 1000px) {
+  .panel[data-paper-layout="layered"] .header { max-width: calc((100% - 2rem) / 2); }
+  .panel[data-paper-layout] .summary { max-width: calc((100cqi - 2rem) / 2); }
+  .panel[data-paper-layout] .headerCopy { max-width: calc((100cqi - 2rem) / 2 - 6.5rem); }
+}
+
+@media (max-width: 999px) {
+  .panel[data-paper-layout] { max-width: 40rem; }
 }
 
 .backButton {
@@ -179,7 +189,6 @@
   max-width: 65ch;
 }
 
-.panel[data-paper-layout] .summary { max-width: 40rem; }
 
 .detailRows {
   display: grid;
@@ -516,10 +525,15 @@
 }
 
 /* A paper is a single reading column; every section and figure belongs to it. */
-.panel[data-paper-layout] .detailRows { gap: 2.5rem; }
-.panel[data-paper-layout] .detailRow { grid-template-columns: minmax(0, 1fr); padding-block: 0; }
-.panel[data-paper-layout] .detailCopy { order: 1; }
-.panel[data-paper-layout] .mediaCard { order: 2; justify-self: stretch; }
+.panel[data-paper-layout] .detailRow {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  grid-row: 1 / -1;
+  padding-block: 0;
+  row-gap: 0;
+}
+.panel[data-paper-layout] .detailCopy { grid-row: 1; padding-block: 1.5rem; order: 1; }
+.panel[data-paper-layout] .mediaCard { grid-row: 3; margin-bottom: 2.5rem; order: 2; justify-self: stretch; }
 .panel[data-paper-layout] :is(.sectionLabel, .metaItem, .mediaCaption) { color: var(--paper-muted); }
 .panel[data-paper-layout] :is(.mediaImage, .mediaVideo, .mediaComparisonFrame) {
   height: auto;

@@ -482,37 +482,38 @@ export function ProjectDetail({
     );
   }
 
+  const projectRows = detailSections.map((section, index) => {
+    const mediaItem = project.media?.[index];
+    const firstMediaSide = project.mediaStartSide ?? "right";
+    const mediaSide = index % 2 === 0
+      ? firstMediaSide
+      : firstMediaSide === "right" ? "left" : "right";
+    return (
+      <section
+        key={section.id}
+        className={`${styles.detailRow} ${mediaItem ? styles.detailRowWithMedia : styles.detailRowTextOnly}`}
+        data-detail-row-index={index}
+        data-media-side={mediaItem ? mediaSide : undefined}
+        data-row-visibility={
+          shouldReduceMotion || (revealedRows.key === rowRevealKey && revealedRows.visible[index])
+            ? "visible" : "hidden"
+        }
+        data-testid="project-detail-row"
+      >
+        <div className={styles.detailCopy}>
+          <h3 className={styles.sectionTitle}>{section.title}</h3>
+          {renderSectionBody(section)}
+        </div>
+        {mediaItem ? renderMedia(mediaItem, index) : null}
+      </section>
+    );
+  });
   const projectContent = (
     <section
       className={[styles.detailRows, entryStaggerClassName(3)].filter(Boolean).join(" ")}
       aria-label={`${project.title} project details`}
     >
-      {detailSections.map((section, index) => {
-        const mediaItem = project.media?.[index];
-        const firstMediaSide = project.mediaStartSide ?? "right";
-        const mediaSide = index % 2 === 0
-          ? firstMediaSide
-          : firstMediaSide === "right" ? "left" : "right";
-        return (
-          <section
-            key={section.id}
-            className={`${styles.detailRow} ${mediaItem ? styles.detailRowWithMedia : styles.detailRowTextOnly}`}
-            data-detail-row-index={index}
-            data-media-side={mediaItem ? mediaSide : undefined}
-            data-row-visibility={
-              shouldReduceMotion || (revealedRows.key === rowRevealKey && revealedRows.visible[index])
-                ? "visible" : "hidden"
-            }
-            data-testid="project-detail-row"
-          >
-            <div className={styles.detailCopy}>
-              <h3 className={styles.sectionTitle}>{section.title}</h3>
-              {renderSectionBody(section)}
-            </div>
-            {mediaItem ? renderMedia(mediaItem, index) : null}
-          </section>
-        );
-      })}
+      {projectRows}
     </section>
   );
 
@@ -604,11 +605,10 @@ export function ProjectDetail({
           projectTitle={project.title}
           story={project.behindStory}
           split={splitStory}
-          mobileLayered={!desktopPaper}
           animateLayout={animateLayout && desktopPaper}
           shouldReduceMotion={shouldReduceMotion}
         >
-          {projectContent}
+          {projectRows}
         </ProjectBehindStory>
       ) : projectContent}
 
