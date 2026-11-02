@@ -166,6 +166,10 @@
   .story { padding: clamp(1.5rem, 2.75cqi, 3rem); }
   .story { grid-column: 2; border-color: var(--paper-edge); }
   .note[data-story-layout="split"] .revealButton {
+    position: absolute;
+    grid-area: auto;
+    top: 0.5rem;
+    right: 0.5rem;
     justify-self: end;
     justify-content: center;
     width: 44px;
