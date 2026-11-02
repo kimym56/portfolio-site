@@ -77,10 +77,9 @@
   inset: 0;
   z-index: -1;
   background: var(--paper);
-  opacity: 1;
+  opacity: 0;
   pointer-events: none;
 }
-.note[data-story-layout="layered"] .story::after { opacity: 0; }
 
 @supports (backdrop-filter: blur(1px)) {
   .story {
@@ -90,17 +89,37 @@
   .note[data-revealed="true"] .story { --vellum: var(--vellum-readable); }
 }
 
-.note[data-story-layout="split"] .stage { gap: 2rem; grid-auto-rows: 1fr; }
-.note[data-story-layout="split"] .overview,
-.note[data-story-layout="split"] .story { grid-area: auto; margin: 0; }
-
 @media (min-width: 1000px) {
+  .note[data-story-layout="split"] .stage { gap: 2rem; grid-auto-rows: 1fr; }
+  .note[data-story-layout="split"] .overview,
+  .note[data-story-layout="split"] .story { grid-area: auto; margin: 0; }
+  .note[data-story-layout="split"] .story::after { opacity: 1; }
   .note[data-story-layout="split"] .stage {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .note[data-story-layout="split"] :is(.overview, .story) {
     min-height: 68cqi;
     padding: clamp(1.5rem, 2.75cqi, 3rem);
+  }
+}
+
+@media (max-width: 999px) {
+  .overview { padding-top: 6rem; }
+  .note[data-revealed="false"] .overview { z-index: 1; }
+  .note[data-revealed="false"] .story {
+    z-index: auto;
+    isolation: auto;
+    backdrop-filter: none;
+  }
+  .note[data-revealed="false"] .label,
+  .note[data-revealed="false"] .mosaicButton { display: none; }
+  .note[data-revealed="false"] .revealButton {
+    position: absolute;
+    grid-area: auto;
+    top: 1.5rem;
+    left: 1.5rem;
+    max-width: calc(100% - 3rem);
+    white-space: normal;
   }
 }
 

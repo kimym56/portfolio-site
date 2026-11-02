@@ -11,6 +11,7 @@ interface ProjectBehindStoryProps {
   story: ProjectBehindStoryContent;
   children: ReactNode;
   animateLayout?: boolean;
+  mobileLayered?: boolean;
   split?: boolean;
   shouldReduceMotion?: boolean;
 }
@@ -20,6 +21,7 @@ export function ProjectBehindStory({
   story,
   children,
   animateLayout = false,
+  mobileLayered = false,
   split = false,
   shouldReduceMotion = false,
 }: ProjectBehindStoryProps) {
@@ -48,7 +50,7 @@ export function ProjectBehindStory({
           layout="position"
           transition={{ duration: animateLayout && !shouldReduceMotion ? 0.6 : 0, ease: [0.645, 0.045, 0.355, 1] }}
           className={styles.overview}
-          inert={!split}
+          inert={!split && !(mobileLayered && !revealed)}
           data-testid="project-story-overview"
         >
           {children}
@@ -59,17 +61,18 @@ export function ProjectBehindStory({
           className={styles.story}
           aria-label={`Behind story · ${projectTitle}`}
         >
-          {!revealed ? <span className={styles.label}>Behind story</span> : null}
+          {!revealed && !mobileLayered ? <span className={styles.label}>Behind story</span> : null}
           <button
             type="button"
             ref={revealButtonRef}
             className={styles.revealButton}
+            aria-label={revealed ? "Hide story" : "Reveal story"}
             aria-expanded={revealed}
             aria-controls={`${id}-body`}
             onClick={toggleStory}
           >
             {revealed ? <EyeOff size={14} strokeWidth={1.5} aria-hidden="true" /> : <Eye size={14} strokeWidth={1.5} aria-hidden="true" />}
-            {revealed ? "Hide story" : "Reveal story"}
+            {revealed ? "Hide story" : mobileLayered ? "Behind story" : "Reveal story"}
           </button>
 
           <div className={styles.revealArea}>

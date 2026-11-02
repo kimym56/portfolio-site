@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ProjectBehindStory } from "@/components/project-behind-story";
 import { ProjectImageLightbox } from "@/components/project-image-lightbox";
 import { createPortal } from "react-dom";
@@ -37,6 +37,16 @@ type ProjectVideoComparisonMedia = Extract<ProjectMediaItem, { type: "video" }> 
 };
 type ProjectStandaloneImage = Extract<ProjectMediaItem, { type: "image" }>;
 
+const desktopPaperQuery = "(min-width: 1000px)";
+const subscribeDesktopPaper = (listener: () => void) => {
+  if (typeof window.matchMedia !== "function") return () => {};
+  const media = window.matchMedia(desktopPaperQuery);
+  media.addEventListener("change", listener);
+  return () => media.removeEventListener("change", listener);
+};
+const getDesktopPaper = () => typeof window.matchMedia !== "function" || window.matchMedia(desktopPaperQuery).matches;
+const getServerDesktopPaper = () => true;
+
 export function ProjectDetail({
   animateOnFirstOpen = false,
   project,
@@ -56,10 +66,12 @@ export function ProjectDetail({
     null,
   );
   const [expandedImage, setExpandedImage] = useState<ProjectStandaloneImage | null>(null);
-  const [splitStory, setSplitStory] = useState(true);
+  const desktopPaper = useSyncExternalStore(subscribeDesktopPaper, getDesktopPaper, getServerDesktopPaper);
+  const [desktopSplitStory, setSplitStory] = useState(true);
+  const splitStory = desktopPaper && desktopSplitStory;
   const [animateLayout, setAnimateLayout] = useState(false);
   const layoutTransition = {
-    duration: animateLayout && !shouldReduceMotion ? 0.6 : 0,
+    duration: animateLayout && desktopPaper && !shouldReduceMotion ? 0.6 : 0,
     ease: [0.645, 0.045, 0.355, 1] as const,
   };
   const closeLightbox = useCallback(() => setExpandedImage(null), []);
@@ -552,7 +564,7 @@ export function ProjectDetail({
             </p>
           </motion.div>
 
-          {project.behindStory ? (
+          {project.behindStory && desktopPaper ? (
             <motion.button
               layout="position"
               transition={layoutTransition}
@@ -592,7 +604,8 @@ export function ProjectDetail({
           projectTitle={project.title}
           story={project.behindStory}
           split={splitStory}
-          animateLayout={animateLayout}
+          mobileLayered={!desktopPaper}
+          animateLayout={animateLayout && desktopPaper}
           shouldReduceMotion={shouldReduceMotion}
         >
           {projectContent}

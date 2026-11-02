@@ -9,16 +9,21 @@ async function openProject(page: Page, title = "Sellpath") {
     name: new RegExp(title, "i"),
   }).click();
   const note = page.getByTestId("project-behind-story");
-  await expect(note).toHaveAttribute("data-story-layout", "split");
-  // Exercise the compact arrangement first; projects initially show both sheets.
-  await page.getByRole("button", { name: "Switch to layered view" }).click();
+  const desktop = (page.viewportSize()?.width ?? 1280) >= 1000;
+  if (desktop) {
+    await expect(note).toHaveAttribute("data-story-layout", "split");
+    await page.getByRole("button", { name: "Switch to layered view" }).click();
+  } else {
+    await expect(note).toHaveAttribute("data-story-layout", "layered");
+    await expect(page.getByRole("button", { name: /^Switch to .* view$/ })).toHaveCount(0);
+  }
   const summary = note.locator('button[aria-controls$="-body"]').first();
   const body = page.getByTestId("project-behind-story-body");
   await summary.scrollIntoViewIfNeeded();
   await expect(note).toHaveCount(1);
   await expect(note.getByRole("region", { name: `Behind story · ${title}` })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Switch to split view" })).toBeVisible();
-  await expect(note.getByTestId("story-mosaic")).toBeVisible();
+  if (desktop) await expect(page.getByRole("button", { name: "Switch to split view" })).toBeVisible();
+  if (desktop) await expect(note.getByTestId("story-mosaic")).toBeVisible();
   // Settle existing page/row entrances without a fixed sleep.
   await expect.poll(() => summary.evaluate((element) => {
     for (let node: Element | null = element; node; node = node.parentElement) {
@@ -28,6 +33,40 @@ async function openProject(page: Page, title = "Sellpath") {
   })).toBe(true);
   return { note, summary, body };
 }
+
+test("mobile stays layered without a view toggle and desktop retains its selected view", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const { note, summary, body } = await openProject(page);
+  const originalImage = page.getByRole("button", { name: /View larger image:/ }).first();
+  await expect(originalImage).toBeVisible();
+  await originalImage.click();
+  await expect(page.getByRole("dialog", { name: "Expanded project image" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(originalImage).toBeFocused();
+  await summary.click();
+  await expect(body).toBeVisible();
+  await expect(note.getByTestId("project-story-overview")).toHaveAttribute("inert");
+  await summary.click();
+  await expect(body).toBeHidden();
+  await expect(note.getByTestId("project-story-overview")).not.toHaveAttribute("inert");
+  await expect(originalImage).toBeVisible();
+  await expect(summary).toBeFocused();
+  await summary.click();
+  await page.setViewportSize({ width: 999, height: 900 });
+  await expect(note).toHaveAttribute("data-story-layout", "layered");
+  await expect(page.getByRole("button", { name: /^Switch to .* view$/ })).toHaveCount(0);
+  await page.setViewportSize({ width: 1000, height: 900 });
+  await expect(note).toHaveAttribute("data-story-layout", "split");
+  await page.getByRole("button", { name: "Switch to layered view" }).click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(note).toHaveAttribute("data-story-layout", "layered");
+  await expect(page.getByRole("button", { name: /^Switch to .* view$/ })).toHaveCount(0);
+  await expect(body).toBeVisible();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await expect(note).toHaveAttribute("data-story-layout", "layered");
+  await expect(page.getByRole("button", { name: "Switch to split view" })).toBeVisible();
+});
 
 test("keyboard opens immediately, preserves focus, and hides closed content", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -277,7 +316,7 @@ for (const theme of ["light", "dark"]) {
     const storyTop = await noteRegionTop(page);
     expect(storyTop).toBeCloseTo(overviewTop, 0);
     await noteInViewport(page);
-    await page.getByRole("button", { name: "Switch to split view" }).click();
+    await expect(page.getByRole("button", { name: /^Switch to .* view$/ })).toHaveCount(0);
     await expect(body).toBeVisible();
     await noteInViewport(page);
     const paperHeights = await page.getByTestId("project-behind-story").evaluate((element) => [
