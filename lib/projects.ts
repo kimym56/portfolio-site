@@ -1,6 +1,7 @@
 import type { AboutTechStackItem, ProjectType } from "@/types/site";
 
 export interface ProjectBehindStoryContent {
+  titles: Record<"constraint" | "decision" | "reflection", string>;
   teaser: string;
   constraint: string;
   decision: string;
@@ -88,6 +89,11 @@ export const PROJECTS: ProjectItem[] = [
     id: "sellpath",
     title: "Sellpath",
     behindStory: {
+      titles: {
+        constraint: "Context during a live conversation",
+        decision: "Keeping the workflow together",
+        reflection: "Designing for attention",
+      },
       teaser: "Making room for customer context while a conversation is still happening.",
       constraint: "The Activity Modal brings customer context into an active sales conversation. Analytics, chat, calls, transcription, and reply suggestions share the same working environment, so the interface has to make dense information readable while updates continue to arrive.",
       decision: "My frontend work focused on the Activity Modal and related workflow surfaces, including engagement and sentiment visualization, chat, and real-time communication. Responsive structure and state updates were part of the same problem: keeping useful context available during the conversation.",
@@ -152,6 +158,11 @@ export const PROJECTS: ProjectItem[] = [
     id: "mimesis",
     title: "Mimesis",
     behindStory: {
+      titles: {
+        constraint: "Translating motion into the browser",
+        decision: "Choosing the right tools",
+        reflection: "Working with the platform",
+      },
       teaser: "Recreating a reference means deciding what its behavior should become on the web.",
       constraint: "The references span page curls, expressive typography, and audio-driven particles. Each has its own interaction and rendering requirements, so translating their visual character into the browser involves more than reproducing a single animation timeline.",
       decision: "I used R3F for the page-curl and wiper studies, browser audio analysis for the particle study, and Framer Motion for staggered text. The implementations also introduce ways to explore the behavior, including draggable corners and editable text with click-driven previews.",
@@ -293,6 +304,11 @@ export const PROJECTS: ProjectItem[] = [
     id: "dsskills",
     title: "DSSkills",
     behindStory: {
+      titles: {
+        constraint: "Making generated UI inspectable",
+        decision: "From selection to preview",
+        reflection: "Generation needs evaluation",
+      },
       teaser: "A generated component needs a workflow that makes the result easy to inspect.",
       constraint: "The playground combines a component choice, agent-skill selection, and generated output. Users need enough context to choose the skills they want and enough visibility afterward to judge whether the generated component is useful for their design-system work.",
       decision: "I connected skill descriptions and GitHub star counts with the selection flow, then paired generation with an instant preview, visible code, and persistent history. The workflow keeps selection, inspection, comparison, and reuse within the same environment.",
@@ -358,6 +374,11 @@ export const PROJECTS: ProjectItem[] = [
     id: "website",
     title: "Website",
     behindStory: {
+      titles: {
+        constraint: "Room to scan, room to explore",
+        decision: "Motion that supports reading",
+        reflection: "Letting the story evolve",
+      },
       teaser: "The portfolio itself is a study in how much motion a clear story needs.",
       constraint: "The site brings together an introduction, experience, project filtering, and detailed case studies. It needs to support quick scanning while leaving room for closer reading, with navigation and transitions that keep the relationship between those views clear.",
       decision: "I focused on information hierarchy, compact project cards, editorial detail layouts, and reusable content structures. Motion supports orientation between views, while separating project copy from UI components makes the portfolio easier to update as the work changes.",

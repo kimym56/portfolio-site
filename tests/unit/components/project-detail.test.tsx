@@ -101,6 +101,7 @@ const projectWithMedia: ProjectItem = {
 };
 
 const behindStoryFixture = {
+  titles: { constraint: "The challenge", decision: "The approach", reflection: "The takeaway" },
   teaser: "How customer context fits inside a live conversation.",
   constraint: "Dense customer information needs a clear reading order.",
   decision: "Keep the supporting explanation beside the relevant media.",

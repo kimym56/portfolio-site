@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { ProjectBehindStory } from "@/components/project-behind-story";
 
 const story = {
+  titles: { constraint: "The challenge", decision: "The approach", reflection: "The takeaway" },
   teaser: "The decision behind the interface.",
   constraint: "Customer information arrives during a live conversation.",
   decision: "Keep the customer context beside the conversation.",
@@ -26,6 +27,9 @@ function renderStory() {
 describe("ProjectBehindStory", () => {
   it("starts with a clickable mosaic and a reveal control", () => {
     renderStory();
+    for (const title of Object.values(story.titles)) {
+      expect(screen.getByRole("heading", { name: title })).toBeVisible();
+    }
     expect(screen.getByRole("button", { name: "Reveal Behind story from mosaic" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Reveal story" })).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByTestId("project-behind-story-body")).not.toBeVisible();
@@ -37,6 +41,9 @@ describe("ProjectBehindStory", () => {
     renderStory();
     await user.click(screen.getByRole("button", { name: "Reveal Behind story from mosaic" }));
     expect(screen.getByText(story.constraint)).toBeVisible();
+    for (const title of Object.values(story.titles)) {
+      expect(screen.getByRole("heading", { name: title })).toBeVisible();
+    }
     const hide = screen.getByRole("button", { name: "Hide story" });
     expect(hide).toHaveFocus();
     expect(screen.queryByText("Behind story")).not.toBeInTheDocument();

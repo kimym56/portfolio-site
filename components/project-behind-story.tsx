@@ -27,7 +27,10 @@ export function ProjectBehindStory({
   const [revealed, setRevealed] = useState(false);
   const [animateEntry, setAnimateEntry] = useState(false);
   const rows = Children.toArray(children);
-  const notes = [story.constraint, story.decision, story.reflection];
+  const notes = (["constraint", "decision", "reflection"] as const).map((key) => ({
+    title: story.titles[key],
+    text: story[key],
+  }));
 
   function toggleStory(event: MouseEvent<HTMLButtonElement>) {
     setAnimateEntry(event.detail > 0);
@@ -70,29 +73,33 @@ export function ProjectBehindStory({
           </button>
           {!revealed ? (
             <div className={styles.revealArea}>
-              {notes.map((text, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  className={styles.mosaicButton}
-                  style={{ gridRow: index * 3 + 2 }}
-                  aria-label={`Reveal Behind story from mosaic${index ? ` ${index + 1}` : ""}`}
-                  aria-controls={`${id}-body`}
-                  aria-expanded={false}
-                  onClick={(event) => {
-                    toggleStory(event);
-                    revealButtonRef.current?.focus({ preventScroll: true });
-                  }}
-                >
-                  <span className={styles.mosaic} aria-hidden="true" data-testid="story-mosaic">{text}</span>
-                  <span className={styles.mosaicPrompt} aria-hidden="true"><Eye size={14} strokeWidth={1.5} />Reveal story</span>
-                </button>
+              {notes.map(({ title, text }, index) => (
+                <section className={styles.storyRow} style={{ gridRow: index * 3 + 2 }} key={index}>
+                  <h3 className={styles.storyTitle}>{title}</h3>
+                  <button
+                    type="button"
+                    className={styles.mosaicButton}
+                    aria-label={`Reveal Behind story from mosaic${index ? ` ${index + 1}` : ""}`}
+                    aria-controls={`${id}-body`}
+                    aria-expanded={false}
+                    onClick={(event) => {
+                      toggleStory(event);
+                      revealButtonRef.current?.focus({ preventScroll: true });
+                    }}
+                  >
+                    <span className={styles.mosaic} aria-hidden="true" data-testid="story-mosaic">{text}</span>
+                    <span className={styles.mosaicPrompt} aria-hidden="true"><Eye size={14} strokeWidth={1.5} />Reveal story</span>
+                  </button>
+                </section>
               ))}
             </div>
           ) : null}
           <div className={styles.body} id={`${id}-body`} hidden={!revealed} data-testid="project-behind-story-body">
-            {notes.map((text, index) => (
-              <p className={styles.storyRow} style={{ gridRow: index * 3 + 2 }} key={index}>{text}</p>
+            {notes.map(({ title, text }, index) => (
+              <section className={styles.storyRow} style={{ gridRow: index * 3 + 2 }} key={index}>
+                <h3 className={styles.storyTitle}>{title}</h3>
+                <p className={styles.storyText}>{text}</p>
+              </section>
             ))}
           </div>
         </section>
