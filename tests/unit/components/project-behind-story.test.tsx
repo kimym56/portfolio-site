@@ -28,7 +28,7 @@ describe("ProjectBehindStory", () => {
   it("starts with a clickable mosaic and a reveal control", () => {
     renderStory();
     for (const title of Object.values(story.titles)) {
-      expect(screen.getByRole("heading", { name: title })).toBeVisible();
+      expect(screen.queryByRole("heading", { name: title })).not.toBeInTheDocument();
     }
     expect(screen.getByRole("button", { name: "Reveal Behind story from mosaic" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Reveal story" })).toHaveAttribute("aria-expanded", "false");

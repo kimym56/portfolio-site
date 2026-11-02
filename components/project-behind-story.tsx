@@ -75,7 +75,6 @@ export function ProjectBehindStory({
             <div className={styles.revealArea}>
               {notes.map(({ title, text }, index) => (
                 <section className={styles.storyRow} style={{ gridRow: index * 3 + 2 }} key={index}>
-                  <h3 className={styles.storyTitle}>{title}</h3>
                   <button
                     type="button"
                     className={styles.mosaicButton}
@@ -87,7 +86,10 @@ export function ProjectBehindStory({
                       revealButtonRef.current?.focus({ preventScroll: true });
                     }}
                   >
-                    <span className={styles.mosaic} aria-hidden="true" data-testid="story-mosaic">{text}</span>
+                    <span className={styles.mosaic} aria-hidden="true" data-testid="story-mosaic">
+                      <span className={styles.storyTitle}>{title}</span>
+                      <span className={styles.storyText}>{text}</span>
+                    </span>
                     <span className={styles.mosaicPrompt} aria-hidden="true"><Eye size={14} strokeWidth={1.5} />Reveal story</span>
                   </button>
                 </section>
