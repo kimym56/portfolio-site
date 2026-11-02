@@ -60,12 +60,13 @@ export function ProjectBehindStory({
             ref={revealButtonRef}
             className={styles.revealButton}
             aria-label={revealed ? "Hide story" : "Reveal story"}
+            title={revealed ? "Hide story" : "Reveal story"}
             aria-expanded={revealed}
             aria-controls={`${id}-body`}
             onClick={toggleStory}
           >
             {revealed ? <EyeOff size={14} strokeWidth={1.5} aria-hidden="true" /> : <Eye size={14} strokeWidth={1.5} aria-hidden="true" />}
-            {revealed ? "Hide story" : "Behind story"}
+            <span className={styles.revealLabel}>{revealed ? "Hide story" : "Behind story"}</span>
           </button>
           {!revealed ? (
             <div className={styles.revealArea}>

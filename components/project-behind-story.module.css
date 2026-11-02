@@ -165,6 +165,13 @@
   .overview,
   .story { padding: clamp(1.5rem, 2.75cqi, 3rem); }
   .story { grid-column: 2; border-color: var(--paper-edge); }
+  .note[data-story-layout="split"] .revealButton {
+    justify-self: end;
+    justify-content: center;
+    width: 44px;
+    gap: 0;
+  }
+  .note[data-story-layout="split"] .revealLabel { display: none; }
   .note[data-story-layout="layered"] .label { opacity: 0; }
   .note[data-story-layout="split"] .story::after { opacity: 1; }
   /* Fixed widths and shared rows keep type, media, and page height unchanged.
