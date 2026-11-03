@@ -1,23 +1,25 @@
 .note {
-  --paper: #f4f0e6;
-  --vellum: rgb(252 250 246 / 88%);
+  --paper: #f3f2ed;
+  --vellum: rgb(249 249 245 / 88%);
   --paper-ink: #30312c;
-  --paper-muted: #626257;
+  --paper-muted: #65655f;
   --story-ink: #6b3830;
-  --paper-edge: rgb(81 75 61 / 20%);
-  --paper-shadow: rgb(35 30 20 / 20%);
+  --paper-edge: rgb(80 78 69 / 13%);
+  --paper-shadow: rgb(40 38 31 / 16%);
+  --paper-highlight: rgb(255 255 255 / 65%);
   min-width: 0;
   color: var(--paper-ink);
 }
 
 :global([data-theme="dark"]) .note {
-  --paper: #272923;
-  --vellum: rgb(43 46 39 / 88%);
+  --paper: #2b2a27;
+  --vellum: rgb(47 46 42 / 88%);
   --paper-ink: #e9ebe3;
   --paper-muted: #bcc1b3;
   --story-ink: #dcc2af;
-  --paper-edge: rgb(203 210 190 / 18%);
+  --paper-edge: rgb(210 207 195 / 13%);
   --paper-shadow: rgb(0 0 0 / 32%);
+  --paper-highlight: rgb(255 255 255 / 4%);
 }
 
 /* Both papers share intrinsic row tracks: project copy, story, then media.
@@ -45,7 +47,7 @@
 
 .overview {
   background: var(--paper);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 8px 24px -16px var(--paper-shadow);
+  box-shadow: inset 0 1px var(--paper-highlight), 0 1px 2px rgb(0 0 0 / 3%), 0 6px 18px -12px var(--paper-shadow);
 }
 
 .story {
@@ -61,7 +63,7 @@
   position: absolute;
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath d='M0 0h160v160H0z' filter='url(%23grain)'/%3E%3C/svg%3E");
-  opacity: 0.035;
+  opacity: 0.025;
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -72,7 +74,7 @@
   inset: 0;
   z-index: -1;
   background: var(--vellum);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 8px 24px -16px var(--paper-shadow);
+  box-shadow: inset 0 1px var(--paper-highlight), 0 1px 2px rgb(0 0 0 / 3%), 0 6px 18px -12px var(--paper-shadow);
   opacity: 0;
   pointer-events: none;
 }
