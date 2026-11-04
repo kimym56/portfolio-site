@@ -104,11 +104,6 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
 .caption { margin: 9px 0 0; text-align: center; color: #746e65; font-size: 10px; }
 .stage[data-motion="direct"] .sheet, .stage[data-motion="direct"] .air-shadow { transition: none; }
 .stage[data-dragging="true"] .sheet-top { cursor: grabbing; }
-.snap-guides { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; }
-.menu[data-snapped="true"] .snap-guides { opacity: 1; }
-.snap-guides::before, .snap-guides::after { content: ""; position: absolute; background: #d85b92; }
-.snap-guides::before { top: 0; left: -12px; right: -12px; height: var(--guide-width, 1px); }
-.snap-guides::after { left: 0; top: -12px; bottom: -12px; width: var(--guide-width, 1px); }
 @media (max-width:600px) {
   .desk { padding: 25px 16px 28px; }
   .intro { align-items: start; }
@@ -196,7 +191,6 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
   <div class="stage" data-peeled="false" data-motion="direct">
     <div class="menu-space">
       <div class="menu" id="paper-menu">
-        <div class="snap-guides" aria-hidden="true"></div>
         <section class="sheet sheet-bottom" aria-label="Wine Pairing Menu">
           <header class="menu-header"><h2 class="pairing-title">wine pairing</h2></header>
           <ol class="course-list" id="wine-list"></ol>
@@ -368,7 +362,6 @@ function fit() {
   scale = Math.min(1, Math.max(.1, (document.documentElement.clientWidth - 32) / (settings.width + extra)));
   // Layout zoom keeps backdrop sampling aligned on compact mobile viewports.
   menu.style.zoom = scale;
-  menu.style.setProperty('--guide-width', `${1 / scale}px`);
   space.style.width = `${settings.width * scale}px`;
   space.style.height = `${topSheet.offsetHeight * scale}px`;
 }
@@ -471,7 +464,6 @@ topSheet.addEventListener('pointermove', event => {
   const exit = entry * (10 / 6);
   if (Math.abs(rawX) > exit) drag.magnetArmed = true;
   drag.snapped = entry > 0 && drag.magnetArmed && Math.abs(rawX) <= (drag.snapped ? exit : entry);
-  menu.dataset.snapped = String(drag.snapped);
   if (drag.snapped) { render(target(false)); return; }
   const x = rawX;
   const progress = Math.min(1, Math.abs(x) / extent);
@@ -494,7 +486,6 @@ function clearDrag() {
   if (drag && topSheet.hasPointerCapture(drag.id)) topSheet.releasePointerCapture(drag.id);
   drag = null;
   stage.dataset.dragging = 'false';
-  menu.dataset.snapped = 'false';
 }
 topSheet.addEventListener('pointerup', event => release(event, false));
 topSheet.addEventListener('pointercancel', event => release(event, true));

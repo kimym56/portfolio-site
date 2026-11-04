@@ -144,3 +144,7 @@ This plan is based on the current code and the user's Figma reference. Figma its
 Implemented in the existing standalone HTML and its browser tests. Active snapping is immediate at 6 screen pixels, uses 10px hysteresis, preserves the pointerdown origin, and displays a non-interactive 1px edge guide. Shared cleanup removes capture and guides on release, cancellation, resize, reset, setting changes and reduced-motion changes. Button timing and saved paper materials are preserved.
 
 Verification: all 10 Chromium browser tests passed, including both drag directions at 1280px/390px and interruption/disabled-range cases. Targeted ESLint and `git diff --check` passed. Native Chrome return-drag landing was inspected. Captured guide screenshots were inspected. Physical touch-device testing and frame-by-frame video scrubbing were not performed; mobile coverage is browser emulation.
+
+### User follow-up — guides removed
+
+The user requested removal of the pink guides. The guide overlay, styles and guide-only state writes were removed. Immediate 6px snapping, 10px breakaway and pointer tracking remain. Do not restore the historical guide specification above.

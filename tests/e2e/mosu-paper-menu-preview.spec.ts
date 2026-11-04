@@ -104,6 +104,7 @@ for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     await openPreview(page);
     const top = page.locator('.sheet-top');
+    await expect(page.locator('.snap-guides')).toHaveCount(0);
     const pose = () => page.locator('.sheet').evaluateAll(sheets => sheets.map(sheet => {
       const matrix = new DOMMatrixReadOnly(getComputedStyle(sheet).transform);
       return { x: matrix.e, y: matrix.f, angle: Math.atan2(matrix.b, matrix.a) * 180 / Math.PI };
@@ -124,44 +125,36 @@ for (const width of [1280, 390]) {
       await page.mouse.move(start.x, start.y);
       await page.mouse.down();
       const moveTo = async (screenX: number) => page.mouse.move(start.x + screenX - sign * extent * zoom, start.y);
-      const guide = page.locator('.snap-guides');
       await moveTo(sign * 7);
       expect((await pose())[1].x).toBeCloseTo(sign * 7 / zoom, 2);
-      await expect(guide).toHaveCSS('opacity', '0');
       // Capture is exact in this event, with no spring or waiting for settlement.
       await moveTo(sign * 5);
       const [back, front] = await pose();
       expect(front).toEqual({ x: 0, y: 0, angle: 0 });
       expect(back).toEqual({ x: 7, y: 4, angle: 0 });
-      await expect(guide).toHaveCSS('opacity', '1');
-      await expect(guide).toHaveAttribute('aria-hidden', 'true');
       await expect(page.locator('.stage')).toHaveAttribute('data-peeled', 'true');
       await moveTo(sign * 9);
       expect((await pose())[1].x).toBe(0);
       await moveTo(sign * 11);
       expect((await pose())[1].x).toBeCloseTo(sign * 11 / zoom, 2);
-      await expect(guide).toHaveCSS('opacity', '0');
       await moveTo(sign * 12);
       expect((await pose())[1].x).toBeCloseTo(sign * 12 / zoom, 2);
       await moveTo(sign * 5);
       expect((await pose())[1].x).toBe(0);
-      await expect(guide).toHaveCSS('opacity', '1');
-      if (sign === 1) await page.screenshot({ path: test.info().outputPath('paper-snap-guide.png') });
+      if (sign === 1) await page.screenshot({ path: test.info().outputPath('paper-snapped.png') });
       await page.mouse.up();
       await expect(page.locator('.stage')).toHaveAttribute('data-peeled', 'false');
-      await expect(guide).toHaveCSS('opacity', '0');
       expect((await pose())[1].x).toBe(0);
     }
   });
 }
 
-test('snap guides clear on interruption and zero distance disables capture', async ({ page }) => {
+test('snap capture clears on interruption and zero distance disables capture', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1000 });
   for (const action of ['cancel', 'resize', 'reset', 'reduce', 'disable']) {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await openPreview(page);
     const top = page.locator('.sheet-top');
-    const guide = page.locator('.snap-guides');
     await page.locator('.toggle').focus();
     await page.keyboard.press('Enter');
     const zoom = await page.locator('.menu').evaluate(el => Number(getComputedStyle(el).zoom));
@@ -173,15 +166,12 @@ test('snap guides clear on interruption and zero distance disables capture', asy
     await page.mouse.move(start.x, start.y);
     await page.mouse.down();
     await page.mouse.move(start.x + 115 * zoom - 5, start.y);
-    await expect(guide).toHaveCSS('opacity', '1');
-    const lineWidth = await guide.evaluate(el => parseFloat(getComputedStyle(el, '::before').height));
-    expect(lineWidth * zoom).toBeCloseTo(1, 2);
+    expect(await top.evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).e)).toBe(0);
     if (action === 'cancel') await top.dispatchEvent('pointercancel', { pointerId: Number(await top.getAttribute('data-pointer-id')), isPrimary: true });
     if (action === 'resize') await page.setViewportSize({ width: 1100, height: 1000 });
     if (action === 'reset') await page.getByRole('button', { name: 'Reset defaults' }).evaluate(el => (el as HTMLButtonElement).click());
     if (action === 'reduce') await page.emulateMedia({ reducedMotion: 'reduce' });
     if (action === 'disable') await tuneRange(page, 'Snap distance', 0);
-    await expect(guide).toHaveCSS('opacity', '0');
     await expect(page.locator('.stage')).toHaveAttribute('data-dragging', 'false');
     await page.mouse.up();
     if (action === 'disable') {
@@ -193,7 +183,6 @@ test('snap guides clear on interruption and zero distance disables capture', asy
       await page.mouse.down();
       await page.mouse.move(next.x + next.width / 2 + 115 * zoom - 5, next.y + 160 * zoom);
       expect(await top.evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).e)).toBeCloseTo(-5 / zoom, 2);
-      await expect(guide).toHaveCSS('opacity', '0');
       await page.mouse.up();
       await page.getByRole('button', { name: 'Reset defaults' }).click();
       await expect(page.getByLabel('Snap distance', { exact: true })).toHaveValue('6');
