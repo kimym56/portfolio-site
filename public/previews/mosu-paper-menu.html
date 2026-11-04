@@ -12,11 +12,11 @@
 <style>
 :root {
   --paper-base: #f4f1ea;
-  --paper-translucent-top: rgba(252,250,246,.78);
-  --paper-translucent-btm: rgba(244,241,235,.71);
+  --paper-translucent-top: rgba(252,250,246,.24);
+  --paper-translucent-btm: rgba(244,241,235,.18);
   --ink-primary: #23211e;
   --ink-secondary: #4a4742;
-  --ink-pairing: #5c5852;
+  --ink-pairing: #403b35;
   --stage-background: #fbfbfa;
   --ease: cubic-bezier(.22,1,.36,1);
   font-family: Jost, Futura, "Century Gothic", sans-serif;
@@ -65,8 +65,8 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
 .sheet-top {
   z-index: 2; cursor: grab; touch-action: pan-y; user-select: none;
   background: linear-gradient(165deg,var(--paper-translucent-top),var(--paper-translucent-btm));
-  -webkit-backdrop-filter: blur(.9px) contrast(.96);
-  backdrop-filter: blur(.9px) contrast(.96);
+  -webkit-backdrop-filter: blur(.35px);
+  backdrop-filter: blur(.35px);
   box-shadow: inset 0 0 0 .5px rgba(255,255,255,.65), 0 1px 2px rgba(20,15,10,.06), 0 5px 12px -7px rgba(20,15,10,.18);
 }
 .sheet::before {
@@ -95,13 +95,12 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
 .sheet-top .course-slot { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 4px; }
 .dish-en { font-size: 14.5px; font-weight: 400; line-height: 1.25; letter-spacing: .01em; }
 .dish-ko { margin-top: 3px; font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 12px; font-weight: 300; line-height: 1.2; letter-spacing: -.02em; color: var(--ink-secondary); }
-.wine-pairing { position: absolute; left: 4px; right: 0; top: 6px; margin: 0; font-size: 11.5px; font-weight: 300; line-height: 1.35; letter-spacing: .01em; color: var(--ink-pairing); }
+.wine-pairing { position: absolute; left: 4px; right: 0; top: 6px; margin: 0; font-size: 11.5px; font-weight: 400; line-height: 1.35; letter-spacing: .01em; color: var(--ink-pairing); }
 .dish-block { width: 100%; }
 .hint { text-align: center; color: #625b53; font-size: 12px; letter-spacing: .015em; margin: 0; }
 .caption { margin: 9px 0 0; text-align: center; color: #746e65; font-size: 10px; }
 .stage[data-motion="direct"] .sheet, .stage[data-motion="direct"] .air-shadow { transition: none; }
 .stage[data-dragging="true"] .sheet-top { cursor: grabbing; }
-@supports not (backdrop-filter: blur(1px)) { .sheet-top { background: linear-gradient(165deg,rgba(252,250,246,.7),rgba(244,241,235,.64)); } }
 @media (max-width:600px) {
   .desk { padding: 25px 16px 28px; }
   .intro { align-items: start; }
