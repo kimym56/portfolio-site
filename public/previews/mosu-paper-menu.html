@@ -104,6 +104,11 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
 .caption { margin: 9px 0 0; text-align: center; color: #746e65; font-size: 10px; }
 .stage[data-motion="direct"] .sheet, .stage[data-motion="direct"] .air-shadow { transition: none; }
 .stage[data-dragging="true"] .sheet-top { cursor: grabbing; }
+.snap-guides { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; }
+.menu[data-snapped="true"] .snap-guides { opacity: 1; }
+.snap-guides::before, .snap-guides::after { content: ""; position: absolute; background: #d85b92; }
+.snap-guides::before { top: 0; left: -12px; right: -12px; height: var(--guide-width, 1px); }
+.snap-guides::after { left: 0; top: -12px; bottom: -12px; width: var(--guide-width, 1px); }
 @media (max-width:600px) {
   .desk { padding: 25px 16px 28px; }
   .intro { align-items: start; }
@@ -191,6 +196,7 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
   <div class="stage" data-peeled="false" data-motion="direct">
     <div class="menu-space">
       <div class="menu" id="paper-menu">
+        <div class="snap-guides" aria-hidden="true"></div>
         <section class="sheet sheet-bottom" aria-label="Wine Pairing Menu">
           <header class="menu-header"><h2 class="pairing-title">wine pairing</h2></header>
           <ol class="course-list" id="wine-list"></ol>
@@ -324,7 +330,7 @@ const tuningGroups = [
     ['stiffness', 'Spring stiffness', 260, 50, 600, 10],
     ['damping', 'Spring damping', 28, 5, 70, 1],
     ['threshold', 'Drag threshold', 80, 20, 160, 5, 'px'],
-    ['magneticRange', 'Magnetic range', 36, 0, 80, 2, 'px'],
+    ['magneticRange', 'Snap distance', 6, 0, 24, 1, 'screen px'],
   ]],
 ];
 const controls = tuningGroups.flatMap(([,fields]) => fields);
@@ -362,6 +368,7 @@ function fit() {
   scale = Math.min(1, Math.max(.1, (document.documentElement.clientWidth - 32) / (settings.width + extra)));
   // Layout zoom keeps backdrop sampling aligned on compact mobile viewports.
   menu.style.zoom = scale;
+  menu.style.setProperty('--guide-width', `${1 / scale}px`);
   space.style.width = `${settings.width * scale}px`;
   space.style.height = `${topSheet.offsetHeight * scale}px`;
 }
@@ -389,8 +396,8 @@ function render(next) {
   bottomSheet.style.transform = `translate(${next.bx}px,${next.by}px) rotate(${next.ba}deg)`;
   shadow.style.opacity = next.lift;
 }
-function target() {
-  return peeled
+function target(isPeeled = peeled) {
+  return isPeeled
     ? { x: direction * (compact.matches ? settings.mobileTopX : settings.topX), y: settings.topY, a: direction * settings.topAngle, bx: -direction * (compact.matches ? settings.mobileBackX : settings.backX), by: settings.backY, ba: -direction * settings.backAngle, lift: 1 }
     : { x: 0, y: 0, a: 0, bx: settings.restX, by: settings.restY, ba: settings.restAngle, lift: 0 };
 }
@@ -460,28 +467,20 @@ topSheet.addEventListener('pointermove', event => {
   stage.dataset.dragging = 'true';
   const extent = compact.matches ? settings.mobileTopX : settings.topX;
   const rawX = Math.max(-400, Math.min(400, drag.start.x + drag.dx));
-  const radius = Math.min(settings.magneticRange, extent * .4);
-  if (drag.snapped) {
-    if (Math.abs(rawX) <= radius * 1.5) return;
-    // Break away from the current animated position without jumping to the pointer.
-    stop();
-    drag.snapped = drag.magnetArmed = false;
-    drag.start = { ...pose }; drag.clientX = event.clientX; drag.dx = 0;
-    return;
-  }
-  if (Math.abs(rawX) > radius * 1.5) drag.magnetArmed = true;
+  const entry = settings.magneticRange / scale;
+  const exit = entry * (10 / 6);
+  if (Math.abs(rawX) > exit) drag.magnetArmed = true;
+  drag.snapped = entry > 0 && drag.magnetArmed && Math.abs(rawX) <= (drag.snapped ? exit : entry);
+  menu.dataset.snapped = String(drag.snapped);
+  if (drag.snapped) { render(target(false)); return; }
   const x = rawX;
   const progress = Math.min(1, Math.abs(x) / extent);
   const sign = Math.sign(x) || -1;
   render({ x, y: settings.topY * progress, a: sign * settings.topAngle * progress, bx: settings.restX * (1-progress) - sign * (compact.matches ? settings.mobileBackX : settings.backX) * progress, by: settings.restY * (1-progress) + settings.backY * progress, ba: settings.restAngle * (1-progress) - sign * settings.backAngle * progress, lift: progress });
-  if (radius && drag.magnetArmed && Math.abs(rawX) <= radius) {
-    drag.snapped = true;
-    settle(false, 'spring');
-  }
 });
 function release(event, cancelled) {
   if (!drag || drag.id !== event.pointerId) return;
-  const gesture = drag; drag = null; stage.dataset.dragging = 'false';
+  const gesture = drag; clearDrag();
   if (!gesture.moved && !cancelled) return; // The native click toggles a tap.
   suppressClick = true;
   setTimeout(() => { suppressClick = false; }, 0);
@@ -489,12 +488,18 @@ function release(event, cancelled) {
     ? Math.abs(pose.x) > (compact.matches ? settings.mobileTopX : settings.topX) / 2
     : Math.abs(gesture.dx) > settings.threshold;
   if (keepPeeled && !cancelled) direction = Math.sign(pose.x) || -1;
-  settle(keepPeeled, 'spring');
+  settle(keepPeeled, gesture.snapped && !cancelled ? 'instant' : 'spring');
+}
+function clearDrag() {
+  if (drag && topSheet.hasPointerCapture(drag.id)) topSheet.releasePointerCapture(drag.id);
+  drag = null;
+  stage.dataset.dragging = 'false';
+  menu.dataset.snapped = 'false';
 }
 topSheet.addEventListener('pointerup', event => release(event, false));
 topSheet.addEventListener('pointercancel', event => release(event, true));
-window.addEventListener('resize', () => { drag = null; settle(peeled, 'instant'); fit(); });
-motion.addEventListener('change', () => { drag = null; settle(peeled, 'instant'); });
+window.addEventListener('resize', () => { clearDrag(); settle(peeled, 'instant'); fit(); });
+motion.addEventListener('change', () => { clearDrag(); settle(peeled, 'instant'); });
 
 const inputs = new Map();
 const outputs = new Map();
@@ -545,10 +550,11 @@ for (const [index, [title,fields]] of tuningGroups.entries()) {
     labelRow.append(name,output); row.append(labelRow,input); fieldsElement.append(row);
     inputs.set(key,input); outputs.set(key,output);
     input.addEventListener('input', () => {
+      if (drag) { clearDrag(); settle(peeled, 'instant'); }
       settings[key] = typeof value === 'number' ? Number(input.value) : input.value;
       applyControl(control); updateComposites();
       if (control[8] === 'layout') syncSlots();
-      if (control[8] === 'pose') { drag = null; settle(peeled, 'instant'); fit(); }
+      if (control[8] === 'pose') { clearDrag(); settle(peeled, 'instant'); fit(); }
       updateTunerState();
     });
   }
@@ -559,7 +565,7 @@ function resetTuning() {
     const [key,,value] = control;
     settings[key] = value; inputs.get(key).value = value; applyControl(control);
   }
-  updateComposites(); syncSlots(); drag = null; settle(peeled,'instant'); updateTunerState();
+  updateComposites(); syncSlots(); clearDrag(); settle(peeled,'instant'); updateTunerState();
 }
 document.querySelector('#reset-tuning').addEventListener('click', resetTuning);
 document.querySelector('#copy-tuning').addEventListener('click', async () => {

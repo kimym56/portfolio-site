@@ -123,29 +123,83 @@ for (const width of [1280, 390]) {
       start = { x: box.x + box.width / 2, y: box.y + 160 * zoom };
       await page.mouse.move(start.x, start.y);
       await page.mouse.down();
-      const moveTo = async (x: number, steps = 8) => page.mouse.move(start.x + (x - sign * extent) * zoom, start.y, { steps });
-      // Enter the field, stop moving, and keep holding: the magnet must finish the snap.
-      await moveTo(sign * (width > 600 ? 20 : 10));
-      await expect.poll(async () => Math.abs((await pose())[1].x)).toBeLessThan(.01);
+      const moveTo = async (screenX: number) => page.mouse.move(start.x + screenX - sign * extent * zoom, start.y);
+      const guide = page.locator('.snap-guides');
+      await moveTo(sign * 7);
+      expect((await pose())[1].x).toBeCloseTo(sign * 7 / zoom, 2);
+      await expect(guide).toHaveCSS('opacity', '0');
+      // Capture is exact in this event, with no spring or waiting for settlement.
+      await moveTo(sign * 5);
       const [back, front] = await pose();
       expect(front).toEqual({ x: 0, y: 0, angle: 0 });
-      expect(back.x).toBe(7);
-      expect(back.y).toBe(4);
-      expect(back.angle).toBe(0);
-      // Small hand movement stays captured; a deliberate pull releases without a jump.
-      await moveTo(sign * 25);
+      expect(back).toEqual({ x: 7, y: 4, angle: 0 });
+      await expect(guide).toHaveCSS('opacity', '1');
+      await expect(guide).toHaveAttribute('aria-hidden', 'true');
+      await expect(page.locator('.stage')).toHaveAttribute('data-peeled', 'true');
+      await moveTo(sign * 9);
       expect((await pose())[1].x).toBe(0);
-      await moveTo(sign * 60, 1);
-      expect((await pose())[1].x).toBeCloseTo(0, 1);
-      await moveTo(sign * 90);
-      expect((await pose())[1].x).toBeCloseTo(sign * 30, 1);
-      await moveTo(sign * 60);
+      await moveTo(sign * 11);
+      expect((await pose())[1].x).toBeCloseTo(sign * 11 / zoom, 2);
+      await expect(guide).toHaveCSS('opacity', '0');
+      await moveTo(sign * 12);
+      expect((await pose())[1].x).toBeCloseTo(sign * 12 / zoom, 2);
+      await moveTo(sign * 5);
+      expect((await pose())[1].x).toBe(0);
+      await expect(guide).toHaveCSS('opacity', '1');
+      if (sign === 1) await page.screenshot({ path: test.info().outputPath('paper-snap-guide.png') });
       await page.mouse.up();
       await expect(page.locator('.stage')).toHaveAttribute('data-peeled', 'false');
-      await expect.poll(async () => Math.abs((await pose())[1].x)).toBeLessThan(.01);
+      await expect(guide).toHaveCSS('opacity', '0');
+      expect((await pose())[1].x).toBe(0);
     }
   });
 }
+
+test('snap guides clear on interruption and zero distance disables capture', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  for (const action of ['cancel', 'resize', 'reset', 'reduce', 'disable']) {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await openPreview(page);
+    const top = page.locator('.sheet-top');
+    const guide = page.locator('.snap-guides');
+    await page.locator('.toggle').focus();
+    await page.keyboard.press('Enter');
+    const zoom = await page.locator('.menu').evaluate(el => Number(getComputedStyle(el).zoom));
+    const box = (await top.boundingBox())!;
+    const start = { x: box.x + box.width / 2, y: box.y + 160 * zoom };
+    await top.evaluate(el => el.addEventListener('pointerdown', event => {
+      (el as HTMLElement).dataset.pointerId = String((event as PointerEvent).pointerId);
+    }, { once: true }));
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    await page.mouse.move(start.x + 115 * zoom - 5, start.y);
+    await expect(guide).toHaveCSS('opacity', '1');
+    const lineWidth = await guide.evaluate(el => parseFloat(getComputedStyle(el, '::before').height));
+    expect(lineWidth * zoom).toBeCloseTo(1, 2);
+    if (action === 'cancel') await top.dispatchEvent('pointercancel', { pointerId: Number(await top.getAttribute('data-pointer-id')), isPrimary: true });
+    if (action === 'resize') await page.setViewportSize({ width: 1100, height: 1000 });
+    if (action === 'reset') await page.getByRole('button', { name: 'Reset defaults' }).evaluate(el => (el as HTMLButtonElement).click());
+    if (action === 'reduce') await page.emulateMedia({ reducedMotion: 'reduce' });
+    if (action === 'disable') await tuneRange(page, 'Snap distance', 0);
+    await expect(guide).toHaveCSS('opacity', '0');
+    await expect(page.locator('.stage')).toHaveAttribute('data-dragging', 'false');
+    await page.mouse.up();
+    if (action === 'disable') {
+      await top.focus();
+      // Start peeled regardless of whether the interrupted native click was delivered.
+      if (await page.locator('.toggle').getAttribute('aria-pressed') === 'false') await page.keyboard.press('Space');
+      const next = (await top.boundingBox())!;
+      await page.mouse.move(next.x + next.width / 2, next.y + 160 * zoom);
+      await page.mouse.down();
+      await page.mouse.move(next.x + next.width / 2 + 115 * zoom - 5, next.y + 160 * zoom);
+      expect(await top.evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).e)).toBeCloseTo(-5 / zoom, 2);
+      await expect(guide).toHaveCSS('opacity', '0');
+      await page.mouse.up();
+      await page.getByRole('button', { name: 'Reset defaults' }).click();
+      await expect(page.getByLabel('Snap distance', { exact: true })).toHaveValue('6');
+    }
+  }
+});
 
 async function tuneRange(page: Page, name: string, value: number) {
   await page.getByLabel(name, { exact: true }).evaluate((input, next) => {
@@ -235,6 +289,7 @@ test('compact tuning panel can export chosen values when clipboard access is una
   const values = JSON.parse(await exportField.inputValue());
   expect(values.values.topOpacity).toBe(.42);
   expect(values.values.blur).toBe(.3);
+  expect(values.values.magneticRange).toBe(6);
   expect(values.values.background).toBe('#fbfbfa');
   const bounds = await panel.boundingBox();
   expect(bounds!.x).toBeGreaterThanOrEqual(0);
