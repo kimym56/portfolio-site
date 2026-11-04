@@ -324,6 +324,7 @@ const tuningGroups = [
     ['stiffness', 'Spring stiffness', 260, 50, 600, 10],
     ['damping', 'Spring damping', 28, 5, 70, 1],
     ['threshold', 'Drag threshold', 80, 20, 160, 5, 'px'],
+    ['magneticRange', 'Magnetic range', 36, 0, 80, 2, 'px'],
   ]],
 ];
 const controls = tuningGroups.flatMap(([,fields]) => fields);
@@ -451,14 +452,23 @@ topSheet.addEventListener('pointerdown', event => {
   drag = { id: event.pointerId, clientX: event.clientX, clientY: event.clientY, start: { ...pose }, wasPeeled: peeled, dx: 0, moved: false };
   topSheet.setPointerCapture(event.pointerId);
 });
+function magneticPosition(x, extent) {
+  const radius = Math.min(settings.magneticRange, extent * .4);
+  if (!radius || Math.abs(x) >= radius) return x;
+  const lock = Math.min(4, radius * .15);
+  const proximity = Math.max(0, (Math.abs(x) - lock) / (radius - lock));
+  // Smooth attraction joins direct tracking without a jump; the center locks exactly.
+  return x * proximity * proximity * (3 - 2 * proximity);
+}
 topSheet.addEventListener('pointermove', event => {
   if (!drag || drag.id !== event.pointerId) return;
   const dx = (event.clientX - drag.clientX) / scale;
   if (Math.abs(dx) < 4 && !drag.moved) return;
   drag.dx = Math.max(-360, Math.min(360, dx)); drag.moved = true;
   stage.dataset.dragging = 'true';
-  const x = Math.max(-400, Math.min(400, drag.start.x + drag.dx));
   const extent = compact.matches ? settings.mobileTopX : settings.topX;
+  const rawX = Math.max(-400, Math.min(400, drag.start.x + drag.dx));
+  const x = drag.wasPeeled ? magneticPosition(rawX, extent) : rawX;
   const progress = Math.min(1, Math.abs(x) / extent);
   const sign = Math.sign(x) || -1;
   render({ x, y: settings.topY * progress, a: sign * settings.topAngle * progress, bx: settings.restX * (1-progress) - sign * (compact.matches ? settings.mobileBackX : settings.backX) * progress, by: settings.restY * (1-progress) + settings.backY * progress, ba: settings.restAngle * (1-progress) - sign * settings.backAngle * progress, lift: progress });

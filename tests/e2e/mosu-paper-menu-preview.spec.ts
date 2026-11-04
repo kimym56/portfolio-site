@@ -99,6 +99,53 @@ test('mobile keeps both sheets in view, supports touch taps, and respects reduce
   await context.close();
 });
 
+for (const width of [1280, 390]) {
+  test(`return drag magnetically aligns both sheets and lets go again at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await openPreview(page);
+    const top = page.locator('.sheet-top');
+    const pose = () => page.locator('.sheet').evaluateAll(sheets => sheets.map(sheet => {
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(sheet).transform);
+      return { x: matrix.e, y: matrix.f, angle: Math.atan2(matrix.b, matrix.a) * 180 / Math.PI };
+    }));
+    const zoom = await page.locator('.menu').evaluate(el => Number(getComputedStyle(el).zoom));
+    const extent = width > 600 ? 115 : 45;
+    for (const sign of [-1, 1]) {
+      // Open in either direction; opening remains direct manipulation.
+      let box = (await top.boundingBox())!;
+      let start = { x: box.x + box.width / 2, y: box.y + 160 * zoom };
+      await page.mouse.move(start.x, start.y);
+      await page.mouse.down();
+      await page.mouse.move(start.x + sign * 110 * zoom, start.y, { steps: 8 });
+      await page.mouse.up();
+      await expect.poll(async () => (await pose())[1].x).toBe(sign * extent);
+      box = (await top.boundingBox())!;
+      start = { x: box.x + box.width / 2, y: box.y + 160 * zoom };
+      await page.mouse.move(start.x, start.y);
+      await page.mouse.down();
+      const moveTo = async (x: number) => page.mouse.move(start.x + (x - sign * extent) * zoom, start.y, { steps: 8 });
+      const near = width > 600 ? 20 : 10;
+      await moveTo(sign * near);
+      const attracted = (await pose())[1].x;
+      expect(Math.sign(attracted)).toBe(sign);
+      expect(Math.abs(attracted)).toBeLessThan(near * .75);
+      await moveTo(sign * 2);
+      const [back, front] = await pose();
+      expect(front).toEqual({ x: 0, y: 0, angle: 0 });
+      expect(back.x).toBe(7);
+      expect(back.y).toBe(4);
+      expect(back.angle).toBeCloseTo(.75, 3);
+      // The attraction does not latch: pulling away resumes direct tracking.
+      await moveTo(sign * 50);
+      expect((await pose())[1].x).toBeCloseTo(sign * 50, 1);
+      await moveTo(0);
+      await page.mouse.up();
+      await expect(page.locator('.stage')).toHaveAttribute('data-peeled', 'false');
+      await expect.poll(async () => Math.abs((await pose())[1].x)).toBeLessThan(.01);
+    }
+  });
+}
+
 async function tuneRange(page: Page, name: string, value: number) {
   await page.getByLabel(name, { exact: true }).evaluate((input, next) => {
     (input as HTMLInputElement).value = String(next);
