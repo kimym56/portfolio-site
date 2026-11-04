@@ -23,7 +23,7 @@ async function alignedSlots(page: Page) {
 test('eight paired slots have real optical blur and grow together for longer copy', async ({ page }) => {
   await openPreview(page);
   await expect.poll(() => alignedSlots(page)).toBe(true);
-  await expect(page.locator('.sheet-top')).toHaveCSS('backdrop-filter', 'blur(0.35px)');
+  await expect(page.locator('.sheet-top')).toHaveCSS('backdrop-filter', 'blur(0.9px) contrast(0.96)');
   const names = await page.locator('.dish-en').allTextContents();
   expect(names.every(name => name.replace('Korean', 'korean') === name.toLowerCase())).toBe(true);
   await page.evaluate(() => {
