@@ -50,7 +50,7 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
 @media (hover:hover) and (pointer:fine) { .toggle:hover { background: rgba(35,33,30,.04); } }
 .stage { display: flex; justify-content: center; padding: 46px 0 34px; }
 .menu-space { position: relative; width: 380px; height: 730px; }
-.menu { position: absolute; left: 0; top: 0; width: 380px; isolation: isolate; }
+.menu { position: absolute; left: 0; top: 0; width: 380px; }
 .sheet {
   width: 380px; min-height: 650px; padding: 42px 40px 48px 46px;
   color: var(--ink-primary); position: relative; isolation: isolate;
@@ -64,8 +64,6 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
 }
 .sheet-top {
   z-index: 2; cursor: grab; touch-action: pan-y; user-select: none;
-  /* Transmit the backing ink without replacing the PRD's paper/ink tokens. */
-  mix-blend-mode: multiply;
   background: linear-gradient(165deg,var(--paper-translucent-top),var(--paper-translucent-btm));
   -webkit-backdrop-filter: blur(.9px) contrast(.96);
   backdrop-filter: blur(.9px) contrast(.96);
@@ -103,6 +101,7 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
 .caption { margin: 9px 0 0; text-align: center; color: #746e65; font-size: 10px; }
 .stage[data-motion="direct"] .sheet, .stage[data-motion="direct"] .air-shadow { transition: none; }
 .stage[data-dragging="true"] .sheet-top { cursor: grabbing; }
+@supports not (backdrop-filter: blur(1px)) { .sheet-top { background: linear-gradient(165deg,rgba(252,250,246,.7),rgba(244,241,235,.64)); } }
 @media (max-width:600px) {
   .desk { padding: 25px 16px 28px; }
   .intro { align-items: start; }
