@@ -12,8 +12,8 @@
 <style>
 :root {
   --paper-base: #f4f1ea;
-  --paper-translucent-top: rgba(252,250,246,.78);
-  --paper-translucent-btm: rgba(244,241,235,.71);
+  --paper-translucent-top: rgba(252,250,246,.45);
+  --paper-translucent-btm: rgba(244,241,235,.40);
   --ink-primary: #23211e;
   --ink-secondary: #4a4742;
   --ink-pairing: #5c5852;
@@ -67,13 +67,13 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
   mix-blend-mode: var(--paper-blend, normal);
   z-index: 2; cursor: grab; touch-action: pan-y; user-select: none;
   background: linear-gradient(var(--gradient-angle, 165deg),var(--paper-translucent-top),var(--paper-translucent-btm));
-  -webkit-backdrop-filter: blur(var(--backdrop-blur, .9px)) contrast(var(--backdrop-contrast, .96));
-  backdrop-filter: blur(var(--backdrop-blur, .9px)) contrast(var(--backdrop-contrast, .96));
+  -webkit-backdrop-filter: blur(var(--backdrop-blur, .3px)) contrast(var(--backdrop-contrast, .96));
+  backdrop-filter: blur(var(--backdrop-blur, .3px)) contrast(var(--backdrop-contrast, .96));
   box-shadow: inset 0 0 0 var(--edge-width, .5px) rgba(255,255,255,var(--edge-alpha, .65)), 0 1px 2px rgba(20,15,10,.06), 0 5px 12px -7px rgba(20,15,10,.18);
 }
 .sheet::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  filter: url(#paper-grain); opacity: var(--grain-opacity, .28); mix-blend-mode: soft-light;
+  filter: url(#paper-grain); opacity: var(--grain-opacity, .14); mix-blend-mode: soft-light;
 }
 .sheet::after {
   opacity: var(--bottom-speckle, 1);
@@ -98,7 +98,7 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
 .sheet-top .course-slot { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 4px; }
 .dish-en { font-size: var(--dish-en-size, 14.5px); font-weight: var(--dish-en-weight, 400); line-height: var(--dish-en-line, 1.25); letter-spacing: var(--dish-en-spacing, .01em); }
 .dish-ko { margin-top: var(--dish-ko-gap, 3px); font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: var(--dish-ko-size, 12px); font-weight: var(--dish-ko-weight, 300); line-height: var(--dish-ko-line, 1.2); letter-spacing: var(--dish-ko-spacing, -.02em); color: var(--ink-secondary); }
-.wine-pairing { position: absolute; left: var(--wine-left, 4px); right: 0; top: var(--wine-top, 6px); margin: 0; font-size: var(--wine-size, 11.5px); font-weight: var(--wine-weight, 300); line-height: var(--wine-line, 1.35); letter-spacing: var(--wine-spacing, .01em); color: var(--ink-pairing); }
+.wine-pairing { position: absolute; left: var(--wine-left, 4px); right: 0; top: var(--wine-top, 6px); margin: 0; font-size: var(--wine-size, 11.5px); font-weight: var(--wine-weight, 400); line-height: var(--wine-line, 1.35); letter-spacing: var(--wine-spacing, .01em); color: var(--ink-pairing); }
 .dish-block { width: 100%; }
 .hint { text-align: center; color: #625b53; font-size: 12px; letter-spacing: .015em; margin: 0; }
 .caption { margin: 9px 0 0; text-align: center; color: #746e65; font-size: 10px; }
@@ -167,9 +167,9 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
 </defs></svg>
 
 <details class="tuner" open>
-  <summary><span class="tuner-title">Paper controls</span><span class="tuner-state">PRD defaults</span></summary>
+  <summary><span class="tuner-title">Paper controls</span><span class="tuner-state">Saved defaults</span></summary>
   <div class="tuner-body">
-    <p class="tuner-note">Changes are temporary; copy values to keep them. Reset restores PRD values and #FBFBFA background.</p>
+    <p class="tuner-note">Changes are temporary; copy values to keep them. Reset restores the saved defaults and #FBFBFA background.</p>
     <div id="tuner-groups"></div>
     <textarea class="tuner-export" aria-label="Exported tuning values" readonly hidden></textarea>
   </div>
@@ -243,12 +243,12 @@ document.querySelector('.menu-date').textContent = data.date;
 // Each field: key, label, default, min/options, max, step, unit, CSS property, refresh.
 const tuningGroups = [
   ['Optics & texture', [
-    ['topOpacity', 'Vellum upper opacity', .78, 0, 1, .01],
-    ['bottomOpacity', 'Vellum lower opacity', .71, 0, 1, .01],
-    ['blur', 'Backdrop blur', .9, 0, 4, .05, 'px', '--backdrop-blur'],
+    ['topOpacity', 'Vellum upper opacity', .45, 0, 1, .01],
+    ['bottomOpacity', 'Vellum lower opacity', .40, 0, 1, .01],
+    ['blur', 'Backdrop blur', .3, 0, 4, .05, 'px', '--backdrop-blur'],
     ['contrast', 'Backdrop contrast', .96, .5, 1.5, .01, '', '--backdrop-contrast'],
     ['gradientAngle', 'Gradient angle', 165, 0, 360, 1, 'deg', '--gradient-angle'],
-    ['grain', 'Grain opacity', .28, 0, .8, .01, '', '--grain-opacity'],
+    ['grain', 'Grain opacity', .14, 0, .8, .01, '', '--grain-opacity'],
     ['topSpeckle', 'Top fiber opacity', .35, 0, 1, .01, '', '--top-speckle'],
     ['bottomSpeckle', 'Bottom fiber opacity', 1, 0, 1, .01, '', '--bottom-speckle'],
     ['edgeAlpha', 'Edge highlight opacity', .65, 0, 1, .01, '', '--edge-alpha'],
@@ -281,7 +281,7 @@ const tuningGroups = [
     ['koSpacing', 'Korean letter spacing', -.02, -.08, .15, .01, 'em', '--dish-ko-spacing', 'layout'],
     ['koGap', 'English / Korean gap', 3, 0, 16, 1, 'px', '--dish-ko-gap', 'layout'],
     ['wineSize', 'Pairing size', 11.5, 9, 22, .5, 'px', '--wine-size', 'layout'],
-    ['wineWeight', 'Pairing weight', 300, 100, 900, 100, '', '--wine-weight', 'layout'],
+    ['wineWeight', 'Pairing weight', 400, 100, 900, 100, '', '--wine-weight', 'layout'],
     ['wineLine', 'Pairing line height', 1.35, 1, 2, .05, '', '--wine-line', 'layout'],
     ['wineSpacing', 'Pairing letter spacing', .01, -.05, .15, .01, 'em', '--wine-spacing', 'layout'],
     ['dateSize', 'Date size', 12.5, 9, 20, .5, 'px', '--date-size', 'layout'],
@@ -502,7 +502,7 @@ function applyControl(control) {
 }
 function updateTunerState() {
   const custom = controls.some(([key,,value]) => settings[key] !== value);
-  document.querySelector('.tuner-state').textContent = custom ? 'Custom values' : 'PRD defaults';
+  document.querySelector('.tuner-state').textContent = custom ? 'Custom values' : 'Saved defaults';
   document.querySelector('.tuner-export').hidden = true;
   document.querySelector('.tuner-status').textContent = '';
 }

@@ -23,7 +23,7 @@ async function alignedSlots(page: Page) {
 test('eight paired slots have real optical blur and grow together for longer copy', async ({ page }) => {
   await openPreview(page);
   await expect.poll(() => alignedSlots(page)).toBe(true);
-  await expect(page.locator('.sheet-top')).toHaveCSS('backdrop-filter', 'blur(0.9px) contrast(0.96)');
+  await expect(page.locator('.sheet-top')).toHaveCSS('backdrop-filter', 'blur(0.3px) contrast(0.96)');
   const names = await page.locator('.dish-en').allTextContents();
   expect(names.every(name => name.replace('Korean', 'korean') === name.toLowerCase())).toBe(true);
   await page.evaluate(() => {
@@ -106,7 +106,7 @@ async function tuneRange(page: Page, name: string, value: number) {
   }, value);
 }
 
-test('live optical controls update the paper and reset restores the PRD defaults', async ({ page }) => {
+test('live optical controls update the paper and reset restores the Saved defaults', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await openPreview(page);
   const panel = page.locator('.tuner');
@@ -115,10 +115,10 @@ test('live optical controls update the paper and reset restores the PRD defaults
   const opacity = page.getByLabel('Vellum upper opacity', { exact: true });
   await opacity.focus();
   await page.keyboard.press('ArrowLeft');
-  await expect(opacity).toHaveValue('0.77');
-  await expect(page.locator('.sheet-top')).toHaveCSS('background-image', /0\.77/);
-  await tuneRange(page, 'Backdrop blur', .3);
-  await expect(page.locator('.sheet-top')).toHaveCSS('backdrop-filter', 'blur(0.3px) contrast(0.96)');
+  await expect(opacity).toHaveValue('0.44');
+  await expect(page.locator('.sheet-top')).toHaveCSS('background-image', /0\.44/);
+  await tuneRange(page, 'Backdrop blur', .6);
+  await expect(page.locator('.sheet-top')).toHaveCSS('backdrop-filter', 'blur(0.6px) contrast(0.96)');
   await page.getByLabel('Paper blending', { exact: true }).selectOption('multiply');
   await expect(page.locator('.sheet-top')).toHaveCSS('mix-blend-mode', 'multiply');
   await expect(page.locator('.tuner-state')).toHaveText('Custom values');
@@ -129,12 +129,12 @@ test('live optical controls update the paper and reset restores the PRD defaults
   });
   await expect(page.locator('.wine-pairing').first()).toHaveCSS('color', 'rgb(48, 48, 48)');
   await page.getByRole('button', { name: 'Reset defaults' }).click();
-  await expect(opacity).toHaveValue('0.78');
-  await expect(page.locator('.sheet-top')).toHaveCSS('backdrop-filter', 'blur(0.9px) contrast(0.96)');
+  await expect(opacity).toHaveValue('0.45');
+  await expect(page.locator('.sheet-top')).toHaveCSS('backdrop-filter', 'blur(0.3px) contrast(0.96)');
   await expect(page.locator('.sheet-top')).toHaveCSS('mix-blend-mode', 'normal');
   await expect(page.locator('.wine-pairing').first()).toHaveCSS('color', 'rgb(92, 88, 82)');
   await expect(page.locator('.desk')).toHaveCSS('background-color', 'rgb(251, 251, 250)');
-  await expect(page.locator('.tuner-state')).toHaveText('PRD defaults');
+  await expect(page.locator('.tuner-state')).toHaveText('Saved defaults');
 });
 
 test('type, geometry, pose, and timing controls update the live sheets without breaking shared slots', async ({ page }) => {
@@ -186,7 +186,7 @@ test('compact tuning panel can export chosen values when clipboard access is una
   await expect(exportField).toBeVisible();
   const values = JSON.parse(await exportField.inputValue());
   expect(values.values.topOpacity).toBe(.42);
-  expect(values.values.blur).toBe(.9);
+  expect(values.values.blur).toBe(.3);
   expect(values.values.background).toBe('#fbfbfa');
   const bounds = await panel.boundingBox();
   expect(bounds!.x).toBeGreaterThanOrEqual(0);
