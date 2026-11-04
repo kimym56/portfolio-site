@@ -123,22 +123,23 @@ for (const width of [1280, 390]) {
       start = { x: box.x + box.width / 2, y: box.y + 160 * zoom };
       await page.mouse.move(start.x, start.y);
       await page.mouse.down();
-      const moveTo = async (x: number) => page.mouse.move(start.x + (x - sign * extent) * zoom, start.y, { steps: 8 });
-      const near = width > 600 ? 20 : 10;
-      await moveTo(sign * near);
-      const attracted = (await pose())[1].x;
-      expect(Math.sign(attracted)).toBe(sign);
-      expect(Math.abs(attracted)).toBeLessThan(near * .75);
-      await moveTo(sign * 2);
+      const moveTo = async (x: number, steps = 8) => page.mouse.move(start.x + (x - sign * extent) * zoom, start.y, { steps });
+      // Enter the field, stop moving, and keep holding: the magnet must finish the snap.
+      await moveTo(sign * (width > 600 ? 20 : 10));
+      await expect.poll(async () => Math.abs((await pose())[1].x)).toBeLessThan(.01);
       const [back, front] = await pose();
       expect(front).toEqual({ x: 0, y: 0, angle: 0 });
       expect(back.x).toBe(7);
       expect(back.y).toBe(4);
-      expect(back.angle).toBeCloseTo(.75, 3);
-      // The attraction does not latch: pulling away resumes direct tracking.
-      await moveTo(sign * 50);
-      expect((await pose())[1].x).toBeCloseTo(sign * 50, 1);
-      await moveTo(0);
+      expect(back.angle).toBe(0);
+      // Small hand movement stays captured; a deliberate pull releases without a jump.
+      await moveTo(sign * 25);
+      expect((await pose())[1].x).toBe(0);
+      await moveTo(sign * 60, 1);
+      expect((await pose())[1].x).toBeCloseTo(0, 1);
+      await moveTo(sign * 90);
+      expect((await pose())[1].x).toBeCloseTo(sign * 30, 1);
+      await moveTo(sign * 60);
       await page.mouse.up();
       await expect(page.locator('.stage')).toHaveAttribute('data-peeled', 'false');
       await expect.poll(async () => Math.abs((await pose())[1].x)).toBeLessThan(.01);
