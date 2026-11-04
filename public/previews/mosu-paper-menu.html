@@ -7,7 +7,7 @@
 <title>MOSU · Dual-layer paper study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
 :root {
@@ -50,11 +50,12 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
 @media (hover:hover) and (pointer:fine) { .toggle:hover { background: rgba(35,33,30,.04); } }
 .stage { display: flex; justify-content: center; padding: 46px 0 34px; }
 .menu-space { position: relative; width: 380px; height: 730px; }
-.menu { position: absolute; left: 0; top: 0; width: 380px; }
+.menu { position: absolute; left: 0; top: 0; width: var(--sheet-width, 380px); isolation: isolate; }
 .sheet {
-  width: 380px; min-height: 650px; padding: 42px 40px 48px 46px;
-  color: var(--ink-primary); position: relative; isolation: isolate;
-  transition: transform .6s var(--ease);
+  width: var(--sheet-width, 380px); min-height: var(--sheet-min-height, 650px);
+  padding: var(--padding-top, 42px) var(--padding-right, 40px) var(--padding-bottom, 48px) var(--padding-left, 46px);
+  color: var(--ink-primary); position: relative; isolation: isolate; overflow-wrap: anywhere;
+  transition: transform var(--motion-duration, 600ms) var(--ease);
 }
 .sheet-bottom {
   position: absolute; inset: 0; z-index: 1;
@@ -63,45 +64,46 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
   box-shadow: 0 1px 2px rgba(20,15,10,.15), 0 10px 25px rgba(20,15,10,.18), 0 28px 60px -20px rgba(20,15,10,.2);
 }
 .sheet-top {
+  mix-blend-mode: var(--paper-blend, normal);
   z-index: 2; cursor: grab; touch-action: pan-y; user-select: none;
-  background: linear-gradient(165deg,var(--paper-translucent-top),var(--paper-translucent-btm));
-  -webkit-backdrop-filter: blur(.9px) contrast(.96);
-  backdrop-filter: blur(.9px) contrast(.96);
-  box-shadow: inset 0 0 0 .5px rgba(255,255,255,.65), 0 1px 2px rgba(20,15,10,.06), 0 5px 12px -7px rgba(20,15,10,.18);
+  background: linear-gradient(var(--gradient-angle, 165deg),var(--paper-translucent-top),var(--paper-translucent-btm));
+  -webkit-backdrop-filter: blur(var(--backdrop-blur, .9px)) contrast(var(--backdrop-contrast, .96));
+  backdrop-filter: blur(var(--backdrop-blur, .9px)) contrast(var(--backdrop-contrast, .96));
+  box-shadow: inset 0 0 0 var(--edge-width, .5px) rgba(255,255,255,var(--edge-alpha, .65)), 0 1px 2px rgba(20,15,10,.06), 0 5px 12px -7px rgba(20,15,10,.18);
 }
 .sheet::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  filter: url(#paper-grain); opacity: .28; mix-blend-mode: soft-light;
+  filter: url(#paper-grain); opacity: var(--grain-opacity, .28); mix-blend-mode: soft-light;
 }
 .sheet::after {
+  opacity: var(--bottom-speckle, 1);
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image:
     radial-gradient(ellipse 1.1px .7px at 13px 21px, rgba(96,82,62,.13) 45%, transparent 75%),
     radial-gradient(ellipse .65px 1px at 39px 45px, rgba(96,82,62,.11) 40%, transparent 75%);
-  background-size: 37px 41px, 53px 59px;
+  background-size: var(--fiber-width-1, 37px) var(--fiber-height-1, 41px), var(--fiber-width-2, 53px) var(--fiber-height-2, 59px);
 }
-.sheet-top::after { opacity: .35; }
+.sheet-top::after { opacity: var(--top-speckle, .35); }
 .air-shadow {
   position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: 0;
   box-shadow: 0 8px 15px rgba(20,15,10,.1), 0 26px 46px -9px rgba(20,15,10,.28);
-  transition: opacity .6s var(--ease);
+  transition: opacity var(--motion-duration, 600ms) var(--ease);
 }
-.menu-header { height: 86px; position: relative; }
+.menu-header { height: var(--effective-header-height, 86px); position: relative; }
 .mark { width: 29px; height: 29px; display: block; color: #403d36; }
-.menu-date { position: absolute; right: 0; top: 38px; font-size: 12.5px; font-weight: 400; line-height: 1; letter-spacing: .02em; }
-.pairing-title { position: absolute; left: 4px; top: 38px; margin: 0; font-size: 12px; font-weight: 400; letter-spacing: .04em; }
+.menu-date { position: absolute; right: 0; top: var(--date-top, 38px); font-size: var(--date-size, 12.5px); font-weight: var(--date-weight, 400); line-height: var(--date-line, 1); letter-spacing: var(--date-spacing, .02em); }
+.pairing-title { position: absolute; left: var(--wine-left, 4px); top: var(--date-top, 38px); margin: 0; font-size: 12px; font-weight: 400; letter-spacing: .04em; }
 .course-list { margin: 0; padding: 0; list-style: none; }
 .course-slot { height: 68px; position: relative; }
 .sheet-top .course-slot { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 4px; }
-.dish-en { font-size: 14.5px; font-weight: 400; line-height: 1.25; letter-spacing: .01em; }
-.dish-ko { margin-top: 3px; font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 12px; font-weight: 300; line-height: 1.2; letter-spacing: -.02em; color: var(--ink-secondary); }
-.wine-pairing { position: absolute; left: 4px; right: 0; top: 6px; margin: 0; font-size: 11.5px; font-weight: 300; line-height: 1.35; letter-spacing: .01em; color: var(--ink-pairing); }
+.dish-en { font-size: var(--dish-en-size, 14.5px); font-weight: var(--dish-en-weight, 400); line-height: var(--dish-en-line, 1.25); letter-spacing: var(--dish-en-spacing, .01em); }
+.dish-ko { margin-top: var(--dish-ko-gap, 3px); font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: var(--dish-ko-size, 12px); font-weight: var(--dish-ko-weight, 300); line-height: var(--dish-ko-line, 1.2); letter-spacing: var(--dish-ko-spacing, -.02em); color: var(--ink-secondary); }
+.wine-pairing { position: absolute; left: var(--wine-left, 4px); right: 0; top: var(--wine-top, 6px); margin: 0; font-size: var(--wine-size, 11.5px); font-weight: var(--wine-weight, 300); line-height: var(--wine-line, 1.35); letter-spacing: var(--wine-spacing, .01em); color: var(--ink-pairing); }
 .dish-block { width: 100%; }
 .hint { text-align: center; color: #625b53; font-size: 12px; letter-spacing: .015em; margin: 0; }
 .caption { margin: 9px 0 0; text-align: center; color: #746e65; font-size: 10px; }
 .stage[data-motion="direct"] .sheet, .stage[data-motion="direct"] .air-shadow { transition: none; }
 .stage[data-dragging="true"] .sheet-top { cursor: grabbing; }
-@supports not (backdrop-filter: blur(1px)) { .sheet-top { background: linear-gradient(165deg,rgba(252,250,246,.7),rgba(244,241,235,.64)); } }
 @media (max-width:600px) {
   .desk { padding: 25px 16px 28px; }
   .intro { align-items: start; }
@@ -116,6 +118,44 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
   .sheet { background: Canvas; color: CanvasText; border: 1px solid CanvasText; backdrop-filter: none; }
   .sheet::before, .sheet::after, .air-shadow { display: none; }
 }
+
+/* Local experiment controls; their fixed surface stays readable while tuning. */
+.tuner {
+  position: fixed; z-index: 20; top: 16px; right: 16px; width: 304px;
+  max-width: calc(100vw - 32px); color: #302e29; background: rgba(251,251,250,.98);
+  border: 1px solid #d9d6d0; border-radius: 8px; box-shadow: 0 8px 32px rgba(35,33,30,.09);
+  font: 12px/1.4 Jost, sans-serif;
+}
+.tuner > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 14px; cursor: pointer; list-style: none; }
+.tuner > summary::-webkit-details-marker { display: none; }
+.tuner > summary::after { content: "+"; font: 18px/1 monospace; color: #6d675f; }
+.tuner[open] > summary::after { content: "−"; }
+.tuner-title { font-weight: 500; }
+.tuner-state { margin-left: auto; color: #746e65; font-size: 10px; }
+.tuner-body { max-height: calc(100svh - 154px); overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid #e6e3de; }
+.tuner-note { margin: 12px 14px; color: #746e65; font-size: 11px; }
+.tuner-group { border-top: 1px solid #e6e3de; }
+.tuner-group > summary { min-height: 40px; display: flex; align-items: center; padding: 0 14px; cursor: pointer; font-weight: 500; }
+.tuner-group > summary::after { content: "+"; margin-left: auto; color: #746e65; }
+.tuner-group[open] > summary::after { content: "−"; }
+.tuner-fields { padding: 0 14px 12px; }
+.tune-control { margin: 10px 0 14px; }
+.tune-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.tune-label label { cursor: pointer; }
+.tune-label output { font: 10px/1.4 ui-monospace, monospace; color: #746e65; white-space: nowrap; }
+.tune-control input[type="range"] { display: block; width: 100%; height: 28px; margin: 0; accent-color: #756957; cursor: pointer; }
+.tune-control input[type="color"] { width: 100%; height: 30px; margin-top: 5px; padding: 2px; border: 1px solid #d9d6d0; background: transparent; cursor: pointer; }
+.tune-control select { width: 100%; min-height: 34px; margin-top: 5px; padding: 4px 8px; border: 1px solid #d9d6d0; border-radius: 3px; color: #302e29; background: #fbfbfa; font: inherit; }
+.tuner-actions { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid #e6e3de; }
+.tuner-actions button { flex: 1; min-height: 36px; border: 1px solid #d9d6d0; border-radius: 3px; background: transparent; color: #302e29; cursor: pointer; font-size: 11px; }
+.tuner-actions button:hover { background: #efede7; }
+.tuner-status { padding: 0 14px 10px; margin: 0; color: #746e65; font-size: 11px; }
+.tuner-status:empty { display: none; }
+.tuner-export { display: block; width: calc(100% - 28px); height: 130px; margin: 0 14px 12px; padding: 8px; border: 1px solid #d9d6d0; background: #f3f1ec; color: #302e29; font: 10px/1.5 monospace; }
+.tuner-export[hidden] { display: none; }
+.tuner :focus-visible { outline: 2px solid #756957; outline-offset: 3px; }
+@media (max-width: 600px) { .tuner { top: 10px; right: 10px; max-width: calc(100vw - 20px); } .intro { padding-top: 44px; } }
+
 </style>
 </head>
 <body>
@@ -125,6 +165,18 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
     <feColorMatrix type="saturate" values="0"/>
   </filter>
 </defs></svg>
+
+<details class="tuner" open>
+  <summary><span class="tuner-title">Paper controls</span><span class="tuner-state">PRD defaults</span></summary>
+  <div class="tuner-body">
+    <p class="tuner-note">Changes are temporary; copy values to keep them. Reset restores PRD values and #FBFBFA background.</p>
+    <div id="tuner-groups"></div>
+    <textarea class="tuner-export" aria-label="Exported tuning values" readonly hidden></textarea>
+  </div>
+  <div class="tuner-actions"><button type="button" id="reset-tuning">Reset defaults</button><button type="button" id="copy-tuning">Copy values</button></div>
+  <p class="tuner-status" role="status"></p>
+</details>
+
 <main class="desk">
   <header class="intro">
     <div><p class="eyebrow">MOSU-inspired · Material study 01</p><h1>Between two sheets.</h1></div>
@@ -187,6 +239,98 @@ const compact = matchMedia('(max-width: 600px)');
 const dishList = document.querySelector('#dish-list');
 const wineList = document.querySelector('#wine-list');
 document.querySelector('.menu-date').textContent = data.date;
+
+// Each field: key, label, default, min/options, max, step, unit, CSS property, refresh.
+const tuningGroups = [
+  ['Optics & texture', [
+    ['topOpacity', 'Vellum upper opacity', .78, 0, 1, .01],
+    ['bottomOpacity', 'Vellum lower opacity', .71, 0, 1, .01],
+    ['blur', 'Backdrop blur', .9, 0, 4, .05, 'px', '--backdrop-blur'],
+    ['contrast', 'Backdrop contrast', .96, .5, 1.5, .01, '', '--backdrop-contrast'],
+    ['gradientAngle', 'Gradient angle', 165, 0, 360, 1, 'deg', '--gradient-angle'],
+    ['grain', 'Grain opacity', .28, 0, .8, .01, '', '--grain-opacity'],
+    ['topSpeckle', 'Top fiber opacity', .35, 0, 1, .01, '', '--top-speckle'],
+    ['bottomSpeckle', 'Bottom fiber opacity', 1, 0, 1, .01, '', '--bottom-speckle'],
+    ['edgeAlpha', 'Edge highlight opacity', .65, 0, 1, .01, '', '--edge-alpha'],
+    ['edgeWidth', 'Edge highlight width', .5, 0, 2, .1, 'px', '--edge-width'],
+    ['fiberWidth1', 'Fiber pattern 1 · width', 37, 15, 100, 1, 'px', '--fiber-width-1'],
+    ['fiberHeight1', 'Fiber pattern 1 · height', 41, 15, 100, 1, 'px', '--fiber-height-1'],
+    ['fiberWidth2', 'Fiber pattern 2 · width', 53, 15, 100, 1, 'px', '--fiber-width-2'],
+    ['fiberHeight2', 'Fiber pattern 2 · height', 59, 15, 100, 1, 'px', '--fiber-height-2'],
+    ['grainFrequency', 'Grain frequency', .85, .1, 1.5, .05],
+    ['grainOctaves', 'Grain octaves', 4, 1, 6, 1],
+    ['blend', 'Paper blending', 'normal', ['normal', 'multiply'], null, null, '', '--paper-blend'],
+  ]],
+  ['Paper & ink colors', [
+    ['background', 'Background', '#fbfbfa', 'color', null, null, '', '--stage-background'],
+    ['paperColor', 'Backing paper', '#f4f1ea', 'color', null, null, '', '--paper-base'],
+    ['topColor', 'Vellum upper tint', '#fcfaf6', 'color'],
+    ['bottomColor', 'Vellum lower tint', '#f4f1eb', 'color'],
+    ['primaryInk', 'English ink', '#23211e', 'color', null, null, '', '--ink-primary'],
+    ['secondaryInk', 'Korean ink', '#4a4742', 'color', null, null, '', '--ink-secondary'],
+    ['pairingInk', 'Pairing ink', '#5c5852', 'color', null, null, '', '--ink-pairing'],
+  ]],
+  ['Typography', [
+    ['enSize', 'English size', 14.5, 10, 24, .5, 'px', '--dish-en-size', 'layout'],
+    ['enWeight', 'English weight', 400, 100, 900, 100, '', '--dish-en-weight', 'layout'],
+    ['enLine', 'English line height', 1.25, 1, 2, .05, '', '--dish-en-line', 'layout'],
+    ['enSpacing', 'English letter spacing', .01, -.05, .15, .01, 'em', '--dish-en-spacing', 'layout'],
+    ['koSize', 'Korean size', 12, 9, 22, .5, 'px', '--dish-ko-size', 'layout'],
+    ['koWeight', 'Korean weight', 300, 100, 900, 100, '', '--dish-ko-weight', 'layout'],
+    ['koLine', 'Korean line height', 1.2, 1, 2, .05, '', '--dish-ko-line', 'layout'],
+    ['koSpacing', 'Korean letter spacing', -.02, -.08, .15, .01, 'em', '--dish-ko-spacing', 'layout'],
+    ['koGap', 'English / Korean gap', 3, 0, 16, 1, 'px', '--dish-ko-gap', 'layout'],
+    ['wineSize', 'Pairing size', 11.5, 9, 22, .5, 'px', '--wine-size', 'layout'],
+    ['wineWeight', 'Pairing weight', 300, 100, 900, 100, '', '--wine-weight', 'layout'],
+    ['wineLine', 'Pairing line height', 1.35, 1, 2, .05, '', '--wine-line', 'layout'],
+    ['wineSpacing', 'Pairing letter spacing', .01, -.05, .15, .01, 'em', '--wine-spacing', 'layout'],
+    ['dateSize', 'Date size', 12.5, 9, 20, .5, 'px', '--date-size', 'layout'],
+    ['dateWeight', 'Date weight', 400, 100, 900, 100, '', '--date-weight'],
+    ['dateLine', 'Date line height', 1, 1, 2, .05, '', '--date-line', 'layout'],
+    ['dateSpacing', 'Date letter spacing', .02, -.05, .15, .01, 'em', '--date-spacing'],
+  ]],
+  ['Sheet & slot geometry', [
+    ['width', 'Paper width', 380, 280, 520, 10, 'px', '--sheet-width', 'layout'],
+    ['minHeight', 'Minimum paper height', 650, 500, 1100, 10, 'px', '--sheet-min-height', 'layout'],
+    ['padTop', 'Top margin', 42, 12, 90, 1, 'px', '--padding-top', 'layout'],
+    ['padRight', 'Right margin', 40, 12, 90, 1, 'px', '--padding-right', 'layout'],
+    ['padBottom', 'Bottom margin', 48, 12, 90, 1, 'px', '--padding-bottom', 'layout'],
+    ['padLeft', 'Left margin', 46, 12, 90, 1, 'px', '--padding-left', 'layout'],
+    ['headerHeight', 'Header height', 86, 60, 140, 1, 'px', '--header-height', 'layout'],
+    ['slotHeight', 'Minimum slot height', 68, 48, 140, 1, 'px', null, 'layout'],
+    ['dateTop', 'Date vertical offset', 38, 0, 60, 1, 'px', '--date-top', 'layout'],
+    ['wineLeft', 'Pairing indent', 4, 0, 28, 1, 'px', '--wine-left', 'layout'],
+    ['wineTop', 'Pairing vertical offset', 6, 0, 24, 1, 'px', '--wine-top', 'layout'],
+  ]],
+  ['Stack & peel positions', [
+    ['restX', 'Stack · backing X', 7, -20, 20, 1, 'px', null, 'pose'],
+    ['restY', 'Stack · backing Y', 4, -20, 20, 1, 'px', null, 'pose'],
+    ['restAngle', 'Stack · backing tilt', .75, -3, 3, .05, 'deg', null, 'pose'],
+    ['topX', 'Peel · top travel', 115, 40, 240, 5, 'px', null, 'pose'],
+    ['topY', 'Peel · top Y', -6, -30, 30, 1, 'px', null, 'pose'],
+    ['topAngle', 'Peel · top tilt', 2.5, 0, 6, .1, 'deg', null, 'pose'],
+    ['backX', 'Peel · backing travel', 95, 40, 240, 5, 'px', null, 'pose'],
+    ['backY', 'Peel · backing Y', 6, -30, 30, 1, 'px', null, 'pose'],
+    ['backAngle', 'Peel · backing tilt', 2, 0, 6, .1, 'deg', null, 'pose'],
+    ['mobileTopX', 'Mobile · top travel', 45, 15, 90, 5, 'px', null, 'pose'],
+    ['mobileBackX', 'Mobile · backing travel', 45, 15, 90, 5, 'px', null, 'pose'],
+  ]],
+  ['Motion', [
+    ['duration', 'Toggle duration', 600, 0, 1500, 25, 'ms', '--motion-duration'],
+    ['easeX1', 'Easing · X1', .22, 0, 1, .01],
+    ['easeY1', 'Easing · Y1', 1, 0, 1.5, .01],
+    ['easeX2', 'Easing · X2', .36, 0, 1, .01],
+    ['easeY2', 'Easing · Y2', 1, 0, 1.5, .01],
+    ['stiffness', 'Spring stiffness', 260, 50, 600, 10],
+    ['damping', 'Spring damping', 28, 5, 70, 1],
+    ['threshold', 'Drag threshold', 80, 20, 160, 5, 'px'],
+  ]],
+];
+const controls = tuningGroups.flatMap(([,fields]) => fields);
+const settings = Object.fromEntries(controls.map(([key,,value]) => [key,value]));
+const tuner = document.querySelector('.tuner');
+if (compact.matches) tuner.open = false;
+
 const pairs = [];
 let scale = 1, peeled = false, direction = -1, frame = 0, drag = null, suppressClick = false;
 let pose = { x: 0, y: 0, a: 0, bx: 7, by: 4, ba: .75, lift: 0 };
@@ -210,23 +354,32 @@ for (const course of data.courses) {
 
 function fit() {
   // Reserve actual room for the peeled sheets and their rotated corners.
-  const extra = compact.matches ? 112 : 268;
-  scale = Math.min(1, Math.max(.25, (document.documentElement.clientWidth - 32) / (380 + extra)));
+  const topTravel = compact.matches ? settings.mobileTopX : settings.topX;
+  const backTravel = compact.matches ? settings.mobileBackX : settings.backX;
+  const rotationRoom = topSheet.offsetHeight * Math.sin(Math.max(settings.topAngle, settings.backAngle, Math.abs(settings.restAngle)) * Math.PI / 180);
+  const extra = 2 * Math.max(topTravel, backTravel, Math.abs(settings.restX)) + rotationRoom + 12;
+  scale = Math.min(1, Math.max(.1, (document.documentElement.clientWidth - 32) / (settings.width + extra)));
   // Layout zoom keeps backdrop sampling aligned on compact mobile viewports.
   menu.style.zoom = scale;
-  space.style.width = `${380 * scale}px`;
+  space.style.width = `${settings.width * scale}px`;
   space.style.height = `${topSheet.offsetHeight * scale}px`;
 }
 function syncSlots() {
+  const date = document.querySelector('.menu-date');
+  const pairingTitle = document.querySelector('.pairing-title');
+  const headerHeight = Math.max(settings.headerHeight, settings.dateTop + Math.max(date.offsetHeight, pairingTitle.offsetHeight) + 12);
+  document.documentElement.style.setProperty('--effective-header-height', `${headerHeight}px`);
   for (const {dish, wine, block, text} of pairs) {
     // 68px minimum; longer copy grows the same slot on both sheets.
-    const height = Math.max(68, Math.ceil(block.offsetHeight + text.offsetHeight + 16));
+    const height = Math.max(settings.slotHeight, Math.ceil(block.offsetHeight + text.offsetHeight + settings.wineTop + 10));
     dish.style.height = wine.style.height = `${height}px`;
   }
   fit();
 }
 const observer = new ResizeObserver(syncSlots);
 for (const {block, text} of pairs) { observer.observe(block); observer.observe(text); }
+observer.observe(document.querySelector('.menu-date'));
+observer.observe(document.querySelector('.pairing-title'));
 document.fonts.ready.then(syncSlots);
 
 function render(next) {
@@ -237,8 +390,8 @@ function render(next) {
 }
 function target() {
   return peeled
-    ? { x: direction * (compact.matches ? 45 : 115), y: -6, a: direction * 2.5, bx: -direction * (compact.matches ? 45 : 95), by: 6, ba: -direction * 2, lift: 1 }
-    : { x: 0, y: 0, a: 0, bx: 7, by: 4, ba: .75, lift: 0 };
+    ? { x: direction * (compact.matches ? settings.mobileTopX : settings.topX), y: settings.topY, a: direction * settings.topAngle, bx: -direction * (compact.matches ? settings.mobileBackX : settings.backX), by: settings.backY, ba: -direction * settings.backAngle, lift: 1 }
+    : { x: 0, y: 0, a: 0, bx: settings.restX, by: settings.restY, ba: settings.restAngle, lift: 0 };
 }
 function stop() {
   cancelAnimationFrame(frame);
@@ -272,7 +425,7 @@ function settle(value, mode = 'css') {
     const dt = Math.min((now - previous) / 1000, 1 / 60); previous = now;
     const next = { ...pose }; let remaining = 0;
     for (const key of Object.keys(end)) {
-      velocity[key] += (-260 * (pose[key] - end[key]) - 28 * velocity[key]) * dt;
+      velocity[key] += (-settings.stiffness * (pose[key] - end[key]) - settings.damping * velocity[key]) * dt;
       next[key] += velocity[key] * dt;
       remaining += Math.abs(end[key] - next[key]) + Math.abs(velocity[key]);
     }
@@ -302,13 +455,13 @@ topSheet.addEventListener('pointermove', event => {
   if (!drag || drag.id !== event.pointerId) return;
   const dx = (event.clientX - drag.clientX) / scale;
   if (Math.abs(dx) < 4 && !drag.moved) return;
-  drag.dx = Math.max(-160, Math.min(160, dx)); drag.moved = true;
+  drag.dx = Math.max(-360, Math.min(360, dx)); drag.moved = true;
   stage.dataset.dragging = 'true';
-  const x = Math.max(-190, Math.min(190, drag.start.x + drag.dx));
-  const extent = compact.matches ? 45 : 115;
+  const x = Math.max(-400, Math.min(400, drag.start.x + drag.dx));
+  const extent = compact.matches ? settings.mobileTopX : settings.topX;
   const progress = Math.min(1, Math.abs(x) / extent);
   const sign = Math.sign(x) || -1;
-  render({ x, y: -6 * progress, a: sign * 2.5 * progress, bx: 7 * (1-progress) - sign * (compact.matches ? 45 : 95) * progress, by: 4 + 2 * progress, ba: .75 * (1-progress) - sign * 2 * progress, lift: progress });
+  render({ x, y: settings.topY * progress, a: sign * settings.topAngle * progress, bx: settings.restX * (1-progress) - sign * (compact.matches ? settings.mobileBackX : settings.backX) * progress, by: settings.restY * (1-progress) + settings.backY * progress, ba: settings.restAngle * (1-progress) - sign * settings.backAngle * progress, lift: progress });
 });
 function release(event, cancelled) {
   if (!drag || drag.id !== event.pointerId) return;
@@ -317,8 +470,8 @@ function release(event, cancelled) {
   suppressClick = true;
   setTimeout(() => { suppressClick = false; }, 0);
   const keepPeeled = cancelled ? gesture.wasPeeled : gesture.wasPeeled
-    ? Math.abs(pose.x) > (compact.matches ? 45 : 115) / 2
-    : Math.abs(gesture.dx) > 80;
+    ? Math.abs(pose.x) > (compact.matches ? settings.mobileTopX : settings.topX) / 2
+    : Math.abs(gesture.dx) > settings.threshold;
   if (keepPeeled && !cancelled) direction = Math.sign(pose.x) || -1;
   settle(keepPeeled, 'spring');
 }
@@ -326,7 +479,86 @@ topSheet.addEventListener('pointerup', event => release(event, false));
 topSheet.addEventListener('pointercancel', event => release(event, true));
 window.addEventListener('resize', () => { drag = null; settle(peeled, 'instant'); fit(); });
 motion.addEventListener('change', () => { drag = null; settle(peeled, 'instant'); });
-render(pose); syncSlots();
+
+const inputs = new Map();
+const outputs = new Map();
+function colorWithAlpha(hex, alpha) {
+  const channels = hex.slice(1).match(/.{2}/g).map(part => parseInt(part, 16));
+  return `rgba(${channels.join(',')},${alpha})`;
+}
+function updateComposites() {
+  const root = document.documentElement.style;
+  root.setProperty('--paper-translucent-top', colorWithAlpha(settings.topColor, settings.topOpacity));
+  root.setProperty('--paper-translucent-btm', colorWithAlpha(settings.bottomColor, settings.bottomOpacity));
+  root.setProperty('--ease', `cubic-bezier(${settings.easeX1},${settings.easeY1},${settings.easeX2},${settings.easeY2})`);
+  const noise = document.querySelector('#paper-grain feTurbulence');
+  if (noise.getAttribute('baseFrequency') !== String(settings.grainFrequency)) noise.setAttribute('baseFrequency', settings.grainFrequency);
+  if (noise.getAttribute('numOctaves') !== String(settings.grainOctaves)) noise.setAttribute('numOctaves', settings.grainOctaves);
+}
+function applyControl(control) {
+  const [key,,,,,,unit = '',css] = control;
+  if (css) document.documentElement.style.setProperty(css, `${settings[key]}${unit}`);
+  outputs.get(key).textContent = `${settings[key]}${unit ? ` ${unit}` : ''}`;
+}
+function updateTunerState() {
+  const custom = controls.some(([key,,value]) => settings[key] !== value);
+  document.querySelector('.tuner-state').textContent = custom ? 'Custom values' : 'PRD defaults';
+  document.querySelector('.tuner-export').hidden = true;
+  document.querySelector('.tuner-status').textContent = '';
+}
+for (const [index, [title,fields]] of tuningGroups.entries()) {
+  const group = document.createElement('details'); group.className = 'tuner-group'; group.open = index === 0;
+  const summary = document.createElement('summary'); summary.textContent = title;
+  const fieldsElement = document.createElement('div'); fieldsElement.className = 'tuner-fields';
+  group.append(summary, fieldsElement);
+  for (const control of fields) {
+    const [key,label,value,min,max,step] = control;
+    const row = document.createElement('div'); row.className = 'tune-control';
+    const labelRow = document.createElement('div'); labelRow.className = 'tune-label';
+    const name = document.createElement('label'); name.htmlFor = `tune-${key}`; name.textContent = label;
+    const output = document.createElement('output'); output.htmlFor = name.htmlFor; output.id = `${name.htmlFor}-value`;
+    let input;
+    if (Array.isArray(min)) {
+      input = document.createElement('select');
+      for (const option of min) { const item = document.createElement('option'); item.value = item.textContent = option; input.append(item); }
+    } else {
+      input = document.createElement('input'); input.type = min === 'color' ? 'color' : 'range';
+      if (input.type === 'range') { input.min = min; input.max = max; input.step = step; }
+    }
+    input.id = name.htmlFor; input.value = value; input.setAttribute('aria-describedby', output.id);
+    labelRow.append(name,output); row.append(labelRow,input); fieldsElement.append(row);
+    inputs.set(key,input); outputs.set(key,output);
+    input.addEventListener('input', () => {
+      settings[key] = typeof value === 'number' ? Number(input.value) : input.value;
+      applyControl(control); updateComposites();
+      if (control[8] === 'layout') syncSlots();
+      if (control[8] === 'pose') { drag = null; settle(peeled, 'instant'); fit(); }
+      updateTunerState();
+    });
+  }
+  document.querySelector('#tuner-groups').append(group);
+}
+function resetTuning() {
+  for (const control of controls) {
+    const [key,,value] = control;
+    settings[key] = value; inputs.get(key).value = value; applyControl(control);
+  }
+  updateComposites(); syncSlots(); drag = null; settle(peeled,'instant'); updateTunerState();
+}
+document.querySelector('#reset-tuning').addEventListener('click', resetTuning);
+document.querySelector('#copy-tuning').addEventListener('click', async () => {
+  const value = JSON.stringify({ preview: 'mosu-paper-menu', values: settings }, null, 2);
+  const exportField = document.querySelector('.tuner-export');
+  try {
+    await navigator.clipboard.writeText(value);
+    document.querySelector('.tuner-status').textContent = 'Values copied. Paste them into the chat when ready.';
+  } catch {
+    exportField.value = value; exportField.hidden = false; exportField.focus(); exportField.select();
+    document.querySelector('.tuner-status').textContent = 'Select and copy these values.';
+  }
+});
+resetTuning();
+
 </script>
 </body>
 </html>

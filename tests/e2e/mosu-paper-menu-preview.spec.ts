@@ -98,3 +98,110 @@ test('mobile keeps both sheets in view, supports touch taps, and respects reduce
   await page.screenshot({ path: test.info().outputPath('mosu-standalone-mobile.png'), fullPage: true });
   await context.close();
 });
+
+async function tuneRange(page: Page, name: string, value: number) {
+  await page.getByLabel(name, { exact: true }).evaluate((input, next) => {
+    (input as HTMLInputElement).value = String(next);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, value);
+}
+
+test('live optical controls update the paper and reset restores the PRD defaults', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await openPreview(page);
+  const panel = page.locator('.tuner');
+  const box = await panel.boundingBox();
+  expect(box!.x + box!.width).toBe(1440 - 16);
+  const opacity = page.getByLabel('Vellum upper opacity', { exact: true });
+  await opacity.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(opacity).toHaveValue('0.77');
+  await expect(page.locator('.sheet-top')).toHaveCSS('background-image', /0\.77/);
+  await tuneRange(page, 'Backdrop blur', .3);
+  await expect(page.locator('.sheet-top')).toHaveCSS('backdrop-filter', 'blur(0.3px) contrast(0.96)');
+  await page.getByLabel('Paper blending', { exact: true }).selectOption('multiply');
+  await expect(page.locator('.sheet-top')).toHaveCSS('mix-blend-mode', 'multiply');
+  await expect(page.locator('.tuner-state')).toHaveText('Custom values');
+  await page.getByText('Paper & ink colors', { exact: true }).click();
+  await page.getByLabel('Pairing ink', { exact: true }).evaluate(input => {
+    (input as HTMLInputElement).value = '#303030';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await expect(page.locator('.wine-pairing').first()).toHaveCSS('color', 'rgb(48, 48, 48)');
+  await page.getByRole('button', { name: 'Reset defaults' }).click();
+  await expect(opacity).toHaveValue('0.78');
+  await expect(page.locator('.sheet-top')).toHaveCSS('backdrop-filter', 'blur(0.9px) contrast(0.96)');
+  await expect(page.locator('.sheet-top')).toHaveCSS('mix-blend-mode', 'normal');
+  await expect(page.locator('.wine-pairing').first()).toHaveCSS('color', 'rgb(92, 88, 82)');
+  await expect(page.locator('.desk')).toHaveCSS('background-color', 'rgb(251, 251, 250)');
+  await expect(page.locator('.tuner-state')).toHaveText('PRD defaults');
+});
+
+test('type, geometry, pose, and timing controls update the live sheets without breaking shared slots', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await openPreview(page);
+  await page.getByText('Typography', { exact: true }).click();
+  await tuneRange(page, 'Pairing size', 20);
+  await tuneRange(page, 'Pairing weight', 600);
+  await expect(page.locator('.wine-pairing').first()).toHaveCSS('font-size', '20px');
+  await expect(page.locator('.wine-pairing').first()).toHaveCSS('font-weight', '600');
+  await page.getByText('Sheet & slot geometry', { exact: true }).click();
+  await tuneRange(page, 'Paper width', 300);
+  await tuneRange(page, 'Left margin', 70);
+  await tuneRange(page, 'Pairing vertical offset', 20);
+  await expect(page.locator('.sheet-top')).toHaveCSS('width', '300px');
+  await expect.poll(() => page.evaluate(() => {
+    const dishes = [...document.querySelectorAll<HTMLElement>('#dish-list > li')];
+    const wines = [...document.querySelectorAll<HTMLElement>('#wine-list > li')];
+    return dishes.every((dish, index) => {
+      const wine = wines[index];
+      const text = wine.querySelector<HTMLElement>('.wine-pairing')!;
+      const block = dish.querySelector<HTMLElement>('.dish-block')!;
+      return dish.offsetHeight === wine.offsetHeight && dish.offsetTop === wine.offsetTop
+        && text.offsetTop + text.offsetHeight <= dish.offsetHeight - 4 - block.offsetHeight;
+    });
+  })).toBe(true);
+  await page.getByText('Stack & peel positions', { exact: true }).click();
+  await tuneRange(page, 'Stack · backing X', 18);
+  await expect.poll(() => page.locator('.sheet-bottom').evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).e)).toBe(18);
+  await tuneRange(page, 'Peel · top travel', 160);
+  await page.getByText('Motion', { exact: true }).click();
+  await tuneRange(page, 'Toggle duration', 0);
+  await page.getByRole('button', { name: 'Separate sheets', exact: true }).click();
+  await expect.poll(() => page.locator('.sheet-top').evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).e)).toBe(-160);
+});
+
+test('compact tuning panel can export chosen values when clipboard access is unavailable', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw new Error('Clipboard unavailable'); } } });
+  });
+  await openPreview(page);
+  const panel = page.locator('.tuner');
+  await expect(panel).not.toHaveAttribute('open');
+  await panel.locator(':scope > summary').click();
+  await tuneRange(page, 'Vellum upper opacity', .42);
+  await page.getByRole('button', { name: 'Copy values' }).click();
+  const exportField = page.getByRole('textbox', { name: 'Exported tuning values' });
+  await expect(exportField).toBeVisible();
+  const values = JSON.parse(await exportField.inputValue());
+  expect(values.values.topOpacity).toBe(.42);
+  expect(values.values.blur).toBe(.9);
+  expect(values.values.background).toBe('#fbfbfa');
+  const bounds = await panel.boundingBox();
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320);
+  expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(820);
+  await page.screenshot({ path: test.info().outputPath('mosu-mobile-tuner.png'), fullPage: true });
+  await page.getByText('Stack & peel positions', { exact: true }).click();
+  await tuneRange(page, 'Mobile · top travel', 90);
+  await tuneRange(page, 'Mobile · backing travel', 15);
+  await panel.locator(':scope > summary').click();
+  await page.getByRole('button', { name: 'Separate sheets', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  for (const sheet of await page.locator('.sheet').all()) {
+    const box = await sheet.boundingBox();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+  }
+});
