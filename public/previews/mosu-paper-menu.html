@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>MOSU · Dual-layer paper study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root {
+  --paper-base: #f4f1ea;
+  --paper-translucent-top: rgba(252,250,246,.78);
+  --paper-translucent-btm: rgba(244,241,235,.71);
+  --ink-primary: #23211e;
+  --ink-secondary: #4a4742;
+  --ink-pairing: #5c5852;
+  --stage-wood-light: #523f31;
+  --stage-wood-dark: #2a1f17;
+  --ease: cubic-bezier(.22,1,.36,1);
+  font-family: Jost, Futura, "Century Gothic", sans-serif;
+  color: #eee7dc;
+  background: var(--stage-wood-dark);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+button { font: inherit; }
+button:focus-visible, .sheet-top:focus-visible { outline: 2px solid #d0b895; outline-offset: 5px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.filters { position: absolute; width: 0; height: 0; overflow: hidden; }
+.desk {
+  min-height: 100svh;
+  padding: 38px 24px 30px;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 40% 24%, rgba(181,144,104,.14), transparent 65%),
+    repeating-linear-gradient(91deg, rgba(200,155,104,.018) 0 1px, transparent 1px 7px),
+    linear-gradient(125deg, var(--stage-wood-light), var(--stage-wood-dark));
+}
+.intro { max-width: 1060px; margin: 0 auto; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+.eyebrow { margin: 0; font-size: 10px; letter-spacing: .19em; text-transform: uppercase; color: #c8b7a1; }
+h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em; }
+.edition { font-size: 11px; color: #c8b7a1; white-space: nowrap; }
+.controls { display: flex; justify-content: center; margin: 28px auto 0; }
+.toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 44px; padding: 0 18px; border: 1px solid rgba(232,219,201,.27);
+  border-radius: 2px; color: #f1e9dd; background: rgba(37,26,18,.16); cursor: pointer;
+  font-size: 12px; letter-spacing: .025em; transition: background 150ms ease;
+}
+.toggle svg { width: 16px; height: 16px; flex: none; }
+@media (hover:hover) and (pointer:fine) { .toggle:hover { background: rgba(232,219,201,.08); } }
+.stage { display: flex; justify-content: center; padding: 46px 0 34px; }
+.menu-space { position: relative; width: 380px; height: 730px; }
+.menu { position: absolute; left: 0; top: 0; width: 380px; }
+.sheet {
+  width: 380px; min-height: 650px; padding: 42px 40px 48px 46px;
+  color: var(--ink-primary); position: relative; isolation: isolate;
+  transition: transform .6s var(--ease);
+}
+.sheet-bottom {
+  position: absolute; inset: 0; z-index: 1;
+  background: var(--paper-base);
+  transform: translate(7px,4px) rotate(.75deg);
+  box-shadow: 0 1px 2px rgba(20,15,10,.15), 0 10px 25px rgba(20,15,10,.18), 0 28px 60px -20px rgba(20,15,10,.2);
+}
+.sheet-top {
+  z-index: 2; cursor: grab; touch-action: pan-y; user-select: none;
+  background: linear-gradient(165deg,var(--paper-translucent-top),var(--paper-translucent-btm));
+  -webkit-backdrop-filter: blur(.9px) contrast(.96);
+  backdrop-filter: blur(.9px) contrast(.96);
+  box-shadow: inset 0 0 0 .5px rgba(255,255,255,.65), 0 1px 2px rgba(20,15,10,.06), 0 5px 12px -7px rgba(20,15,10,.18);
+}
+.sheet::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  filter: url(#paper-grain); opacity: .28; mix-blend-mode: soft-light;
+}
+.sheet::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 1.1px .7px at 13px 21px, rgba(96,82,62,.13) 45%, transparent 75%),
+    radial-gradient(ellipse .65px 1px at 39px 45px, rgba(96,82,62,.11) 40%, transparent 75%);
+  background-size: 37px 41px, 53px 59px;
+}
+.sheet-top::after { opacity: .35; }
+.air-shadow {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: 0;
+  box-shadow: 0 8px 15px rgba(20,15,10,.1), 0 26px 46px -9px rgba(20,15,10,.28);
+  transition: opacity .6s var(--ease);
+}
+.menu-header { height: 86px; position: relative; }
+.mark { width: 29px; height: 29px; display: block; color: #403d36; }
+.menu-date { position: absolute; right: 0; top: 38px; font-size: 12.5px; font-weight: 400; line-height: 1; letter-spacing: .02em; }
+.pairing-title { position: absolute; left: 4px; top: 38px; margin: 0; font-size: 12px; font-weight: 400; letter-spacing: .04em; }
+.course-list { margin: 0; padding: 0; list-style: none; }
+.course-slot { height: 68px; position: relative; }
+.sheet-top .course-slot { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 4px; }
+.dish-en { font-size: 14.5px; font-weight: 400; line-height: 1.25; letter-spacing: .01em; }
+.dish-ko { margin-top: 3px; font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; font-size: 12px; font-weight: 300; line-height: 1.2; letter-spacing: -.02em; color: var(--ink-secondary); }
+.wine-pairing { position: absolute; left: 4px; right: 0; top: 6px; margin: 0; font-size: 11.5px; font-weight: 300; line-height: 1.35; letter-spacing: .01em; color: var(--ink-pairing); }
+.dish-block { width: 100%; }
+.hint { text-align: center; color: #d0bfaa; font-size: 12px; letter-spacing: .015em; margin: 0; }
+.caption { margin: 9px 0 0; text-align: center; color: #ad9980; font-size: 10px; }
+.stage[data-motion="direct"] .sheet, .stage[data-motion="direct"] .air-shadow { transition: none; }
+.stage[data-dragging="true"] .sheet-top { cursor: grabbing; }
+@supports not (backdrop-filter: blur(1px)) { .sheet-top { background: linear-gradient(165deg,rgba(252,250,246,.7),rgba(244,241,235,.64)); } }
+@media (max-width:600px) {
+  .desk { padding: 25px 16px 28px; }
+  .intro { align-items: start; }
+  h1 { font-size: 21px; }
+  .edition { font-size: 10px; }
+  .stage { padding-top: 36px; }
+  .hint { max-width: 28ch; margin-inline: auto; }
+}
+@media (prefers-reduced-motion:reduce) { .sheet, .air-shadow, .toggle { transition-duration: .01s; } }
+@media (forced-colors:active) {
+  .desk { background: Canvas; color: CanvasText; }
+  .sheet { background: Canvas; color: CanvasText; border: 1px solid CanvasText; backdrop-filter: none; }
+  .sheet::before, .sheet::after, .air-shadow { display: none; }
+}
+</style>
+</head>
+<body>
+<svg class="filters" aria-hidden="true"><defs>
+  <filter id="paper-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="4" stitchTiles="stitch" seed="7"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+</defs></svg>
+<main class="desk">
+  <header class="intro">
+    <div><p class="eyebrow">MOSU-inspired · Material study 01</p><h1>Between two sheets.</h1></div>
+    <span class="edition">Seoul, November 2026</span>
+  </header>
+  <div class="controls">
+    <button class="toggle" type="button" aria-pressed="false" aria-controls="paper-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+      <span>Separate sheets</span>
+    </button>
+  </div>
+  <div class="stage" data-peeled="false" data-motion="direct">
+    <div class="menu-space">
+      <div class="menu" id="paper-menu">
+        <section class="sheet sheet-bottom" aria-label="Wine Pairing Menu">
+          <header class="menu-header"><h2 class="pairing-title">wine pairing</h2></header>
+          <ol class="course-list" id="wine-list"></ol>
+        </section>
+        <section class="sheet sheet-top" aria-label="Tasting Course Menu" aria-describedby="interaction-hint" tabindex="0">
+          <span class="air-shadow" aria-hidden="true"></span>
+          <header class="menu-header">
+            <svg class="mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+              <ellipse cx="20" cy="12" rx="3.2" ry="8"/><ellipse cx="20" cy="12" rx="3.2" ry="8" transform="rotate(60 20 20)"/><ellipse cx="20" cy="12" rx="3.2" ry="8" transform="rotate(120 20 20)"/><ellipse cx="20" cy="12" rx="3.2" ry="8" transform="rotate(180 20 20)"/><ellipse cx="20" cy="12" rx="3.2" ry="8" transform="rotate(240 20 20)"/><ellipse cx="20" cy="12" rx="3.2" ry="8" transform="rotate(300 20 20)"/>
+            </svg>
+            <time class="menu-date" datetime="2026-11-04">Nov 04, 2026</time>
+          </header>
+          <ol class="course-list" id="dish-list"></ol>
+        </section>
+      </div>
+    </div>
+  </div>
+  <p class="hint" id="interaction-hint">Click the paper or drag it sideways to explore.<span class="sr-only"> When the paper is focused, press Enter or Space to toggle the sheets.</span></p>
+  <p class="caption">Illustrative courses and pairings · an independent paper study</p>
+  <p class="sr-only" role="status" id="state-announcement">Sheets stacked.</p>
+</main>
+<script>
+// Self-contained sample data; no current MOSU menu or pairing claims.
+const data = {
+  date: 'Nov 04, 2026',
+  courses: [
+    { id: 'bites', dishEn: 'small bites', dishKo: '작은 한입들', pairings: ['Pierre Gimonnet & Fils, Cuis 1er Cru Brut'] },
+    { id: 'fig', dishEn: 'fig in squid ink broth', dishKo: '무화과와 오징어 먹물 육수' },
+    { id: 'scallop', dishEn: 'pine nut, scallop, caviar', dishKo: '잣, 관자, 캐비아', pairings: ['Domaine Huet, Vouvray Le Mont 2022'] },
+    { id: 'tilefish', dishEn: 'tilefish in brassica', dishKo: '옥돔과 배추속', pairings: ['Jean-Marc Pillot, Chassagne-Montrachet 2020'] },
+    { id: 'rice', dishEn: 'rice cooked in bone broth', dishKo: '뼈 육수로 지은 밥' },
+    { id: 'hanwoo', dishEn: 'Korean “hanwoo” with popcorn', dishKo: '한우와 팝콘', pairings: ['Domaine Jamet, Côtes-du-Rhône 2021'] },
+    { id: 'sweet-potato', dishEn: 'sweet potato, cultured cream', dishKo: '고구마와 발효 크림', pairings: ['Château Coutet, Barsac 2019'] },
+    { id: 'sweets', dishEn: 'small sweets', dishKo: '작은 단맛들' },
+  ],
+};
+const stage = document.querySelector('.stage');
+const menu = document.querySelector('.menu');
+const space = document.querySelector('.menu-space');
+const topSheet = document.querySelector('.sheet-top');
+const bottomSheet = document.querySelector('.sheet-bottom');
+const shadow = document.querySelector('.air-shadow');
+const toggle = document.querySelector('.toggle');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const compact = matchMedia('(max-width: 600px)');
+const dishList = document.querySelector('#dish-list');
+const wineList = document.querySelector('#wine-list');
+document.querySelector('.menu-date').textContent = data.date;
+const pairs = [];
+let scale = 1, peeled = false, direction = -1, frame = 0, drag = null, suppressClick = false;
+let pose = { x: 0, y: 0, a: 0, bx: 7, by: 4, ba: .75, lift: 0 };
+
+for (const course of data.courses) {
+  const dish = document.createElement('li'); dish.className = 'course-slot';
+  const block = document.createElement('div'); block.className = 'dish-block';
+  const en = document.createElement('div'); en.className = 'dish-en'; en.textContent = course.dishEn;
+  const ko = document.createElement('div'); ko.className = 'dish-ko'; ko.lang = 'ko'; ko.textContent = course.dishKo;
+  block.append(en, ko); dish.append(block); dishList.append(dish);
+  const wine = document.createElement('li'); wine.className = 'course-slot';
+  const text = document.createElement('p'); text.className = 'wine-pairing';
+  for (const [index, pairing] of (course.pairings || []).entries()) {
+    if (index) text.append(document.createElement('br'));
+    text.append(document.createTextNode(pairing));
+  }
+  if (!course.pairings?.length) wine.setAttribute('aria-hidden', 'true');
+  wine.append(text); wineList.append(wine);
+  pairs.push({ dish, wine, block, text });
+}
+
+function fit() {
+  // Reserve actual room for the peeled sheets and their rotated corners.
+  const extra = compact.matches ? 112 : 268;
+  scale = Math.min(1, Math.max(.25, (document.documentElement.clientWidth - 32) / (380 + extra)));
+  // Layout zoom keeps backdrop sampling aligned on compact mobile viewports.
+  menu.style.zoom = scale;
+  space.style.width = `${380 * scale}px`;
+  space.style.height = `${topSheet.offsetHeight * scale}px`;
+}
+function syncSlots() {
+  for (const {dish, wine, block, text} of pairs) {
+    // 68px minimum; longer copy grows the same slot on both sheets.
+    const height = Math.max(68, Math.ceil(block.offsetHeight + text.offsetHeight + 16));
+    dish.style.height = wine.style.height = `${height}px`;
+  }
+  fit();
+}
+const observer = new ResizeObserver(syncSlots);
+for (const {block, text} of pairs) { observer.observe(block); observer.observe(text); }
+document.fonts.ready.then(syncSlots);
+
+function render(next) {
+  pose = next;
+  topSheet.style.transform = `translate(${next.x}px,${next.y}px) rotate(${next.a}deg)`;
+  bottomSheet.style.transform = `translate(${next.bx}px,${next.by}px) rotate(${next.ba}deg)`;
+  shadow.style.opacity = next.lift;
+}
+function target() {
+  return peeled
+    ? { x: direction * (compact.matches ? 45 : 115), y: -6, a: direction * 2.5, bx: -direction * (compact.matches ? 45 : 95), by: 6, ba: -direction * 2, lift: 1 }
+    : { x: 0, y: 0, a: 0, bx: 7, by: 4, ba: .75, lift: 0 };
+}
+function stop() {
+  cancelAnimationFrame(frame);
+  const a = new DOMMatrixReadOnly(getComputedStyle(topSheet).transform);
+  const b = new DOMMatrixReadOnly(getComputedStyle(bottomSheet).transform);
+  const current = { x: a.e, y: a.f, a: Math.atan2(a.b,a.a)*180/Math.PI, bx: b.e, by: b.f, ba: Math.atan2(b.b,b.a)*180/Math.PI, lift: Number(getComputedStyle(shadow).opacity) };
+  stage.dataset.motion = 'direct';
+  render(current);
+}
+function settle(value, mode = 'css') {
+  stop();
+  peeled = value;
+  stage.dataset.peeled = String(peeled);
+  toggle.setAttribute('aria-pressed', String(peeled));
+  toggle.querySelector('span').textContent = peeled ? 'Stack sheets' : 'Separate sheets';
+  document.querySelector('#state-announcement').textContent = peeled ? 'Sheets separated. Wine pairings exposed.' : 'Sheets stacked.';
+  const end = target();
+  if (motion.matches || mode === 'instant') { render(end); return; }
+  if (mode === 'css') {
+    // Flush the captured start pose once; native transitions handle reversals.
+    void topSheet.offsetWidth;
+    stage.dataset.motion = 'css';
+    render(end);
+    return;
+  }
+  // Damped spring for drag release: stiffness 260, damping 28, mass 1.
+  const velocity = Object.fromEntries(Object.keys(end).map(key => [key, 0]));
+  let previous = performance.now();
+  const start = previous;
+  function step(now) {
+    const dt = Math.min((now - previous) / 1000, 1 / 60); previous = now;
+    const next = { ...pose }; let remaining = 0;
+    for (const key of Object.keys(end)) {
+      velocity[key] += (-260 * (pose[key] - end[key]) - 28 * velocity[key]) * dt;
+      next[key] += velocity[key] * dt;
+      remaining += Math.abs(end[key] - next[key]) + Math.abs(velocity[key]);
+    }
+    render(next);
+    if (remaining < .03 || now - start > 2000) { render(end); return; }
+    frame = requestAnimationFrame(step);
+  }
+  frame = requestAnimationFrame(step);
+}
+
+toggle.addEventListener('click', event => settle(!peeled, event.detail ? 'css' : 'instant'));
+topSheet.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault(); settle(!peeled, 'instant');
+});
+topSheet.addEventListener('click', event => {
+  if (suppressClick) { suppressClick = false; return; }
+  settle(!peeled, event.detail ? 'css' : 'instant');
+});
+topSheet.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  stop();
+  drag = { id: event.pointerId, clientX: event.clientX, clientY: event.clientY, start: { ...pose }, wasPeeled: peeled, dx: 0, moved: false };
+  topSheet.setPointerCapture(event.pointerId);
+});
+topSheet.addEventListener('pointermove', event => {
+  if (!drag || drag.id !== event.pointerId) return;
+  const dx = (event.clientX - drag.clientX) / scale;
+  if (Math.abs(dx) < 4 && !drag.moved) return;
+  drag.dx = Math.max(-160, Math.min(160, dx)); drag.moved = true;
+  stage.dataset.dragging = 'true';
+  const x = Math.max(-190, Math.min(190, drag.start.x + drag.dx));
+  const extent = compact.matches ? 45 : 115;
+  const progress = Math.min(1, Math.abs(x) / extent);
+  const sign = Math.sign(x) || -1;
+  render({ x, y: -6 * progress, a: sign * 2.5 * progress, bx: 7 * (1-progress) - sign * (compact.matches ? 45 : 95) * progress, by: 4 + 2 * progress, ba: .75 * (1-progress) - sign * 2 * progress, lift: progress });
+});
+function release(event, cancelled) {
+  if (!drag || drag.id !== event.pointerId) return;
+  const gesture = drag; drag = null; stage.dataset.dragging = 'false';
+  if (!gesture.moved && !cancelled) return; // The native click toggles a tap.
+  suppressClick = true;
+  setTimeout(() => { suppressClick = false; }, 0);
+  const keepPeeled = cancelled ? gesture.wasPeeled : gesture.wasPeeled
+    ? Math.abs(pose.x) > (compact.matches ? 45 : 115) / 2
+    : Math.abs(gesture.dx) > 80;
+  if (keepPeeled && !cancelled) direction = Math.sign(pose.x) || -1;
+  settle(keepPeeled, 'spring');
+}
+topSheet.addEventListener('pointerup', event => release(event, false));
+topSheet.addEventListener('pointercancel', event => release(event, true));
+window.addEventListener('resize', () => { drag = null; settle(peeled, 'instant'); fit(); });
+motion.addEventListener('change', () => { drag = null; settle(peeled, 'instant'); });
+render(pose); syncSlots();
+</script>
+</body>
+</html>
