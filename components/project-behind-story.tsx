@@ -1,9 +1,12 @@
 "use client";
 
 import { Eye, EyeOff } from "lucide-react";
+import dynamic from "next/dynamic";
 import { Children, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import type { ProjectBehindStoryContent } from "@/lib/projects";
 import styles from "./project-behind-story.module.css";
+
+const ProjectPaperControls = dynamic(() => import("./project-paper-controls"), { ssr: false });
 
 interface ProjectBehindStoryProps {
   projectTitle: string;
@@ -23,6 +26,7 @@ export function ProjectBehindStory({
   shouldReduceMotion = false,
 }: ProjectBehindStoryProps) {
   const id = useId();
+  const noteRef = useRef<HTMLDivElement>(null);
   const revealButtonRef = useRef<HTMLButtonElement>(null);
   const [revealed, setRevealed] = useState(false);
   const [animateEntry, setAnimateEntry] = useState(false);
@@ -40,6 +44,7 @@ export function ProjectBehindStory({
   return (
     <div
       className={styles.note}
+      ref={noteRef}
       data-testid="project-behind-story"
       data-story-layout={split ? "split" : "layered"}
       data-revealed={revealed}
@@ -48,6 +53,7 @@ export function ProjectBehindStory({
       data-reduced-motion={shouldReduceMotion}
       style={{ "--paper-row-count": Math.max(rows.length, notes.length) } as CSSProperties}
     >
+      {process.env.NODE_ENV === "development" ? <ProjectPaperControls targetRef={noteRef} split={split} /> : null}
       <div className={styles.stage} id={`${id}-stage`}>
         <section className={styles.overview} aria-label={`${projectTitle} project details`} data-testid="project-story-overview">
           <span className={styles.label}>Project</span>
