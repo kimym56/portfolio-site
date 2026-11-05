@@ -57,8 +57,7 @@
     radial-gradient(ellipse .65px 1px at 39px 45px, rgb(96 82 62 / calc(.11 * var(--fiber-strength, 1))) 40%, transparent 75%);
 }
 
-.overview,
-.note[data-story-layout="layered"] .story::after {
+.story::after {
   --fiber-strength: 1;
   background-color: var(--paper);
   background-image: var(--paper-fibers);
@@ -95,8 +94,7 @@
   pointer-events: none;
 }
 
-.story::after,
-.note[data-story-layout="layered"] .overview {
+.overview {
   --fiber-strength: .35;
   background-color: transparent;
   background-image: var(--paper-fibers), linear-gradient(165deg, var(--vellum-top), var(--vellum-bottom));
