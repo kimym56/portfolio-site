@@ -1,88 +1,27 @@
 "use client";
 
 import { Columns2, Eye, EyeOff, Layers2 } from "lucide-react";
-import { useScroll, useSpring, useVelocity } from "framer-motion";
 import dynamic from "next/dynamic";
-import { Children, useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { Children, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import type { ProjectBehindStoryContent } from "@/lib/projects";
 import styles from "./project-behind-story.module.css";
 
 const ProjectPaperControls = dynamic(() => import("./project-paper-controls"), { ssr: false });
 
-function PaperLayoutToggle({
-  split,
-  stageId,
-  shouldReduceMotion,
-  onClick,
-}: {
+const subscribePortal = () => () => {};
+
+function PaperLayoutToggle({ split, stageId, onClick }: {
   split: boolean;
   stageId: string;
-  shouldReduceMotion: boolean;
   onClick: (event: MouseEvent<HTMLButtonElement>) => void;
 }) {
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const { scrollY } = useScroll();
-  const velocity = useVelocity(scrollY);
-  const follow = useSpring(0, { stiffness: 260, damping: 32, mass: 0.5, restDelta: 0.1, restSpeed: 2 });
-
-  useEffect(() => {
-    const button = buttonRef.current;
-    const rail = button?.parentElement;
-    if (!button || !rail || shouldReduceMotion || typeof window.matchMedia !== "function") return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let appliedOffset = 0;
-    let pointerHeld = false;
-    scrollY.jump(window.scrollY);
-    const paused = () => shouldReduceMotion || reducedMotion.matches || button.matches(":focus-visible");
-    const reset = () => {
-      follow.jump(0);
-      appliedOffset = 0;
-      button.style.removeProperty("transform");
-    };
-    const stopFollowing = velocity.on("change", value => {
-      if (pointerHeld || button.matches(":active")) return;
-      follow.set(paused() ? 0 : Math.max(-18, Math.min(18, -value * 0.012)));
-    });
-    const render = (value: number) => {
-      if (paused()) {
-        appliedOffset = 0;
-        button.style.removeProperty("transform");
-        return;
-      }
-      const bounds = rail.getBoundingClientRect();
-      const rect = button.getBoundingClientRect();
-      const stickyTop = rect.top - appliedOffset;
-      const offset = pointerHeld ? appliedOffset : value;
-      appliedOffset = Math.max(bounds.top - stickyTop, Math.min(bounds.bottom - stickyTop - rect.height, offset));
-      button.style.transform = Math.abs(appliedOffset) < 0.1 ? "" : `translateY(${appliedOffset}px)`;
-      if (Math.abs(appliedOffset) < 0.1) appliedOffset = 0;
-    };
-    const stopRendering = follow.on("change", render);
-    const stopClamping = scrollY.on("change", () => render(follow.get()));
-    const hold = () => { pointerHeld = true; follow.jump(appliedOffset); };
-    const release = () => { pointerHeld = false; follow.set(0); };
-    const focus = () => { if (button.matches(":focus-visible")) reset(); };
-    button.addEventListener("pointerenter", hold);
-    button.addEventListener("pointerleave", release);
-    button.addEventListener("focus", focus);
-    reducedMotion.addEventListener("change", reset);
-    return () => {
-      stopFollowing();
-      stopRendering();
-      stopClamping();
-      button.removeEventListener("pointerenter", hold);
-      button.removeEventListener("pointerleave", release);
-      button.removeEventListener("focus", focus);
-      reducedMotion.removeEventListener("change", reset);
-      reset();
-    };
-  }, [follow, scrollY, shouldReduceMotion, velocity]);
-
-  return (
-    <div className={styles.paperRail}>
+  // A body portal keeps fixed positioning independent of the paper/page transforms.
+  const body = useSyncExternalStore<HTMLElement | null>(subscribePortal, () => document.body, () => null);
+  return body ? createPortal(
+    <div className={styles.paperRail} data-story-layout={split ? "split" : "layered"}>
       <button
         type="button"
-        ref={buttonRef}
         className={styles.paperTab}
         aria-label={split ? "Switch to layered view" : "Switch to split view"}
         aria-pressed={!split}
@@ -95,8 +34,9 @@ function PaperLayoutToggle({
         </span>
         <span className={styles.tabTooltip} aria-hidden="true">{split ? "Layer papers" : "Separate papers"}</span>
       </button>
-    </div>
-  );
+    </div>,
+    body,
+  ) : null;
 }
 
 interface ProjectBehindStoryProps {
@@ -161,7 +101,7 @@ export function ProjectBehindStory({
       {process.env.NODE_ENV === "development" ? <ProjectPaperControls targetRef={noteRef} split={split} /> : null}
       <div className={styles.stage} id={`${id}-stage`}>
         {onToggleLayout ? (
-          <PaperLayoutToggle split={split} stageId={`${id}-stage`} shouldReduceMotion={shouldReduceMotion} onClick={onToggleLayout} />
+          <PaperLayoutToggle split={split} stageId={`${id}-stage`} onClick={onToggleLayout} />
         ) : null}
         <section className={styles.overview} aria-label={`${projectTitle} project details`} data-testid="project-story-overview">
           <span className={styles.liftShadow} aria-hidden="true" />

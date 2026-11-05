@@ -131,7 +131,7 @@ it.each(["left", "right", "none"] as const)(
     expect(within(note).getByRole("button", { name: "Reveal Behind story from mosaic" })).toBeInTheDocument();
     const viewToggle = screen.getByRole("button", { name: "Switch to layered view" });
     expect(viewToggle.closest("header")).toBeNull();
-    expect(note).toContainElement(viewToggle);
+    expect(viewToggle).toHaveAttribute("aria-controls", overview.parentElement!.id);
     expect(viewToggle).toHaveAttribute("aria-pressed", "false");
     fireEvent.click(viewToggle);
     expect(note).toHaveAttribute("data-story-layout", "layered");
