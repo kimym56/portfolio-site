@@ -186,15 +186,15 @@ test("view changes move the paper without scaling text and keyboard changes stay
   await expect.poll(() => overview.evaluate(el => el.getAnimations().every(a => a.playState !== "running"))).toBe(true);
 });
 
-test("saved paper material stays consistent in split, layered, and mobile views", async ({ page }) => {
+test("left paper becomes the translucent front sheet when layered on desktop and mobile", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
   const { note } = await openProject(page);
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
   const overview = note.getByTestId("project-story-overview");
   const paper = note.getByRole("region", { name: "Behind story · Sellpath" });
-  const material = () => paper.evaluate((element) => {
-    const surface = getComputedStyle(element, "::after");
+  const material = (sheet = overview, pseudo = "") => sheet.evaluate((element, pseudo) => {
+    const surface = getComputedStyle(element, pseudo || null);
     const grain = getComputedStyle(element, "::before");
     return {
       background: surface.backgroundImage,
@@ -203,17 +203,21 @@ test("saved paper material stays consistent in split, layered, and mobile views"
       grain: grain.opacity,
       blend: grain.mixBlendMode,
     };
-  });
-  await expect(overview).toHaveCSS("background-color", "rgb(244, 241, 234)");
+  }, pseudo);
+  await expect(overview).toHaveCSS("z-index", "2");
+  await expect(paper).toHaveCSS("z-index", "1");
+  expect(await paper.evaluate(el => getComputedStyle(el, "::after").backgroundColor)).toBe("rgb(244, 241, 234)");
   await expect(note).toHaveCSS("color", "rgb(35, 33, 30)");
   const saved = await material();
   expect(saved.background).toContain("rgba(252, 250, 246, 0.45)");
   expect(saved.background).toContain("rgba(244, 241, 235, 0.4)");
   expect(saved).toMatchObject({ blur: "blur(0.3px) contrast(0.96)", opacity: "1", grain: "0.14", blend: "soft-light" });
   await page.getByRole("button", { name: "Switch to split view" }).click();
-  expect(await material()).toEqual(saved);
+  await expect(overview).toHaveCSS("background-color", "rgb(244, 241, 234)");
+  expect(await material(paper, "::after")).toEqual(saved);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await material()).toEqual(saved);
+  await expect(overview).toHaveCSS("z-index", "2");
   await expect(note).toHaveAttribute("data-story-layout", "layered");
 });
 
