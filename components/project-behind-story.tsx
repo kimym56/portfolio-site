@@ -26,6 +26,7 @@ export function ProjectBehindStory({
   shouldReduceMotion = false,
 }: ProjectBehindStoryProps) {
   const id = useId();
+  const grainId = `paper-grain-${id.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const noteRef = useRef<HTMLDivElement>(null);
   const revealButtonRef = useRef<HTMLButtonElement>(null);
   const [revealed, setRevealed] = useState(false);
@@ -51,11 +52,23 @@ export function ProjectBehindStory({
       data-animate={animateEntry && !shouldReduceMotion}
       data-layout-animate={animateLayout && !shouldReduceMotion}
       data-reduced-motion={shouldReduceMotion}
-      style={{ "--paper-row-count": Math.max(rows.length, notes.length) } as CSSProperties}
+      style={{
+        "--paper-row-count": Math.max(rows.length, notes.length),
+        "--paper-grain-filter": `url(#${grainId})`,
+      } as CSSProperties}
     >
+      <svg className={styles.filters} aria-hidden="true" focusable="false">
+        <defs>
+          <filter id={grainId} x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch" seed="7" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+        </defs>
+      </svg>
       {process.env.NODE_ENV === "development" ? <ProjectPaperControls targetRef={noteRef} split={split} /> : null}
       <div className={styles.stage} id={`${id}-stage`}>
         <section className={styles.overview} aria-label={`${projectTitle} project details`} data-testid="project-story-overview">
+          <span className={styles.liftShadow} aria-hidden="true" />
           <span className={styles.label}>Project</span>
           {rows.map((row, index) => (
             <div className={styles.projectRow} style={{ gridRow: `${index * 3 + 2} / span 3` }} key={index}>
