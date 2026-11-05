@@ -26,6 +26,10 @@
   --paper-highlight: rgb(255 255 255 / 4%);
 }
 
+.note[data-story-layout="layered"] {
+  --story-ink: var(--paper-ink);
+}
+
 /* Both papers share intrinsic row tracks: project copy, story, then media.
    Each sheet reserves the other sheet's slots so their ink never collides. */
 .stage {

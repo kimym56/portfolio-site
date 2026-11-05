@@ -208,17 +208,20 @@ test("left paper keeps the reference vellum material in split, layered, and mobi
   await expect(paper).toHaveCSS("z-index", "1");
   expect(await paper.evaluate(el => getComputedStyle(el, "::after").backgroundColor)).toBe("rgb(244, 241, 234)");
   await expect(note).toHaveCSS("color", "rgb(35, 33, 30)");
+  await expect(paper.getByTestId("story-mosaic").first()).toHaveCSS("color", "rgb(35, 33, 30)");
   const saved = await material();
   expect(saved.background).toContain("rgba(252, 250, 246, 0.45)");
   expect(saved.background).toContain("rgba(244, 241, 235, 0.4)");
   expect(saved).toMatchObject({ blur: "blur(0.3px) contrast(0.96)", opacity: "1", grain: "0.14", blend: "soft-light" });
   await page.getByRole("button", { name: "Switch to split view" }).click();
   expect(await material()).toEqual(saved);
+  await expect(paper.getByTestId("story-mosaic").first()).toHaveCSS("color", "rgb(92, 88, 82)");
   expect(await paper.evaluate(el => getComputedStyle(el, "::after").backgroundColor)).toBe("rgb(244, 241, 234)");
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await material()).toEqual(saved);
   await expect(overview).toHaveCSS("z-index", "2");
   await expect(note).toHaveAttribute("data-story-layout", "layered");
+  await expect(paper.getByTestId("story-mosaic").first()).toHaveCSS("color", "rgb(35, 33, 30)");
 });
 
 test("pointer entrance is finite; rapid closing cancels it; reduced motion stays static", async ({ page }) => {
