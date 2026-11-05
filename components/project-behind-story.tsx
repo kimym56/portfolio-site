@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, EyeOff } from "lucide-react";
+import { Columns2, Eye, EyeOff, Layers2 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { Children, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import type { ProjectBehindStoryContent } from "@/lib/projects";
@@ -80,10 +80,8 @@ export function ProjectBehindStory({
               onClick={onToggleLayout}
             >
               <span className={styles.tabFace} aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
-                  <rect className={styles.iconLeft} x="4" y="5" width="6" height="14" rx="0.75" />
-                  <rect className={styles.iconRight} x="14" y="5" width="6" height="14" rx="0.75" />
-                </svg>
+                <Layers2 className={styles.iconLayer} size={20} strokeWidth={1.5} />
+                <Columns2 className={styles.iconSplit} size={20} strokeWidth={1.5} />
               </span>
               <span className={styles.tabTooltip} aria-hidden="true">{split ? "Layer papers" : "Separate papers"}</span>
             </button>
