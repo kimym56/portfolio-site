@@ -245,7 +245,6 @@
   --paper-muted: var(--text-muted);
   --paper: var(--surface);
   --paper-edge: var(--border);
-  --paper-shadow: rgb(0 0 0 / 12%);
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
@@ -290,26 +289,34 @@
 .paperRail[data-story-layout="layered"] .iconLayer { opacity: 0; }
 .paperRail[data-story-layout="layered"] .iconSplit { opacity: 1; }
 
-.tabTooltip {
+.toggleNote {
   position: absolute;
-  top: 50%;
-  right: calc(100% + 0.5rem);
-  transform: translateY(-50%);
-  padding: 0.375rem 0.625rem;
-  border: 1px solid var(--paper-edge);
-  border-radius: 8px;
-  background: var(--paper);
-  color: var(--paper-ink);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  white-space: nowrap;
-  box-shadow: 0 1px 3px var(--paper-shadow);
-  opacity: 0;
+  right: calc(100% + 0.75rem);
+  bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  width: max-content;
+  color: var(--paper-muted);
+  transform: rotate(-4deg);
+  transform-origin: bottom right;
   pointer-events: none;
 }
 
+.toggleNoteText {
+  display: grid;
+  font-family: "Bradley Hand", "Segoe Print", "Chalkboard SE", cursive;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.toggleNote > svg { transform: rotate(-15deg); }
+
 .paperTab:focus-visible { outline: 2px solid var(--paper-ink); outline-offset: 3px; }
-.paperTab:focus-visible .tabTooltip { opacity: 1; }
 
 @media (min-width: 1000px) {
   .stage { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
@@ -336,7 +343,6 @@
 @media (hover: hover) and (pointer: fine) {
   .revealButton:hover { color: var(--paper-ink); }
   .paperTab:hover:not(:active) { background: color-mix(in srgb, var(--paper-ink) 9%, var(--paper)); border-color: color-mix(in srgb, var(--paper-ink) 35%, var(--paper-edge)); }
-  .paperTab:hover .tabTooltip { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -370,5 +376,4 @@
   .story::after { display: none; }
   .overview { background: Canvas; box-shadow: none; }
   .overview, .story { border-color: CanvasText; }
-  .tabTooltip { border-color: CanvasText; }
 }

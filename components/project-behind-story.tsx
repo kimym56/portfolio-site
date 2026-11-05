@@ -1,6 +1,6 @@
 "use client";
 
-import { Columns2, Eye, EyeOff, Layers2 } from "lucide-react";
+import { Columns2, CornerDownRight, Eye, EyeOff, Layers2 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { Children, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -20,6 +20,13 @@ function PaperLayoutToggle({ split, stageId, onClick }: {
   const body = useSyncExternalStore<HTMLElement | null>(subscribePortal, () => document.body, () => null);
   return body ? createPortal(
     <div className={styles.paperRail} data-story-layout={split ? "split" : "layered"}>
+      <span className={styles.toggleNote} aria-hidden="true" data-testid="paper-toggle-note">
+        <span className={styles.toggleNoteText}>
+          <span>{split ? "Layer the" : "Separate the"}</span>
+          <span>papers</span>
+        </span>
+        <CornerDownRight size={32} strokeWidth={1.25} />
+      </span>
       <button
         type="button"
         className={styles.paperTab}
@@ -32,7 +39,6 @@ function PaperLayoutToggle({ split, stageId, onClick }: {
           <Layers2 className={styles.iconLayer} size={20} strokeWidth={1.5} />
           <Columns2 className={styles.iconSplit} size={20} strokeWidth={1.5} />
         </span>
-        <span className={styles.tabTooltip} aria-hidden="true">{split ? "Layer papers" : "Separate papers"}</span>
       </button>
     </div>,
     body,

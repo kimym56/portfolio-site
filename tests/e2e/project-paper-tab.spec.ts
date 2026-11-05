@@ -17,18 +17,19 @@ for (const width of [1000, 1440]) {
     expect(initial.bottom).toBeCloseTo(16, 0);
     expect(initial.width).toBe(44);
     expect(initial.height).toBe(44);
+    const hint = page.getByTestId("paper-toggle-note");
+    await expect(hint.getByText("Layer the", { exact: true })).toBeVisible();
+    const hintBox = await hint.boundingBox();
+    expect(hintBox!.x).toBeGreaterThanOrEqual(0);
+    expect(hintBox!.x + hintBox!.width).toBeLessThan(initial.x);
     await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
     expect(await readPosition()).toEqual(initial);
     await toggle.hover();
     await expect(toggle.locator("span").first()).toHaveCSS("transition-duration", "0s");
     await expect(toggle.locator("span").first()).toHaveCSS("transform", "none");
-    const tooltip = toggle.getByText("Layer papers", { exact: true });
-    await expect(tooltip).toHaveCSS("opacity", "1");
-    const tooltipBox = await tooltip.boundingBox();
-    expect(tooltipBox!.x).toBeGreaterThanOrEqual(0);
-    expect(tooltipBox!.x + tooltipBox!.width).toBeLessThan(initial.x);
     await toggle.click();
     await expect(note).toHaveAttribute("data-story-layout", "layered");
+    await expect(hint.getByText("Separate the", { exact: true })).toBeVisible();
     const positions = await page.getByRole("button", { name: "Switch to split view" }).evaluate(async button => {
       const samples = [];
       for (let frame = 0; frame < 12; frame++) {
