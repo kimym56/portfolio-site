@@ -130,8 +130,13 @@ it.each(["left", "right", "none"] as const)(
     expect(note).toHaveAttribute("data-revealed", "false");
     expect(within(note).getByRole("button", { name: "Reveal Behind story from mosaic" })).toBeInTheDocument();
     const viewToggle = screen.getByRole("button", { name: "Switch to layered view" });
-    expect(viewToggle.closest("header")).toContainElement(screen.getByRole("heading", { name: "Sellpath" }));
-    expect(note).not.toContainElement(viewToggle);
+    expect(viewToggle.closest("header")).toBeNull();
+    expect(note).toContainElement(viewToggle);
+    expect(viewToggle).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(viewToggle);
+    expect(note).toHaveAttribute("data-story-layout", "layered");
+    expect(viewToggle).toHaveAccessibleName("Switch to split view");
+    expect(viewToggle).toHaveAttribute("aria-pressed", "true");
     expect(note).toHaveAttribute("data-reduced-motion", "true");
     if (side !== "none") {
       expect(within(note).getByTestId("project-story-overview")).toContainElement(

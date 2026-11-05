@@ -564,25 +564,6 @@ export function ProjectDetail({
               {project.role}
             </p>
           </motion.div>
-
-          {project.behindStory && desktopPaper ? (
-            <motion.button
-              layout="position"
-              transition={layoutTransition}
-              type="button"
-              className={styles.viewToggle}
-              aria-label={splitStory ? "Switch to layered view" : "Switch to split view"}
-              onClick={(event) => {
-                setAnimateLayout(
-                  event.detail > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-                );
-                setSplitStory((current) => !current);
-              }}
-            >
-              {splitStory ? "Layered view" : "Split view"}
-            </motion.button>
-          ) : null}
-
         </div>
 
         <motion.section
@@ -607,6 +588,12 @@ export function ProjectDetail({
           split={splitStory}
           animateLayout={animateLayout && desktopPaper}
           shouldReduceMotion={shouldReduceMotion}
+          onToggleLayout={desktopPaper ? (event) => {
+            setAnimateLayout(
+              event.detail > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+            );
+            setSplitStory((current) => !current);
+          } : undefined}
         >
           {projectRows}
         </ProjectBehindStory>

@@ -240,6 +240,62 @@
   outline-offset: 4px;
 }
 
+/* Share the front sheet's travel, but keep sticky positioning outside its subgrid. */
+.paperRail { grid-column: 1; grid-row: 1 / -1; min-width: 0; z-index: 3; pointer-events: none; }
+
+.paperTab {
+  position: sticky;
+  top: calc(50vh - 22px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: calc(100% + 1rem - 22px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--paper-muted);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.tabFace {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 32px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 3px;
+  background: var(--paper);
+  box-shadow: 0 1px 3px var(--paper-shadow);
+}
+
+.tabFace rect { fill: var(--paper); }
+.note[data-story-layout="layered"] .iconLeft { transform: translate(3px, -1px); }
+.note[data-story-layout="layered"] .iconRight { transform: translate(-3px, 1px); }
+
+.tabTooltip {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 0.25rem);
+  transform: translateY(-50%);
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--paper-edge);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px var(--paper-shadow);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.paperTab:focus-visible { outline: none; }
+.paperTab:focus-visible .tabFace { outline: 2px solid var(--paper-ink); outline-offset: 3px; }
+.paperTab:focus-visible .tabTooltip { opacity: 1; }
+
 @media (min-width: 1000px) {
   .stage { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
   .overview,
@@ -249,7 +305,7 @@
   .note[data-story-layout="layered"] .label { opacity: 0; }
   /* Fixed widths and shared rows keep type, media, and page height unchanged.
      Only horizontal translation changes; the top edge stays anchored. */
-  .note[data-story-layout="layered"] .overview { transform: translateX(calc(50% + 1rem)); }
+  .note[data-story-layout="layered"] :is(.overview, .paperRail) { transform: translateX(calc(50% + 1rem)); }
   .note[data-story-layout="layered"] .story { transform: translateX(calc(-50% - 1rem)); }
 }
 
@@ -257,18 +313,27 @@
 .note[data-story-layout="layered"] .story::after { transform: translate(7px, 4px); }
 
 @media (max-width: 999px) {
+  .paperRail { display: none; }
   .label { visibility: hidden; }
   .revealButton { justify-self: start; }
 }
 
 @media (hover: hover) and (pointer: fine) {
   .revealButton:hover { color: var(--paper-ink); }
+  .paperTab:hover { color: var(--paper-ink); }
+  .paperTab:hover .tabTooltip { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .note[data-layout-animate="true"] :is(.overview, .story) {
+  .note[data-layout-animate="true"] :is(.overview, .story, .paperRail) {
     transition: transform 600ms cubic-bezier(0.645, 0.045, 0.355, 1);
   }
+  .note[data-layout-animate="true"] .tabFace rect {
+    transition: transform 600ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+  .note[data-reduced-motion="false"] .paperTab:not(:focus-visible) .tabFace { transition: transform 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+  .note[data-reduced-motion="false"] .paperTab:active:not(:focus-visible) .tabFace { transform: scale(.97); }
+  .tabTooltip { transition: opacity 150ms ease; }
   .note[data-layout-animate="true"] .label,
   .note[data-layout-animate="true"] .liftShadow {
     transition: opacity 600ms cubic-bezier(0.645, 0.045, 0.355, 1);
@@ -296,4 +361,5 @@
   .story::after { display: none; }
   .overview { background: Canvas; box-shadow: none; }
   .overview, .story { border-color: CanvasText; }
+  .tabFace, .tabTooltip { border-color: CanvasText; }
 }

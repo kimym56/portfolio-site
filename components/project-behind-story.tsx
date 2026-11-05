@@ -15,6 +15,7 @@ interface ProjectBehindStoryProps {
   animateLayout?: boolean;
   split?: boolean;
   shouldReduceMotion?: boolean;
+  onToggleLayout?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
 export function ProjectBehindStory({
@@ -24,6 +25,7 @@ export function ProjectBehindStory({
   animateLayout = false,
   split = false,
   shouldReduceMotion = false,
+  onToggleLayout,
 }: ProjectBehindStoryProps) {
   const id = useId();
   const grainId = `paper-grain-${id.replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -67,6 +69,26 @@ export function ProjectBehindStory({
       </svg>
       {process.env.NODE_ENV === "development" ? <ProjectPaperControls targetRef={noteRef} split={split} /> : null}
       <div className={styles.stage} id={`${id}-stage`}>
+        {onToggleLayout ? (
+          <div className={styles.paperRail}>
+            <button
+              type="button"
+              className={styles.paperTab}
+              aria-label={split ? "Switch to layered view" : "Switch to split view"}
+              aria-pressed={!split}
+              aria-controls={`${id}-stage`}
+              onClick={onToggleLayout}
+            >
+              <span className={styles.tabFace} aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
+                  <rect className={styles.iconLeft} x="4" y="5" width="6" height="14" rx="0.75" />
+                  <rect className={styles.iconRight} x="14" y="5" width="6" height="14" rx="0.75" />
+                </svg>
+              </span>
+              <span className={styles.tabTooltip} aria-hidden="true">{split ? "Layer papers" : "Separate papers"}</span>
+            </button>
+          </div>
+        ) : null}
         <section className={styles.overview} aria-label={`${projectTitle} project details`} data-testid="project-story-overview">
           <span className={styles.liftShadow} aria-hidden="true" />
           <span className={styles.label}>Project</span>
