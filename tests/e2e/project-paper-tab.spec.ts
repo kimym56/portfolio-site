@@ -1,5 +1,66 @@
 import { expect, test } from "@playwright/test";
 
+test("paper toggle hover lifts only the inner card and reverses from its current transform", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/projects?project=sellpath");
+  const toggle = page.getByRole("button", { name: "Switch to layered view" });
+  await expect(toggle).toBeVisible();
+  const initial = await toggle.boundingBox();
+  const face = toggle.locator("span").first();
+  await toggle.hover();
+  await expect.poll(() => face.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).a)).toBeCloseTo(1.02, 2);
+  await expect.poll(() => face.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).f)).toBeCloseTo(-1, 1);
+  expect(await toggle.boundingBox()).toEqual(initial);
+  await page.mouse.move(100, 100);
+  await expect(face).toHaveCSS("transform", "none");
+
+  const pauseTransform = (time: number, finish = false) => face.evaluate((el, { time, finish }) => new Promise<{
+    start: { scale: number; y: number }; end: { scale: number; y: number };
+  }>(resolve => {
+    const sample = () => {
+      const transform = new DOMMatrix(getComputedStyle(el).transform);
+      return { scale: transform.a, y: transform.f };
+    };
+    sample();
+    const onRun = (event: Event) => {
+      if ((event as TransitionEvent).propertyName !== "transform") return;
+      el.removeEventListener("transitionrun", onRun);
+      const animation = el.getAnimations().find(animation =>
+        animation instanceof CSSTransition && animation.transitionProperty === "transform")!;
+      animation.pause();
+      animation.currentTime = time;
+      const start = sample();
+      if (finish) animation.finish();
+      resolve({ start, end: sample() });
+    };
+    el.addEventListener("transitionrun", onRun);
+  }), { time, finish });
+  const entering = pauseTransform(50);
+  await toggle.hover();
+  const midpoint = (await entering).start;
+  expect(midpoint.scale).toBeGreaterThan(1);
+  expect(midpoint.scale).toBeLessThan(1.02);
+  expect(midpoint.y).toBeGreaterThan(-1);
+  expect(midpoint.y).toBeLessThan(0);
+  const leaving = pauseTransform(0, true);
+  await page.mouse.move(100, 100);
+  const reverse = await leaving;
+  expect(reverse.start.scale).toBeCloseTo(midpoint.scale, 3);
+  expect(reverse.start.y).toBeCloseTo(midpoint.y, 2);
+  expect(reverse.end).toEqual({ scale: 1, y: 0 });
+  expect(await toggle.boundingBox()).toEqual(initial);
+  await page.keyboard.press("Tab");
+  await toggle.focus();
+  await toggle.hover();
+  await expect(face).toHaveCSS("transform", "none");
+  await toggle.evaluate(button => button.blur());
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.mouse.move(100, 100);
+  await toggle.hover();
+  await expect(face).toHaveCSS("transform", "none");
+});
+
 test("paper toggle compresses only its inner surface during a pointer press", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -13,9 +74,12 @@ test("paper toggle compresses only its inner surface during a pointer press", as
   await expect.poll(() => face.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).a)).toBeCloseTo(0.97, 2);
   expect(await toggle.boundingBox()).toEqual(initial);
   await page.mouse.up();
-  await expect(face).toHaveCSS("transform", "none");
+  await expect.poll(() => face.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).a)).toBeCloseTo(1.02, 2);
   expect(await page.getByRole("button", { name: "Switch to split view" }).boundingBox()).toEqual(initial);
+  await page.mouse.move(100, 100);
+  await expect(face).toHaveCSS("transform", "none");
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.mouse.move(initial!.x + 22, initial!.y + 22);
   await page.mouse.down();
   await expect(face).toHaveCSS("transform", "none");
   await page.mouse.up();
@@ -104,7 +168,7 @@ for (const width of [1000, 1440]) {
     expect(await readPosition()).toEqual(initial);
     await toggle.hover();
     await expect(toggle.locator("span").first()).toHaveCSS("transition-duration", "0.15s");
-    await expect(toggle.locator("span").first()).toHaveCSS("transform", "none");
+    await expect.poll(() => toggle.locator("span").first().evaluate(el => new DOMMatrix(getComputedStyle(el).transform).a)).toBeCloseTo(1.02, 2);
     await toggle.click();
     await expect(note).toHaveAttribute("data-story-layout", "layered");
     await expect(hint.getByText("Separate the", { exact: true })).toBeVisible();
