@@ -11,15 +11,18 @@ const ProjectPaperControls = dynamic(() => import("./project-paper-controls"), {
 
 const subscribePortal = () => () => {};
 
-function PaperLayoutToggle({ split, stageId, onClick }: {
+function PaperLayoutToggle({ split, stageId, animateLayout, shouldReduceMotion, onClick }: {
   split: boolean;
   stageId: string;
+  animateLayout: boolean;
+  shouldReduceMotion: boolean;
   onClick: (event: MouseEvent<HTMLButtonElement>) => void;
 }) {
   // A body portal keeps fixed positioning independent of the paper/page transforms.
   const body = useSyncExternalStore<HTMLElement | null>(subscribePortal, () => document.body, () => null);
   return body ? createPortal(
-    <div className={styles.paperRail} data-story-layout={split ? "split" : "layered"}>
+    <div className={styles.paperRail} data-story-layout={split ? "split" : "layered"}
+      data-layout-animate={animateLayout && !shouldReduceMotion} data-reduced-motion={shouldReduceMotion}>
       <span className={styles.toggleNote} aria-hidden="true" data-testid="paper-toggle-note">
         <span className={styles.toggleNoteText}>
           <span>{split ? "Layer the" : "Separate the"}</span>
@@ -107,7 +110,8 @@ export function ProjectBehindStory({
       {process.env.NODE_ENV === "development" ? <ProjectPaperControls targetRef={noteRef} split={split} /> : null}
       <div className={styles.stage} id={`${id}-stage`}>
         {onToggleLayout ? (
-          <PaperLayoutToggle split={split} stageId={`${id}-stage`} onClick={onToggleLayout} />
+          <PaperLayoutToggle split={split} stageId={`${id}-stage`} animateLayout={animateLayout}
+            shouldReduceMotion={shouldReduceMotion} onClick={onToggleLayout} />
         ) : null}
         <section className={styles.overview} aria-label={`${projectTitle} project details`} data-testid="project-story-overview">
           <span className={styles.liftShadow} aria-hidden="true" />
