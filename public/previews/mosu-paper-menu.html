@@ -63,6 +63,9 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
   transform: translate(7px,4px) rotate(0deg);
   box-shadow: 0 1px 2px rgba(20,15,10,.15), 0 10px 25px rgba(20,15,10,.18), 0 28px 60px -20px rgba(20,15,10,.2);
 }
+.sheet-bottom .pairing-title, .sheet-bottom .wine-pairing {
+  transition: transform var(--motion-duration, 600ms) var(--ease);
+}
 .sheet-top {
   mix-blend-mode: var(--paper-blend, normal);
   z-index: 2; cursor: grab; touch-action: pan-y; user-select: none;
@@ -102,7 +105,8 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
 .dish-block { width: 100%; }
 .hint { text-align: center; color: #625b53; font-size: 12px; letter-spacing: .015em; margin: 0; }
 .caption { margin: 9px 0 0; text-align: center; color: #746e65; font-size: 10px; }
-.stage[data-motion="direct"] .sheet, .stage[data-motion="direct"] .air-shadow { transition: none; }
+.stage[data-motion="direct"] .sheet, .stage[data-motion="direct"] .air-shadow,
+.stage[data-motion="direct"] .sheet-bottom .pairing-title, .stage[data-motion="direct"] .sheet-bottom .wine-pairing { transition: none; }
 .stage[data-dragging="true"] .sheet-top { cursor: grabbing; }
 @media (max-width:600px) {
   .desk { padding: 25px 16px 28px; }
@@ -112,7 +116,7 @@ h1 { margin: 7px 0 0; font-size: 24px; font-weight: 300; letter-spacing: -.02em;
   .stage { padding-top: 36px; }
   .hint { max-width: 28ch; margin-inline: auto; }
 }
-@media (prefers-reduced-motion:reduce) { .sheet, .air-shadow, .toggle { transition-duration: .01s; } }
+@media (prefers-reduced-motion:reduce) { .sheet, .air-shadow, .toggle, .sheet-bottom .pairing-title, .sheet-bottom .wine-pairing { transition-duration: .01s; } }
 @media (forced-colors:active) {
   .desk { background: Canvas; color: CanvasText; }
   .sheet { background: Canvas; color: CanvasText; border: 1px solid CanvasText; backdrop-filter: none; }
@@ -233,6 +237,7 @@ const space = document.querySelector('.menu-space');
 const topSheet = document.querySelector('.sheet-top');
 const bottomSheet = document.querySelector('.sheet-bottom');
 const shadow = document.querySelector('.air-shadow');
+const backingContent = [bottomSheet.querySelector('.pairing-title')];
 const toggle = document.querySelector('.toggle');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const compact = matchMedia('(max-width: 600px)');
@@ -351,6 +356,7 @@ for (const course of data.courses) {
   if (!course.pairings?.length) wine.setAttribute('aria-hidden', 'true');
   wine.append(text); wineList.append(wine);
   pairs.push({ dish, wine, block, text });
+  backingContent.push(text);
 }
 
 function fit() {
@@ -388,6 +394,9 @@ function render(next) {
   topSheet.style.transform = `translate(${next.x}px,${next.y}px) rotate(${next.a}deg)`;
   bottomSheet.style.transform = `translate(${next.bx}px,${next.by}px) rotate(${next.ba}deg)`;
   shadow.style.opacity = next.lift;
+  // Keep the paper's small offset, but register its ink to the food text in a stack.
+  const inkOffset = -(settings.restX + settings.wineLeft) * (1 - next.lift);
+  for (const content of backingContent) content.style.transform = `translateX(${inkOffset}px)`;
 }
 function target(isPeeled = peeled) {
   return isPeeled
@@ -544,7 +553,7 @@ for (const [index, [title,fields]] of tuningGroups.entries()) {
       if (drag) { clearDrag(); settle(peeled, 'instant'); }
       settings[key] = typeof value === 'number' ? Number(input.value) : input.value;
       applyControl(control); updateComposites();
-      if (control[8] === 'layout') syncSlots();
+      if (control[8] === 'layout') { syncSlots(); render(pose); }
       if (control[8] === 'pose') { clearDrag(); settle(peeled, 'instant'); fit(); }
       updateTunerState();
     });

@@ -34,7 +34,6 @@ export interface AboutCopy {
   title: string;
   subtitle: string;
   techStack: AboutTechStackItem[];
-  paragraphs: string[];
   chapters: (AboutPhoto & {
     id: string;
     year: string;
@@ -42,7 +41,7 @@ export interface AboutCopy {
     label: string;
     title: string;
     theme: string;
-    beats: { parts: { text: string; skills?: string[]; photo?: true | AboutPhoto }[] }[];
+    beats: { lineBreak?: boolean; parts: { text: string; skills?: string[]; ai?: boolean; photo?: true | AboutPhoto }[] }[];
   })[];
 }
 
@@ -64,15 +63,10 @@ export interface ContactCopy {
   x: string;
 }
 
-export interface FooterCopy {
-  rights: string;
-}
-
 export interface SiteCopy {
   nav: NavCopy;
   home: HomeCopy;
   about: AboutCopy;
   projects: ProjectsCopy;
   contact: ContactCopy;
-  footer: FooterCopy;
 }

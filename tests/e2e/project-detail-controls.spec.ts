@@ -10,6 +10,13 @@ async function openDetail(page: Page) {
 }
 
 async function assertHitArea(button: Locator) {
+  // The close control now enters with the image; measure its settled geometry.
+  await expect.poll(() => button.evaluate((element) => {
+    const visual = element.closest("[data-preview-visual]");
+    if (!visual) return true;
+    const matrix = new DOMMatrixReadOnly(getComputedStyle(visual).transform);
+    return matrix.a === 1 && matrix.d === 1;
+  })).toBe(true);
   const area = await button.evaluate((element) => {
     const style = getComputedStyle(element, "::before");
     return { width: parseFloat(style.width), height: parseFloat(style.height), pointerEvents: style.pointerEvents };
@@ -55,14 +62,20 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   test.describe(`${viewport.width}px detail controls`, () => {
     test.use({ viewport });
 
-    test("Back and Close own expanded pointer targets and preserve visible sizes", async ({ page }) => {
+    test("Back and Close own expanded pointer targets at their responsive sizes", async ({ page }) => {
       await openDetail(page);
       const back = page.getByRole("button", { name: "Back to work projects" });
       await page.getByRole("heading", { name: "Sellpath" }).click();
       await expect(back).toBeVisible();
       const backPoint = await assertHitArea(back);
-      expect(backPoint.box.width).toBeCloseTo(16);
-      expect(backPoint.box.height).toBeCloseTo(16);
+      if (viewport.width <= 768) {
+        expect(backPoint.box.width).toBeGreaterThanOrEqual(44);
+        expect(backPoint.box.height).toBeGreaterThanOrEqual(44);
+        await expect(back).toHaveText("Back to work projects");
+      } else {
+        expect(backPoint.box.width).toBeCloseTo(16);
+        expect(backPoint.box.height).toBeCloseTo(16);
+      }
       await assertExpandedFocusRing(back, page);
       const stationaryBackPoint = await assertHitArea(back);
       await page.mouse.click(stationaryBackPoint.x, stationaryBackPoint.y);
@@ -108,6 +121,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 
     test("expanded targets remain reachable with 200% zoom reflow emulation", async ({ page }) => {
       await openDetail(page);
+      await page.evaluate(() => { document.documentElement.dataset.devFeatures = "hidden"; });
       // Browser zoom halves the CSS viewport; emulate its reflow at 200%.
       // CSS `zoom` would instead double fixed overlays and viewport-unit images.
       await page.setViewportSize({ width: viewport.width / 2, height: viewport.height / 2 });

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="650" viewBox="0 0 850 650" role="img" aria-labelledby="title desc">
+<title id="title">Single currentTime clock binding waveform scrub, preview cursor, and transcript intervals</title>
+<desc id="desc">Top band shows a single currentTime timeline separating committed playhead from hoverRatio preview. Middle band shows waveform amplitude bars and highlight jump chips. Bottom band shows contiguous [start, end) transcript turn intervals derived from the same clock with bidirectional seek.</desc>
+<style>
+svg{color-scheme:dark;--ink:#ededed;--edge:#a3a3a3;--muted:#b8b8b8}
+rect,path,circle{stroke-linecap:round;stroke-linejoin:round}
+text{font:500 22px Helvetica,Arial,sans-serif;fill:var(--ink)}
+.small{font:500 17px Helvetica,Arial,sans-serif;fill:var(--muted)}
+.surface{fill:none;stroke:var(--edge);stroke-width:2}
+.inset{fill:none;stroke:var(--edge);stroke-width:2}
+.line{fill:none;stroke:var(--muted);stroke-width:3}
+.focus{fill:none;stroke:var(--ink);stroke-width:3}
+.pending{fill:none;stroke:var(--edge);stroke-width:2;stroke-dasharray:5 9}
+.dot{fill:var(--ink);stroke:none}
+</style>
+<text x="68" y="84">Single clock (currentTime)</text>
+<rect x="64" y="102" width="722" height="114" rx="16" class="surface"/>
+<path d="M108 164H742" class="line"/>
+<path d="M108 164H396" class="focus"/>
+<circle cx="396" cy="164" r="8" class="dot"/>
+<text x="348" y="140" class="small">committed</text>
+<path d="M582 132V196" class="pending"/>
+<rect x="536" y="114" width="92" height="28" rx="8" class="inset"/>
+<text x="551" y="133" class="small">preview</text>
+<text x="100" y="198" class="small">0:00</text>
+<text x="708" y="198" class="small">1:04</text>
+<path d="M396 172V448" class="focus"/>
+<text x="68" y="256">Waveform + highlight jumps</text>
+<rect x="64" y="274" width="722" height="134" rx="16" class="surface"/>
+<path d="M126 324v28" class="focus"/>
+<path d="M150 310v56" class="focus"/>
+<path d="M174 300v76" class="focus"/>
+<path d="M198 318v40" class="focus"/>
+<path d="M222 294v88" class="focus"/>
+<path d="M246 312v52" class="focus"/>
+<path d="M270 322v32" class="focus"/>
+<path d="M294 302v72" class="focus"/>
+<path d="M318 314v48" class="focus"/>
+<path d="M342 296v84" class="focus"/>
+<path d="M366 310v56" class="focus"/>
+<path d="M420 316v44" class="line"/>
+<path d="M444 304v68" class="line"/>
+<path d="M468 318v40" class="line"/>
+<path d="M492 326v24" class="line"/>
+<path d="M516 308v60" class="line"/>
+<path d="M540 318v40" class="line"/>
+<path d="M564 302v72" class="line"/>
+<path d="M588 316v44" class="line"/>
+<path d="M612 324v28" class="line"/>
+<path d="M636 306v64" class="line"/>
+<path d="M660 314v48" class="line"/>
+<path d="M684 320v36" class="line"/>
+<path d="M708 326v24" class="line"/>
+<path d="M582 274V408" class="pending"/>
+<text x="68" y="454">Derived turn intervals [start, end)</text>
+<rect x="64" y="472" width="722" height="126" rx="16" class="surface"/>
+<rect x="92" y="498" width="160" height="74" rx="12" class="inset"/>
+<text x="112" y="528" class="small">[0:00 – 0:10]</text>
+<path d="M112 548h98" class="line"/>
+<rect x="268" y="498" width="240" height="74" rx="12" class="focus"/>
+<text x="288" y="528" class="small">[0:10 – 0:24] · active</text>
+<path d="M288 548h186" class="focus"/>
+<rect x="524" y="498" width="234" height="74" rx="12" class="inset"/>
+<text x="544" y="528" class="small">[0:24 – 0:47]</text>
+<path d="M544 548h168" class="line"/>
+<path d="M638 498V424H412" class="pending"/>
+<path d="M423 415L410 424L423 433" class="focus"/>
+<text x="456" y="446" class="small">click turn → set currentTime</text>
+</svg>

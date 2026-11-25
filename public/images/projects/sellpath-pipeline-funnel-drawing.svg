@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="650" viewBox="0 0 850 650" role="img" aria-labelledby="title desc">
+<title id="title">Single deals array driving aligned rotated funnel and direct-manipulation Kanban</title>
+<desc id="desc">A normalized deals array feeds two aligned projections along one stage axis: a derived rotated funnel with a minimum height floor above, and Kanban columns below that mutate state via drag or step controls.</desc>
+<style>
+svg{color-scheme:light;--ink:#292929;--edge:#737373;--muted:#5c5c5c}
+rect,path,circle{stroke-linecap:round;stroke-linejoin:round}
+text{font:500 22px Helvetica,Arial,sans-serif;fill:var(--ink)}
+.small{font:500 17px Helvetica,Arial,sans-serif;fill:var(--muted)}
+.surface{fill:none;stroke:var(--edge);stroke-width:2}
+.inset{fill:none;stroke:var(--edge);stroke-width:2}
+.line{fill:none;stroke:var(--muted);stroke-width:3}
+.focus{fill:none;stroke:var(--ink);stroke-width:3}
+.pending{fill:none;stroke:var(--edge);stroke-width:2;stroke-dasharray:5 9}
+.dot{fill:var(--ink);stroke:none}
+</style>
+<rect x="268" y="42" width="314" height="54" rx="27" class="focus"/>
+<text x="306" y="76">Shared deals[] state</text>
+<path d="M425 96V138" class="line"/>
+<path d="M416 127L425 138L434 127" class="line"/>
+<text x="68" y="160">Derived funnel (90° rotated)</text>
+<rect x="64" y="176" width="722" height="154" rx="16" class="surface"/>
+<path d="M90 202 C164 202 164 214 238 214 L238 292 C164 292 164 304 90 304 Z" class="inset"/>
+<path d="M254 214 C328 214 328 228 402 228 L402 278 C328 278 328 292 254 292 Z" class="inset"/>
+<path d="M418 228 C492 228 492 236 566 236 L566 270 C492 270 492 278 418 278 Z" class="focus"/>
+<path d="M582 236 C656 236 656 242 742 242 L742 264 C656 264 656 270 582 270 Z" class="inset"/>
+<path d="M754 242V264" class="focus"/>
+<text x="652" y="314" class="small">minHalfH floor</text>
+<path d="M164 330V388" class="pending"/>
+<path d="M328 330V388" class="pending"/>
+<path d="M492 330V388" class="focus"/>
+<path d="M662 330V388" class="pending"/>
+<text x="68" y="374">Direct manipulation (shared stage axis)</text>
+<rect x="64" y="390" width="166" height="176" rx="14" class="surface"/>
+<rect x="249" y="390" width="166" height="176" rx="14" class="surface"/>
+<rect x="434" y="390" width="166" height="176" rx="14" class="focus"/>
+<rect x="619" y="390" width="167" height="176" rx="14" class="surface"/>
+<rect x="82" y="414" width="130" height="50" rx="10" class="inset"/>
+<path d="M98 439h76" class="line"/>
+<rect x="82" y="482" width="130" height="50" rx="10" class="inset"/>
+<path d="M98 507h62" class="line"/>
+<rect x="267" y="414" width="130" height="50" rx="10" class="pending"/>
+<rect x="452" y="414" width="130" height="58" rx="10" class="focus"/>
+<path d="M468 438h84" class="focus"/>
+<path d="M468 455h52" class="line"/>
+<path d="M397 439C416 404 434 404 452 439" class="focus"/>
+<path d="M441 431L452 439L441 447" class="focus"/>
+<rect x="452" y="492" width="60" height="30" rx="8" class="inset"/>
+<rect x="522" y="492" width="60" height="30" rx="8" class="inset"/>
+<text x="473" y="513" class="small">←</text>
+<text x="543" y="513" class="small">→</text>
+<rect x="637" y="414" width="130" height="50" rx="10" class="inset"/>
+<path d="M653 439h72" class="line"/>
+<path d="M517 566V604H36V69H264" class="pending"/>
+<path d="M252 60L264 69L252 78" class="focus"/>
+<text x="80" y="626" class="small">moveDeal(id, stage) recomputes funnel</text>
+</svg>

@@ -1,0 +1,10 @@
+.frame { display: block; position: relative; }
+.image { display: block; width: 100%; height: auto; }
+.overlay { display: none; position: absolute; inset: 0; pointer-events: none; }
+.frame:is([data-drawing-state="ready"], [data-drawing-state="drawing"]) .image { opacity: 0; }
+.frame:is([data-drawing-state="ready"], [data-drawing-state="drawing"]) .overlay { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .frame .image { opacity: 1; }
+  .frame .overlay { display: none; }
+}

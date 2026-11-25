@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="650" viewBox="0 0 850 650" role="img" aria-labelledby="title desc">
+<title id="title">Upload only after Send</title>
+<desc id="desc">A selected attachment sits inside the browser. Send is the boundary between that local draft and uploading the attachment to storage. This illustrates a documented proposal.</desc>
+<style>
+svg{color-scheme:light;--ink:#292929;--edge:#737373;--muted:#5c5c5c}
+rect,path,circle{stroke-linecap:round;stroke-linejoin:round}
+text{font:500 22px Helvetica,Arial,sans-serif;fill:var(--ink)}
+.surface{fill:none;stroke:var(--edge);stroke-width:2}
+.inset{fill:none;stroke:var(--edge);stroke-width:2}
+.line{fill:none;stroke:var(--muted);stroke-width:3}
+.focus{fill:none;stroke:var(--ink);stroke-width:3}
+.pending{fill:none;stroke:var(--edge);stroke-width:2;stroke-dasharray:5 9}
+.dot{fill:var(--ink);stroke:none}
+</style>
+<text x="89" y="161">Browser</text><text x="579" y="161">Storage</text><rect x="68" y="186" width="307" height="291" rx="16" class="surface"/><rect x="566" y="186" width="216" height="291" rx="16" class="surface"/><path d="M147 243H238L283 288V414H147Z" class="focus"/><path d="M238 243V288H283" class="line"/><path d="M169 323h88" class="line"/><path d="M169 346h66" class="line"/><path d="M169 369h88" class="line"/><path d="M375 332H419" class="pending"/><path d="M524 332H565" class="pending"/><rect x="419" y="305" width="105" height="54" rx="27" class="inset"/><text x="445" y="340">Send</text><path d="M551 323L565 332L551 341" class="focus"/><path d="M622 280H691L729 319V394H622Z" class="line"/><path d="M691 280V319H729" class="line"/><path d="M640 343h59" class="line"/><path d="M640 364h41" class="line"/><path d="M417 387V406H523V387" class="line"/>
+</svg>

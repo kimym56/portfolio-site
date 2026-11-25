@@ -1,8 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useSiteTheme } from "@/components/theme-toggle";
 import type { ProjectMediaItem } from "@/lib/projects";
 import styles from "./project-detail.module.css";
 
@@ -12,18 +14,33 @@ interface ProjectImageLightboxProps {
   onClose: () => void;
 }
 
-const MotionImage = motion.create(Image);
-
-const LIGHTBOX_EASE = [0.25, 1, 0.5, 1] as const;
-
 export function ProjectImageLightbox({ image, shouldReduceMotion, onClose }: ProjectImageLightboxProps) {
+  const theme = useSiteTheme();
   const prefersReducedMotion = useReducedMotion();
   const reducedMotion = shouldReduceMotion || Boolean(prefersReducedMotion);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const lightboxCloseButtonRef = useRef<HTMLButtonElement | null>(null);
   const previouslyFocusedElementRef = useRef<HTMLElement | null>(null);
-  const enterTransition = { duration: reducedMotion ? 0 : 0.28, ease: LIGHTBOX_EASE };
-  const exitTransition = { duration: reducedMotion ? 0 : 0.18, ease: LIGHTBOX_EASE };
+  const [closing, setClosing] = useState(false);
+  const closeRequestedRef = useRef(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reducedMotionRef = useRef(reducedMotion);
+
+  useEffect(() => {
+    reducedMotionRef.current = reducedMotion;
+  }, [reducedMotion]);
+
+  const requestClose = useCallback(() => {
+    if (closeRequestedRef.current) return;
+    closeRequestedRef.current = true;
+    if (reducedMotionRef.current) {
+      onClose();
+      return;
+    }
+    setClosing(true);
+    // Finish dismissal even when the browser throttles animation frames.
+    closeTimerRef.current = setTimeout(onClose, 180);
+  }, [onClose]);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -34,7 +51,7 @@ export function ProjectImageLightbox({ image, shouldReduceMotion, onClose }: Pro
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        onClose();
+        requestClose();
         return;
       }
 
@@ -75,27 +92,27 @@ export function ProjectImageLightbox({ image, shouldReduceMotion, onClose }: Pro
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
+      if (closeTimerRef.current !== null) clearTimeout(closeTimerRef.current);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
       previouslyFocusedElementRef.current?.focus();
     };
-  }, [onClose]);
+  }, [requestClose]);
 
   return (
-    <motion.div
-      initial={{ opacity: reducedMotion ? 1 : 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: reducedMotion ? 1 : 0, transition: exitTransition }}
-      transition={enterTransition}
+    <div
+      data-closing={closing}
+      data-reduced-motion={reducedMotion}
       className={styles.lightbox}
       role="dialog"
       aria-modal="true"
       aria-label="Expanded project image"
       ref={dialogRef}
-      onClick={onClose}
+      onClick={requestClose}
     >
       <div
         className={styles.lightboxContent}
+        data-preview-visual
         onClick={(event) => event.stopPropagation()}
       >
         <button
@@ -103,28 +120,22 @@ export function ProjectImageLightbox({ image, shouldReduceMotion, onClose }: Pro
           type="button"
           className={styles.lightboxCloseButton}
           aria-label="Close image preview"
-          onClick={onClose}
+          onClick={requestClose}
         >
-          Close
+          <X aria-hidden="true" size={18} strokeWidth={1.8} />
         </button>
-        <MotionImage
-          initial={{ transform: reducedMotion ? "scale(1)" : "scale(0.95)" }}
-          animate={{ transform: "scale(1)" }}
-          exit={{ transform: reducedMotion ? "scale(1)" : "scale(0.95)", transition: exitTransition }}
-          transition={enterTransition}
-          style={{ transformOrigin: "50% 50%" }}
-          className={`${styles.lightboxImage} ${
-            image.width && image.height && image.height > image.width
-              ? styles.lightboxImagePortrait
-              : ""
-          }`}
-          src={image.src}
+        <Image
+          className={styles.lightboxImage}
+          src={theme === "light" && image.lightSrc ? image.lightSrc : image.src}
           alt={image.alt}
           width={image.width}
           height={image.height}
           sizes="90vw"
+          style={{
+            width: `min(90vw, 76rem, calc((100dvh - 2rem) * ${image.width / image.height}))`,
+          }}
         />
       </div>
-    </motion.div>
+    </div>
   );
 }

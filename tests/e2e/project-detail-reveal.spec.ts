@@ -130,3 +130,33 @@ test("initial reduced motion leaves every row static and visible", async ({ page
     await expectReadableContent(row);
   }
 });
+
+for (const width of [1440, 390]) {
+  for (const project of ["sellpath", "mimesis", "website", "dsskills"]) {
+    test(`${project} design decisions stagger once at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 600 });
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.goto(`/projects?project=${project}`);
+      const decisions = page.getByTestId("project-ux-perspective").locator("section");
+      await expect(decisions.first()).toBeAttached();
+      for (const row of await decisions.all()) {
+        await row.scrollIntoViewIfNeeded();
+        await expect(row).toHaveAttribute("data-row-visibility", "visible");
+        const title = row.locator("h3");
+        const body = row.locator("p");
+        await expect(title).toHaveCSS("animation-duration", "0.6s");
+        await expect(title).toHaveCSS("animation-delay", "0s");
+        await expect(body).toHaveCSS("animation-delay", "0.12s");
+        await expect(body).toHaveCSS("opacity", "1");
+        await expect(body).toHaveCSS("transform", /^(?:none|matrix\(1, 0, 0, 1, 0, 0\))$/);
+      }
+      await decisions.first().scrollIntoViewIfNeeded();
+      expect(await decisions.first().locator("p").evaluate(el => el.getAnimations().every(animation => animation.playState === "finished"))).toBe(true);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      for (const row of await decisions.all()) {
+        await expect(row.locator("p")).toHaveCSS("animation-name", "none");
+        await expect(row.locator("p")).toHaveCSS("opacity", "1");
+      }
+    });
+  }
+}

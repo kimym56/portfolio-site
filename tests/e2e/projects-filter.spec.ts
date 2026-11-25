@@ -59,6 +59,6 @@ test("projects page switches categories and opens an in-page detail view", async
 
   await expect(page.getByTestId("project-detail-panel")).toHaveAttribute(
     "data-once-reveal",
-    "static",
+    "animated",
   );
 });

@@ -1,0 +1,424 @@
+.note {
+  --paper-travel-duration: calc(600ms * var(--paper-motion-scale, 1));
+  --paper-contact-delay: calc(32ms * var(--paper-motion-scale, 1));
+  --paper-overlap-duration: calc(var(--paper-travel-duration) - var(--paper-contact-delay));
+  --paper-blur: .3px;
+  --paper-contrast: .96;
+  --vellum-top: rgb(252 250 246 / 45%);
+  --vellum-bottom: rgb(244 241 235 / 40%);
+  --paper-ink: #23211e;
+  --paper-muted: #4a4742;
+  --story-ink: #5c5852;
+  --paper-edge: rgb(35 33 30 / 8%);
+  --paper-shadow: rgb(20 15 10 / 18%);
+  --paper-highlight: rgb(255 255 255 / 65%);
+  --text: var(--paper-ink);
+  --text-muted: var(--paper-muted);
+  min-width: 0;
+  color: var(--paper-ink);
+}
+
+:global([data-theme="dark"]) .note {
+  --vellum-top: rgb(47 46 42 / 45%);
+  --vellum-bottom: rgb(43 42 39 / 40%);
+  --paper-ink: #e9ebe3;
+  --paper-muted: #bcc1b3;
+  --story-ink: #dcc2af;
+  --paper-edge: rgb(210 207 195 / 13%);
+  --paper-shadow: rgb(0 0 0 / 32%);
+  --paper-highlight: rgb(255 255 255 / 4%);
+}
+
+.note[data-paper-treatment="enhanced"][data-story-layout="layered"] {
+  --paper-blur: 0px;
+  --paper-contrast: 1;
+}
+
+.filters { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+/* Both papers share intrinsic row tracks: project copy, media, then UX/HCI notes.
+   Each sheet reserves the other sheet's slots so their ink never collides. */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 44px repeat(var(--paper-row-count), auto auto auto);
+  isolation: isolate;
+  position: relative;
+  padding-bottom: 1rem;
+  background: var(--bg);
+}
+
+.overview,
+.perspective,
+.overviewSurface,
+.perspectiveSurface {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-rows: subgrid;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: clamp(1.25rem, 5cqi, 3rem);
+  /* Reserve the existing border space without an outline around the vellum. */
+  border: 1px solid transparent;
+  overflow-wrap: anywhere;
+}
+
+.overviewSurface,
+.perspectiveSurface { pointer-events: none; }
+
+.overviewSurface::after,
+.perspectiveSurface::after {
+  --paper-fibers:
+    radial-gradient(ellipse 1.1px .7px at 13px 21px, rgb(96 82 62 / calc(.13 * var(--fiber-strength, 1))) 45%, transparent 75%),
+    radial-gradient(ellipse .65px 1px at 39px 45px, rgb(96 82 62 / calc(.11 * var(--fiber-strength, 1))) 40%, transparent 75%);
+}
+
+.perspectiveSurface::after {
+  --fiber-strength: var(--paper-bottom-fibers, 1);
+  background-color: var(--paper);
+  background-image: var(--paper-fibers);
+  background-size: 37px 41px, 53px 59px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 1px 2px rgb(20 15 10 / 15%), 0 10px 25px var(--paper-shadow), 0 28px 60px -20px rgb(20 15 10 / 20%);
+}
+
+.perspective {
+  z-index: 3;
+  /* Empty slots let pointer events reach the original images beneath. */
+  pointer-events: none;
+  border-color: transparent;
+}
+
+/* Raise only the ink above the vellum. Keeping its DOM and grid tracks in place
+   preserves geometry, text selection, image controls, and keyboard focus. */
+.perspective[data-ink-front="true"] { z-index: 6; }
+
+.perspectiveSurface { z-index: 1; }
+.overview {
+  z-index: 5;
+  box-shadow: inset 0 0 0 .5px var(--paper-highlight), 0 1px 2px rgb(20 15 10 / 6%), 0 5px 12px -7px var(--paper-shadow);
+}
+
+.overviewSurface::before,
+.perspectiveSurface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  filter: var(--paper-grain-filter);
+  opacity: var(--paper-grain-opacity, 0.14);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.overviewSurface::after,
+.perspectiveSurface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.overviewSurface::after {
+  z-index: -1;
+  background-image: var(--paper-fibers);
+  background-size: 37px 41px, 53px 59px;
+  opacity: var(--paper-top-fibers, .35);
+}
+
+.overviewSurface {
+  /* The final blended paper sits below the back-page ink. */
+  z-index: 2;
+  opacity: 0;
+  background-color: var(--paper);
+  background-image: linear-gradient(165deg, var(--vellum-top), var(--vellum-bottom));
+}
+
+.overviewVeil {
+  /* At first contact, the original vellum still filters the back page. */
+  z-index: 4;
+  opacity: 1;
+  background-color: transparent;
+  -webkit-backdrop-filter: blur(var(--paper-blur, .3px)) contrast(var(--paper-contrast, .96));
+  backdrop-filter: blur(var(--paper-blur, .3px)) contrast(var(--paper-contrast, .96));
+}
+
+.note[data-paper-treatment="enhanced"][data-story-layout="layered"] .overviewSurface { opacity: 1; }
+.note[data-paper-treatment="enhanced"][data-story-layout="layered"] .overviewVeil { opacity: 0; }
+
+.note[data-paper-treatment="enhanced"] .stage { background: transparent; }
+
+.liftShadow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 8px 15px rgb(20 15 10 / 10%), 0 26px 46px -9px rgb(20 15 10 / 28%);
+}
+
+.note[data-story-layout="layered"] .overview {
+  /* Leave the reserved UX/HCI slots reachable underneath. */
+  pointer-events: none;
+}
+
+/* The front sheet's label takes precedence where the two labels overlap. */
+.note[data-story-layout="layered"] .perspective > .label { opacity: 0; }
+
+.label {
+  position: absolute;
+  grid-area: auto;
+  top: 0.5rem;
+  left: 0.5rem;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--paper-muted);
+  font-size: 0.8125rem;
+  line-height: var(--rhythm-step);
+  padding-inline: 0.75rem;
+}
+
+
+.projectRow { min-width: 0; display: grid; grid-template-rows: subgrid; }
+.projectRow, .perspectiveRow { grid-column: 1; }
+
+.body {
+  grid-row: 2 / -1;
+  display: grid;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  line-height: var(--rhythm-step);
+}
+
+.perspectiveRow {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1.5rem 1rem;
+  min-width: 0;
+  color: var(--story-ink);
+  line-height: var(--rhythm-step);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+
+
+.perspectiveTitle {
+  display: block;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-bold), "Noto Serif KR", serif;
+  font-size: 1.125rem;
+  line-height: var(--rhythm-step);
+  letter-spacing: -0.01em;
+}
+
+.perspectiveText { display: block; margin: 0; min-height: 44px; white-space: pre-line; }
+
+.perspectiveSubsection {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--paper-muted);
+}
+
+.perspectiveFigure { margin: 1.5rem 0 0; }
+.perspectiveFigure button { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius-image); background: transparent; cursor: zoom-in; }
+.perspectiveFigure button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.perspectiveFigure img { display: block; width: 100%; height: auto; border-radius: var(--radius-image); background: transparent; }
+.perspectiveFigure figcaption { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--paper-muted); text-align: center; }
+
+
+.paperRail {
+  --paper-ink: var(--text);
+  --paper-muted: var(--text-muted);
+  --paper: var(--surface);
+  --paper-edge: var(--border);
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 30;
+}
+
+.paperTab {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  corner-shape: squircle;
+  background: transparent;
+  color: var(--paper-ink);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.paperTab:active .tabFace {
+  background: color-mix(in srgb, var(--paper-ink) 12%, var(--paper));
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 12%);
+}
+
+.tabFace {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--paper-edge);
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: var(--paper);
+  color: var(--paper-muted);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+.tabFace > svg {
+  grid-area: 1 / 1;
+  transform-origin: center;
+  transform: scale(1);
+  filter: blur(0px);
+}
+.tabFace > .iconSplit {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(2px);
+}
+.paperRail[data-story-layout="layered"] .iconLayer {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(2px);
+}
+.paperRail[data-story-layout="layered"] .iconSplit {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px);
+}
+
+.toggleNote {
+  position: absolute;
+  right: calc(100% + 0.75rem);
+  bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  width: max-content;
+  color: var(--paper-muted);
+  font-size: 1.25rem;
+  transform: rotate(-4deg);
+  transform-origin: bottom right;
+  pointer-events: none;
+}
+
+.paperTab:focus-visible { outline: 2px solid var(--paper-ink); outline-offset: 3px; }
+
+@media (min-width: 1000px) {
+  .stage { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+  .overview,
+  .perspective,
+  .overviewSurface,
+  .perspectiveSurface { padding: clamp(1.5rem, 2.75cqi, 3rem); }
+  .perspective, .perspectiveSurface { grid-column: 2; }
+  .note[data-story-layout="split"] .liftShadow { opacity: 1; }
+  /* Fixed widths and shared rows keep type, media, and page height unchanged.
+     Only horizontal translation changes; the top edge stays anchored. */
+  .note[data-story-layout="layered"] :is(.overview, .overviewSurface) { transform: translateX(calc(50% + 1rem)); }
+  .note[data-story-layout="layered"] :is(.perspective, .perspectiveSurface) { transform: translateX(calc(-50% - 1rem)); }
+}
+
+.note[data-story-layout="layered"] .perspectiveSurface::before,
+.note[data-story-layout="layered"] .perspectiveSurface::after { transform: translate(7px, 4px); }
+
+@media (max-width: 999px) {
+  .paperRail { display: none; }
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .paperTab:not(:focus-visible) .tabFace {
+    transition: color 150ms ease;
+  }
+  .paperTab:hover:not(:focus-visible) .tabFace {
+    color: var(--paper-ink);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the ink anchored as it moves above the vellum. Starting partially
+     visible preserves the back-page impression instead of flashing it off. */
+  .perspectiveRow[data-content-animate="true"] {
+    animation: bringContentForward 280ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+  .paperRail[data-layout-animate="true"] .tabFace > svg {
+    transition: opacity 250ms ease-in-out, filter 250ms ease-in-out, transform 250ms ease-in-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .paperRail[data-reduced-motion="false"] .paperTab:not(:focus-visible) .tabFace {
+      transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+        background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .paperRail[data-reduced-motion="false"] .paperTab:active:not(:focus-visible) .tabFace {
+      transform: scale(0.97);
+      transition-duration: 100ms;
+      transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .paperRail[data-reduced-motion="false"] .paperTab:not(:focus-visible) .iconLayer > path {
+      transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .paperRail[data-reduced-motion="false"][data-story-layout="split"]
+      .paperTab:hover:not(:active):not(:focus-visible) .iconLayer > path:first-of-type {
+      transform: translateY(-1px);
+    }
+    .paperRail[data-reduced-motion="false"][data-story-layout="split"]
+      .paperTab:hover:not(:active):not(:focus-visible) .iconLayer > path:last-of-type {
+      transform: translateY(1px);
+    }
+  }
+  .note[data-layout-animate="true"] :is(.overview, .perspective, .overviewSurface, .perspectiveSurface) {
+    transition: transform var(--paper-travel-duration) cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .note[data-layout-animate="true"] .overviewSurface {
+    transition-property: transform, opacity, backdrop-filter, -webkit-backdrop-filter;
+  }
+  /* At normal speed, the 2rem gap closes within the first two frames.
+     Scale contact delay and blending together for dev slow motion.
+     Blend throughout the remaining overlap, ending with the paper movement.
+     Separation has no delay, so interrupted transitions reverse immediately. */
+  .note[data-layout-animate="true"][data-story-layout="layered"] .overviewSurface {
+    transition-duration: var(--paper-travel-duration), var(--paper-overlap-duration), var(--paper-overlap-duration), var(--paper-overlap-duration);
+    transition-delay: 0ms, var(--paper-contact-delay), var(--paper-contact-delay), var(--paper-contact-delay);
+  }
+  .note[data-layout-animate="true"] .label,
+  .note[data-layout-animate="true"] .liftShadow {
+    transition: opacity var(--paper-travel-duration) cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .note[data-layout-animate="true"] .perspectiveSurface::before,
+  .note[data-layout-animate="true"] .perspectiveSurface::after {
+    transition: transform var(--paper-travel-duration) cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+}
+
+@keyframes bringContentForward {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+@media (forced-colors: active) {
+  .note, .paperRail { --paper-ink: CanvasText; --story-ink: CanvasText; --paper-muted: CanvasText; --paper: Canvas; --paper-edge: CanvasText; }
+  .overviewSurface::before,
+  .overviewSurface::after,
+  .liftShadow,
+  .perspectiveSurface::before,
+  .perspectiveSurface::after { display: none; }
+  .overviewSurface { background: Canvas; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .overviewVeil { display: none; }
+  .overview { box-shadow: none; }
+  .overview, .perspective { border-color: CanvasText; }
+  .note .stage { color: CanvasText; background: Canvas; }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { ProjectDetail } from "@/components/project-detail";
 import { ProjectGrid } from "@/components/project-grid";
@@ -26,8 +27,9 @@ const TOGGLE_PILL_TRANSITION = {
 
 export function ProjectFilter({ projects, labels }: ProjectFilterProps) {
   const shouldReduceMotion = useReducedMotion();
-  const [selected, setSelected] = useState<ProjectType>("work");
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const searchParams = useSearchParams();
+  const selectedProject = projects.find(project => project.id === searchParams.get("project")) ?? null;
+  const [selected, setSelected] = useState<ProjectType>(selectedProject?.type ?? "work");
   const [tabRevealState, setTabRevealState] = useState<"animated" | "static">("static");
   const [tabRevealDirection, setTabRevealDirection] = useState<"forward" | "backward">(
     "forward",
@@ -37,14 +39,21 @@ export function ProjectFilter({ projects, labels }: ProjectFilterProps) {
   );
 
   const filteredProjects = projects.filter((project) => project.type === selected);
-  const selectedProject =
-    filteredProjects.find((project) => project.id === selectedProjectId) ?? null;
   const backLabel = `Back to ${
-    (selected === "work" ? labels.work : labels.side).toLowerCase()
+    ((selectedProject?.type ?? selected) === "work" ? labels.work : labels.side).toLowerCase()
   }`;
   const togglePillTransition = shouldReduceMotion
     ? { duration: 0 }
     : TOGGLE_PILL_TRANSITION;
+
+  function updateProjectUrl(projectId: string | null) {
+    const url = new URL(window.location.href);
+    if (projectId) url.searchParams.set("project", projectId);
+    else url.searchParams.delete("project");
+    if (url.href !== window.location.href) {
+      window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    }
+  }
 
   function handleCategoryChange(next: ProjectType) {
     if (next === selected) {
@@ -53,14 +62,16 @@ export function ProjectFilter({ projects, labels }: ProjectFilterProps) {
 
     setTabRevealDirection(next === "side" ? "forward" : "backward");
     setSelected(next);
-    setSelectedProjectId(null);
+    updateProjectUrl(null);
     setDetailRevealState("static");
     setTabRevealState("animated");
   }
 
   function handleProjectSelect(project: ProjectItem) {
-    setSelectedProjectId(project.id);
+    setSelected(project.type);
     setDetailRevealState("animated");
+    updateProjectUrl(project.id);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   return (
@@ -78,8 +89,9 @@ export function ProjectFilter({ projects, labels }: ProjectFilterProps) {
           shouldReduceMotion={Boolean(shouldReduceMotion)}
           visitLabel={labels.visit}
           onBack={() => {
-            setSelectedProjectId(null);
+            setSelected(selectedProject.type);
             setDetailRevealState("static");
+            updateProjectUrl(null);
           }}
         />
       ) : (

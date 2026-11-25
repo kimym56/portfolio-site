@@ -2,14 +2,17 @@
 
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { ProjectBehindStory } from "@/components/project-behind-story";
+import { Fragment, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { DevFeaturesToggle } from "@/components/dev-features-toggle";
+import { ProjectPapers } from "@/components/project-papers";
 import { ProjectImageLightbox } from "@/components/project-image-lightbox";
+import { ProjectMediaComparison } from "@/components/project-media-comparison";
+import { useSiteTheme } from "@/components/theme-toggle";
 import { createPortal } from "react-dom";
 import type {
   ProjectItem,
   ProjectMediaItem,
+  ProjectReferenceLink,
   ProjectReferenceMedia,
 } from "@/lib/projects";
 import styles from "./project-detail.module.css";
@@ -29,6 +32,8 @@ interface DetailSectionViewModel {
   body?: ReactNode;
   reference?: string;
   implementation?: string;
+  referencePrefix?: string;
+  referenceLinks?: ProjectReferenceLink[];
 }
 
 type ProjectComparisonMedia = ProjectMediaItem | ProjectReferenceMedia;
@@ -47,6 +52,19 @@ const subscribeDesktopPaper = (listener: () => void) => {
 const getDesktopPaper = () => typeof window.matchMedia !== "function" || window.matchMedia(desktopPaperQuery).matches;
 const getServerDesktopPaper = () => true;
 
+function getProjectPeriod(project: ProjectItem): string | null {
+  for (const entry of project.details.meta) {
+    const colonIndex = entry.indexOf(":");
+    if (colonIndex === -1) continue;
+    const key = entry.slice(0, colonIndex).trim().toLowerCase();
+    if (key === "period") {
+      const value = entry.slice(colonIndex + 1).trim();
+      return value || null;
+    }
+  }
+  return null;
+}
+
 export function ProjectDetail({
   animateOnFirstOpen = false,
   project,
@@ -56,6 +74,7 @@ export function ProjectDetail({
   onBack,
 }: ProjectDetailProps) {
   const panelRef = useRef<HTMLElement | null>(null);
+  const theme = useSiteTheme();
   const completedRowRevealKeyRef = useRef<string | null>(null);
   const comparisonVisibilityRef = useRef<Record<number, number>>({});
   const [revealedRows, setRevealedRows] = useState<{
@@ -65,38 +84,34 @@ export function ProjectDetail({
   const [activeComparisonIndex, setActiveComparisonIndex] = useState<number | null>(
     null,
   );
-  const [expandedImage, setExpandedImage] = useState<ProjectStandaloneImage | null>(null);
+  const [preview, setPreview] = useState<ProjectStandaloneImage | null>(null);
   const desktopPaper = useSyncExternalStore(subscribeDesktopPaper, getDesktopPaper, getServerDesktopPaper);
   const [desktopSplitStory, setSplitStory] = useState(true);
   const splitStory = desktopPaper && desktopSplitStory;
   const [animateLayout, setAnimateLayout] = useState(false);
-  const layoutTransition = {
-    duration: animateLayout && desktopPaper && !shouldReduceMotion ? 0.6 : 0,
-    ease: [0.645, 0.045, 0.355, 1] as const,
-  };
-  const closeLightbox = useCallback(() => setExpandedImage(null), []);
+  const closeLightbox = useCallback(() => setPreview(null), []);
   const resolvedActiveComparisonIndex = shouldReduceMotion
     ? null
     : activeComparisonIndex;
   const defaultDetailSections = [
     {
-      id: "what-this-project-is",
-      title: "What This Project Is",
+      id: "project-overview",
+      title: "Purpose",
       body: <p className={styles.sectionBody}>{project.details.whatThisProjectIs}</p>,
     },
     {
-      id: "what-i-focused-on",
-      title: "What I Focused On",
+      id: "scope-contribution",
+      title: "My contribution",
       body: <p className={styles.sectionBody}>{project.details.whatIFocusedOn}</p>,
     },
     {
-      id: "considerations",
-      title: "UI/UX/HCI/Frontend Considerations",
-      body: <p className={styles.sectionBody}>{project.details.considerations}</p>,
+      id: "implementation",
+      title: "Delivered scope",
+      body: <p className={styles.sectionBody}>{project.details.implementation}</p>,
     },
     {
       id: "project-meta",
-      title: "Project Meta",
+      title: "Project facts",
       body: (
         <ul className={styles.metaList}>
           {project.details.meta.map((item) => (
@@ -112,7 +127,8 @@ export function ProjectDetail({
     project.detailSections ?? defaultDetailSections;
   const detailSectionCount = detailSections.length;
   const mediaCount = project.media?.length ?? 0;
-  const rowRevealKey = `${project.id}:${detailSectionCount}:${mediaCount}`;
+  const perspectiveCount = project.uxPerspective?.length ?? 0;
+  const rowRevealKey = `${project.id}:${detailSectionCount}:${mediaCount}:${perspectiveCount}`;
   const entryStaggerClassName = (step: 0 | 1 | 2 | 3) =>
     animateOnFirstOpen ? `page-stagger page-stagger-${step}` : "";
 
@@ -325,10 +341,42 @@ export function ProjectDetail({
     return "ariaLabel" in item ? item.ariaLabel : item.label;
   }
 
+  function renderReferenceLinks(section: DetailSectionViewModel) {
+    const links = section.referenceLinks ?? [];
+    return (
+      <>
+        <span>{section.referencePrefix ?? "Inspired by "}</span>
+        {links.map((link, index) => (
+          <Fragment key={link.url}>
+            {index > 0
+              ? index === links.length - 1
+                ? links.length === 2
+                  ? " and "
+                  : ", and "
+                : ", "
+              : null}
+            <a
+              href={link.url}
+              className={styles.referenceLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.label}
+            </a>
+          </Fragment>
+        ))}
+        <span>.</span>
+      </>
+    );
+  }
+
   function renderSectionBody(section: DetailSectionViewModel) {
     if (section.reference || section.implementation) {
       return (
         <div className={styles.sectionBlocks}>
+          {section.body ? (
+            <p className={styles.sectionBody}>{section.body}</p>
+          ) : null}
           {section.reference ? (
             <div className={styles.sectionBlock}>
               <p className={styles.sectionLabel}>Original reference</p>
@@ -387,6 +435,7 @@ export function ProjectDetail({
   }
 
   function renderMedia(item: NonNullable<ProjectItem["media"]>[number], index: number) {
+    const section = detailSections[index];
     const mediaOrientation = getMediaOrientation(item);
     const mediaAspectRatio =
       item.width && item.height ? `${item.width} / ${item.height}` : undefined;
@@ -396,6 +445,7 @@ export function ProjectDetail({
     return (
       <figure
         className={styles.mediaCard}
+        data-row-reveal-part="secondary"
         data-comparison-index={isVideoComparison ? index : undefined}
         data-media-comparison={item.referenceMedia ? "true" : undefined}
         data-media-orientation={mediaOrientation}
@@ -409,60 +459,42 @@ export function ProjectDetail({
         }
       >
         {item.referenceMedia ? (
-          <div
-            className={styles.mediaComparisonFrame}
-            style={mediaAspectRatio ? { aspectRatio: mediaAspectRatio } : undefined}
+          <ProjectMediaComparison
+            key={item.src}
+            aspectRatio={mediaAspectRatio}
+            label={item.caption}
+            originalDescription={getMediaAccessibilityLabel(item.referenceMedia, "Original preview")}
+            originalLabel={item.referenceMedia.label}
+            original={renderComparisonMedia(item.referenceMedia, {
+              preload: isActiveComparison ? "auto" : "metadata",
+            })}
           >
-            <div
-              className={styles.mediaComparisonPane}
-              data-media-role="original"
-              aria-label={getMediaAccessibilityLabel(
-                item.referenceMedia,
-                "Original preview",
-              )}
-            >
-              <div className={styles.mediaComparisonVisual}>
-                {renderComparisonMedia(item.referenceMedia, {
-                  preload: isActiveComparison ? "auto" : "metadata",
-                })}
-              </div>
-              <span className={styles.mediaComparisonLabel}>
-                {item.referenceMedia.label}
-              </span>
-            </div>
-            <div
-              className={styles.mediaComparisonPane}
-              data-media-role="mimesis"
-              aria-label="My Mimesis"
-            >
-              <div className={styles.mediaComparisonVisual}>
-                {renderComparisonMedia(item, {
-                  preload: isActiveComparison ? "auto" : "metadata",
-                })}
-              </div>
-              <span className={styles.mediaComparisonLabel}>My Mimesis</span>
-            </div>
-          </div>
+            {renderComparisonMedia(item, {
+              preload: isActiveComparison ? "auto" : "metadata",
+            })}
+          </ProjectMediaComparison>
         ) : item.type === "image" ? (
-          <button
-            type="button"
-            className={styles.mediaImageButton}
-            aria-label={`View larger image: ${item.alt}`}
-            onClick={() => setExpandedImage(item)}
-          >
-            <Image
-              className={styles.mediaImage}
-              src={item.src}
-              alt={item.alt}
-              width={item.width}
-              height={item.height}
-              sizes={
-                mediaOrientation === "portrait"
-                  ? "(max-width: 720px) 100vw, 24rem"
-                  : "(max-width: 720px) 100vw, 50vw"
-              }
-            />
-          </button>
+          <div className={styles.mediaImageFrame}>
+            <button
+              type="button"
+              className={styles.mediaImageButton}
+              aria-label={`View larger image: ${item.alt}`}
+              onClick={() => setPreview(item)}
+            >
+              <Image
+                className={styles.mediaImage}
+                src={theme === "light" && item.lightSrc ? item.lightSrc : item.src}
+                alt={item.alt}
+                width={item.width}
+                height={item.height}
+                sizes={
+                  mediaOrientation === "portrait"
+                    ? "(max-width: 720px) 100vw, 24rem"
+                    : "(max-width: 720px) 100vw, 50vw"
+                }
+              />
+            </button>
+          </div>
         ) : (
           <video
             className={styles.mediaVideo}
@@ -477,7 +509,11 @@ export function ProjectDetail({
             preload="auto"
           />
         )}
-        <figcaption className={styles.mediaCaption}>{item.caption}</figcaption>
+        <figcaption className={styles.mediaCaption}>
+          {section?.referenceLinks?.length
+            ? renderReferenceLinks(section)
+            : <span>{item.caption}</span>}
+        </figcaption>
       </figure>
     );
   }
@@ -500,9 +536,12 @@ export function ProjectDetail({
         }
         data-testid="project-detail-row"
       >
-        <div className={styles.detailCopy}>
+        <div className={styles.detailCopy} data-row-reveal-part="primary">
           <h3 className={styles.sectionTitle}>{section.title}</h3>
           {renderSectionBody(section)}
+          {!mediaItem && section.referenceLinks?.length ? (
+            <p className={styles.referenceLine}>{renderReferenceLinks(section)}</p>
+          ) : null}
         </div>
         {mediaItem ? renderMedia(mediaItem, index) : null}
       </section>
@@ -517,17 +556,20 @@ export function ProjectDetail({
     </section>
   );
 
+  const period = getProjectPeriod(project);
+
   return (
     <article
       className={styles.panel}
-      data-paper-layout={project.behindStory ? (splitStory ? "split" : "layered") : undefined}
+      data-paper-layout={project.uxPerspective ? (splitStory ? "split" : "layered") : undefined}
+      data-layout-animate={animateLayout && desktopPaper && !shouldReduceMotion ? "true" : "false"}
       data-once-reveal={animateOnFirstOpen ? "animated" : "static"}
       data-testid="project-detail-panel"
       ref={panelRef}
     >
       <header className={styles.header}>
         <div className={styles.headerTop}>
-          <motion.div layout="position" transition={layoutTransition} className={styles.headerCopy}>
+          <div className={styles.headerCopy}>
             <div
               className={[styles.headerTitleRow, entryStaggerClassName(0)]
                 .filter(Boolean)
@@ -537,38 +579,55 @@ export function ProjectDetail({
               <button
                 className={styles.backButton}
                 type="button"
+                aria-label={backLabel}
                 onClick={onBack}
               >
                 <ArrowLeft aria-hidden="true" size="1rem" strokeWidth={2} />
-                <span className="visually-hidden">{backLabel}</span>
+                <span className={styles.backLabel} aria-hidden="true">{backLabel}</span>
               </button>
               <div className={styles.titleAndLink}>
                 <h2 className={styles.title}>{project.title}</h2>
-                <a
-                  href={project.url}
-                  className={styles.visitLink}
-                  aria-label={`${visitLabel}: ${project.title}`}
-                  title={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>{new URL(project.url).hostname.replace(/^www\./, "")}</span>
-                  <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.5} />
-                </a>
+                <div className={styles.linkAndNote}>
+                  <a
+                    href={project.url}
+                    className={styles.visitLink}
+                    aria-label={`${visitLabel}: ${project.title}`}
+                    aria-describedby={project.urlNote ? `${project.id}-url-note` : undefined}
+                    title={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{project.urlLabel ?? new URL(project.url).hostname.replace(/^www\./, "")}</span>
+                    <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.5} />
+                  </a>
+                  {project.urlNote ? (
+                    <p id={`${project.id}-url-note`} className={styles.urlNote}>
+                      * {project.urlNote}
+                    </p>
+                  ) : null}
+                </div>
               </div>
             </div>
-            <p
-              className={[styles.role, entryStaggerClassName(1)].filter(Boolean).join(" ")}
-              data-testid="project-detail-header-role"
-            >
-              {project.role}
-            </p>
-          </motion.div>
+            <div className={styles.roleGroup}>
+              <p
+                className={[styles.role, entryStaggerClassName(1)].filter(Boolean).join(" ")}
+                data-testid="project-detail-header-role"
+              >
+                {project.role}
+              </p>
+              {period ? (
+                <p
+                  className={[styles.rolePeriod, entryStaggerClassName(1)].filter(Boolean).join(" ")}
+                  data-testid="project-detail-header-period"
+                >
+                  {period}
+                </p>
+              ) : null}
+            </div>
+          </div>
         </div>
 
-        <motion.section
-          layout="position"
-          transition={layoutTransition}
+        <section
           className={styles.summaryBlock}
           aria-labelledby={`${project.id}-summary`}
         >
@@ -576,18 +635,46 @@ export function ProjectDetail({
             id={`${project.id}-summary`}
             className={[styles.summary, entryStaggerClassName(2)].filter(Boolean).join(" ")}
           >
-            {project.details.summary}
+            {project.details.mobileSummary ? (
+              project.details.summary.startsWith(project.details.mobileSummary) ? (
+                <>
+                  <span className={styles.summaryLead}>{project.details.mobileSummary}</span>
+                  <span className={styles.desktopSummaryTail}>
+                    {project.details.summary.slice(project.details.mobileSummary.length)}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className={styles.desktopSummary}>{project.details.summary}</span>
+                  <span className={styles.mobileSummary}>{project.details.mobileSummary}</span>
+                </>
+              )
+            ) : project.id === "website" ? (
+              <span>{project.details.summary}</span>
+            ) : (
+              project.details.summary
+            )}
           </p>
-        </motion.section>
+          {project.id === "website" ? (
+            <div className={[styles.devFeatureNote, entryStaggerClassName(2)].filter(Boolean).join(" ")}>
+              <DevFeaturesToggle />
+              <span>Try the dev features</span>
+            </div>
+          ) : null}
+        </section>
       </header>
 
-      {project.behindStory ? (
-        <ProjectBehindStory
+      {project.uxPerspective ? (
+        <ProjectPapers
           projectTitle={project.title}
-          story={project.behindStory}
+          perspective={project.uxPerspective}
+          onImagePreview={(image) => setPreview({ type: "image", ...image })}
           split={splitStory}
           animateLayout={animateLayout && desktopPaper}
           shouldReduceMotion={shouldReduceMotion}
+          revealedPerspectiveRows={project.uxPerspective.map((_, index) =>
+            shouldReduceMotion || (revealedRows.key === rowRevealKey && !!revealedRows.visible[detailSectionCount + index]),
+          )}
           onToggleLayout={desktopPaper ? (event) => {
             setAnimateLayout(
               event.detail > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -596,21 +683,19 @@ export function ProjectDetail({
           } : undefined}
         >
           {projectRows}
-        </ProjectBehindStory>
+        </ProjectPapers>
       ) : projectContent}
 
       {typeof document !== "undefined"
         ? createPortal(
-            <AnimatePresence>
-              {expandedImage && (
-                <ProjectImageLightbox
-                  key={expandedImage.src}
-                  image={expandedImage}
-                  shouldReduceMotion={shouldReduceMotion}
-                  onClose={closeLightbox}
-                />
-              )}
-            </AnimatePresence>,
+            preview && (
+              <ProjectImageLightbox
+                key={preview.src}
+                image={preview}
+                shouldReduceMotion={shouldReduceMotion}
+                onClose={closeLightbox}
+              />
+            ),
             document.body,
           )
         : null}

@@ -1,8 +1,12 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProjectFilter } from "@/components/project-filter";
 import type { ProjectItem } from "@/lib/projects";
+
+vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(window.location.search),
+}));
 
 const projects: ProjectItem[] = [
   {
@@ -20,7 +24,7 @@ const projects: ProjectItem[] = [
       summary: "Sellpath summary",
       whatThisProjectIs: "Sellpath overview",
       whatIFocusedOn: "Sellpath focus",
-      considerations: "Sellpath considerations",
+      implementation: "Sellpath considerations",
       meta: ["Type: Work Project"],
     },
   },
@@ -39,7 +43,7 @@ const projects: ProjectItem[] = [
       summary: "Mimesis summary",
       whatThisProjectIs: "Mimesis overview",
       whatIFocusedOn: "Mimesis focus",
-      considerations: "Mimesis considerations",
+      implementation: "Mimesis considerations",
       meta: ["Type: Side Project"],
     },
   },
@@ -58,7 +62,7 @@ const projects: ProjectItem[] = [
       summary: "Website summary",
       whatThisProjectIs: "Website overview",
       whatIFocusedOn: "Website focus",
-      considerations: "Website considerations",
+      implementation: "Website considerations",
       meta: ["Type: Side Project"],
     },
   },
@@ -77,7 +81,7 @@ const projects: ProjectItem[] = [
       summary: "DSSkills summary",
       whatThisProjectIs: "DSSkills overview",
       whatIFocusedOn: "DSSkills focus",
-      considerations: "DSSkills considerations",
+      implementation: "DSSkills considerations",
       meta: ["Type: Side Project"],
     },
   },
@@ -100,6 +104,8 @@ describe("ProjectFilter", () => {
   let cookieStore = "";
 
   beforeEach(() => {
+    vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    window.history.replaceState(null, "", "/projects");
     cookieStore = "";
 
     Object.defineProperty(document, "cookie", {
@@ -115,6 +121,7 @@ describe("ProjectFilter", () => {
 
   afterEach(() => {
     cleanup();
+    vi.restoreAllMocks();
   });
 
   it("shows one work project by default and three side projects after toggling", async () => {

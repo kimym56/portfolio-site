@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="650" viewBox="0 0 850 650" role="img" aria-labelledby="title desc">
+<title id="title">Context and conversation in one activity</title>
+<desc id="desc">A desktop activity places customer context beside the conversation. A compact mobile activity keeps both views inside the same container.</desc>
+<style>
+svg{color-scheme:light;--ink:#292929;--edge:#737373;--muted:#5c5c5c}
+rect,path,circle{stroke-linecap:round;stroke-linejoin:round}
+text{font:500 22px Helvetica,Arial,sans-serif;fill:var(--ink)}
+.surface{fill:none;stroke:var(--edge);stroke-width:2}
+.inset{fill:none;stroke:var(--edge);stroke-width:2}
+.line{fill:none;stroke:var(--muted);stroke-width:3}
+.focus{fill:none;stroke:var(--ink);stroke-width:3}
+.pending{fill:none;stroke:var(--edge);stroke-width:2;stroke-dasharray:5 9}
+.dot{fill:var(--ink);stroke:none}
+</style>
+<rect x="64" y="95" width="722" height="345" rx="16" class="surface"/><path d="M64 139H786" class="line"/><circle cx="88" cy="117" r="3" class="dot"/><circle cx="105" cy="117" r="3" class="dot"/><circle cx="122" cy="117" r="3" class="dot"/><text x="101" y="186">Context</text><text x="368" y="186">Conversation</text><rect x="88" y="207" width="234" height="207" rx="16" class="inset"/><rect x="350" y="207" width="410" height="207" rx="16" class="inset"/><circle cx="122" cy="247" r="14" class="dot"/><path d="M151 240h132" class="line"/><path d="M151 257h88" class="line"/><path d="M111 284H294" class="line"/><path d="M111 310h150" class="line"/><path d="M111 332h173" class="line"/><path d="M111 354h115" class="line"/><rect x="373" y="229" width="229" height="48" rx="11" class="surface"/><path d="M390 247h171" class="line"/><path d="M390 260h126" class="line"/><rect x="495" y="294" width="242" height="48" rx="11" class="surface"/><path d="M512 313h185" class="line"/><path d="M512 326h145" class="line"/><rect x="373" y="360" width="194" height="32" rx="11" class="surface"/><circle cx="394" cy="376" r="2.5" class="dot"/><circle cx="408" cy="376" r="2.5" class="dot"/><circle cx="422" cy="376" r="2.5" class="dot"/><path d="M423 463V505H555" class="pending"/><path d="M546 497L555 505L546 513" class="line"/><rect x="581" y="462" width="172" height="153" rx="16" class="surface"/><rect x="595" y="478" width="65" height="25" rx="7" class="inset"/><rect x="674" y="478" width="65" height="25" rx="7" class="inset"/><path d="M597 524h105" class="line"/><path d="M597 545h138" class="line"/><path d="M597 566h96" class="line"/><path d="M597 587h121" class="line"/>
+</svg>

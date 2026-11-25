@@ -34,18 +34,22 @@ export default function ProjectPaperControls({ targetRef, split }: {
   split: boolean;
 }) {
   const id = useId();
-  const dark = useSiteTheme() === "dark";
+  const theme = useSiteTheme();
+  const [enhancedReadability, setEnhancedReadability] = useState(false);
+  const dark = theme === "dark";
   const [overrides, setOverrides] = useState<Partial<Values>>({});
+  const [motionScale, setMotionScale] = useState("1");
   const [exported, setExported] = useState("");
   const [status, setStatus] = useState("");
   const defaults: Values = {
-    storyInk: split ? (dark ? "#dcc2af" : "#5c5852") : (overrides.primaryInk ?? (dark ? "#e9ebe3" : "#23211e")),
+    storyInk: dark ? "#dcc2af" : "#5c5852",
     primaryInk: dark ? "#e9ebe3" : "#23211e",
     mutedInk: dark ? "#bcc1b3" : "#4a4742",
     paper: dark ? "#2b2a27" : "#f4f1ea",
     topTint: dark ? "#2f2e2a" : "#fcfaf6",
     bottomTint: dark ? "#2b2a27" : "#f4f1eb",
-    topOpacity: "0.45", bottomOpacity: "0.4", blur: "0.3", contrast: "0.96",
+    topOpacity: "0.45", bottomOpacity: "0.4",
+    blur: split || !enhancedReadability ? "0.3" : "0", contrast: split || !enhancedReadability ? "0.96" : "1",
     grain: "0.14", topFibers: "0.35", bottomFibers: "1",
   };
   const values = { ...defaults, ...overrides };
@@ -73,13 +77,17 @@ export default function ProjectPaperControls({ targetRef, split }: {
     }
     targetRef.current?.style.removeProperty("--vellum-top");
     targetRef.current?.style.removeProperty("--vellum-bottom");
+    targetRef.current?.style.removeProperty("--paper-motion-scale");
+    if (targetRef.current) delete targetRef.current.dataset.paperTreatment;
+    setEnhancedReadability(false);
+    setMotionScale("1");
     setOverrides({});
     setExported("");
     setStatus("Defaults restored.");
   }
 
   async function copy() {
-    const json = JSON.stringify({ theme: dark ? "dark" : "light", layout: split ? "split" : "layered", values }, null, 2);
+    const json = JSON.stringify({ theme: dark ? "dark" : "light", layout: split ? "split" : "layered", paperStyle: enhancedReadability ? "enhanced" : "mosu", values }, null, 2);
     setExported(json);
     try {
       await navigator.clipboard.writeText(json);
@@ -91,9 +99,36 @@ export default function ProjectPaperControls({ targetRef, split }: {
 
   return createPortal(
     <details className={styles.panel} data-dev-feature data-testid="project-paper-controls">
-      <summary>Paper controls<span>{Object.keys(overrides).length ? "Custom" : "Defaults"}</span></summary>
+      <summary>Paper controls<span>{Object.keys(overrides).length || motionScale !== "1" ? "Custom" : enhancedReadability ? "Enhanced" : "Defaults"}</span></summary>
       <div className={styles.body}>
-        <p>Live, temporary changes. Reveal Behind story and overlap the sheets to compare.</p>
+        <p>Live, temporary changes. Overlap the overview and design decision sheets to compare.</p>
+        <label className={styles.toggle}>
+          <input type="checkbox" checked={enhancedReadability} onChange={event => {
+            const checked = event.currentTarget.checked;
+            if (targetRef.current) {
+              if (checked) targetRef.current.dataset.paperTreatment = "enhanced";
+              else delete targetRef.current.dataset.paperTreatment;
+            }
+            setEnhancedReadability(checked);
+            setExported("");
+            setStatus("");
+          }} />
+          Enhanced stacked readability
+        </label>
+        <p>Reduce the vellum effects gradually as the sheets stack. Off uses the original MOSU paper values.</p>
+        <div className={styles.field}>
+          <label htmlFor={`${id}-speed`}>Animation speed</label>
+          <select id={`${id}-speed`} value={motionScale} onChange={event => {
+            const scale = event.currentTarget.value;
+            targetRef.current?.style.setProperty("--paper-motion-scale", scale);
+            setMotionScale(scale);
+          }}>
+            <option value="1">Normal · 0.6 seconds</option>
+            <option value="5">Slow · 3 seconds</option>
+            <option value="10">Very slow · 6 seconds</option>
+          </select>
+        </div>
+        <p>Choose a speed, then click the paper button to stack or separate. Reduced-motion settings still apply.</p>
         {fields.map(field => (
           <div className={styles.field} key={field.key}>
             <div className={styles.fieldHeader}>

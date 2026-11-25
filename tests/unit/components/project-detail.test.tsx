@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProjectDetail } from "@/components/project-detail";
+import { ProjectImageLightbox } from "@/components/project-image-lightbox";
 import type { ProjectItem } from "@/lib/projects";
 
 vi.mock("next/image", () => ({
@@ -65,7 +66,9 @@ const projectWithMedia: ProjectItem = {
   role: "Frontend Engineer",
   description: "Frontend work for a sales product.",
   type: "work",
-  url: "https://www.sellpath.ai",
+  url: "https://worksine.com/",
+  urlLabel: "sellpath.ai",
+  urlNote: "Now Worksine; service and UI changed after I left.",
   stack: [{ label: "Next.js", category: "frontend", proficiency: "strong" }],
   media: [
     {
@@ -95,18 +98,15 @@ const projectWithMedia: ProjectItem = {
     summary: "Sellpath summary",
     whatThisProjectIs: "Sellpath overview",
     whatIFocusedOn: "Sellpath focus",
-    considerations: "Sellpath considerations",
+    implementation: "Sellpath considerations",
     meta: ["Type: Work Project"],
   },
 };
 
-const behindStoryFixture = {
-  titles: { constraint: "The challenge", decision: "The approach", reflection: "The takeaway" },
-  teaser: "How customer context fits inside a live conversation.",
-  constraint: "Dense customer information needs a clear reading order.",
-  decision: "Keep the supporting explanation beside the relevant media.",
-  reflection: "The interaction should make the reasoning easier to read.",
-};
+const uxPerspectiveFixture = [
+  { title: "Attention", body: "Dense customer information needs a clear reading order." },
+  { title: "Feedback", body: "Keep the supporting explanation beside the relevant media." },
+];
 
 describe("ProjectDetail", () => {
 it.each(["left", "right", "none"] as const)(
@@ -114,21 +114,21 @@ it.each(["left", "right", "none"] as const)(
   (side) => {
     const project: ProjectItem = {
       ...projectWithMedia,
-      behindStory: behindStoryFixture,
+      uxPerspective: uxPerspectiveFixture,
       media: side === "none" ? undefined : projectWithMedia.media,
       mediaStartSide: side === "none" ? undefined : side,
     };
     render(<ProjectDetail project={project} backLabel="Back"
       visitLabel="Visit" onBack={vi.fn()} shouldReduceMotion />);
-    const note = screen.getByTestId("project-behind-story");
+    const note = screen.getByTestId("project-papers");
     const rows = screen.getAllByTestId("project-detail-row");
-    const overview = within(note).getByTestId("project-story-overview");
+    const overview = within(note).getByTestId("project-overview");
     for (const row of rows) expect(overview).toContainElement(row);
     expect(note.closest("figure")).toBeNull();
     expect(note.parentElement).toContainElement(screen.getByText("Sellpath overview"));
-    expect(screen.getAllByTestId("project-behind-story")).toHaveLength(1);
-    expect(note).toHaveAttribute("data-revealed", "false");
-    expect(within(note).getByRole("button", { name: "Reveal Behind story from mosaic" })).toBeInTheDocument();
+    expect(screen.getAllByTestId("project-papers")).toHaveLength(1);
+    expect(within(note).getByRole("region", { name: "Design decisions · Sellpath" })).toBeVisible();
+    expect(within(note).queryByRole("button", { name: /story/i })).not.toBeInTheDocument();
     const viewToggle = screen.getByRole("button", { name: "Switch to layered view" });
     expect(viewToggle.closest("header")).toBeNull();
     expect(viewToggle).toHaveAttribute("aria-controls", overview.parentElement!.id);
@@ -139,17 +139,17 @@ it.each(["left", "right", "none"] as const)(
     expect(viewToggle).toHaveAttribute("aria-pressed", "true");
     expect(note).toHaveAttribute("data-reduced-motion", "true");
     if (side !== "none") {
-      expect(within(note).getByTestId("project-story-overview")).toContainElement(
+      expect(within(note).getByTestId("project-overview")).toContainElement(
         screen.getByAltText("Sellpath dashboard screenshot"),
       );
     }
   },
 );
 
-it("omits the story invitation when no story is authored", () => {
+it("uses a single project view when no design decisions perspective is authored", () => {
   render(<ProjectDetail project={projectWithMedia} backLabel="Back"
     visitLabel="Visit" onBack={vi.fn()} />);
-  expect(screen.queryByTestId("project-behind-story")).not.toBeInTheDocument();
+  expect(screen.queryByTestId("project-papers")).not.toBeInTheDocument();
 });
 
   beforeEach(() => {
@@ -160,6 +160,7 @@ it("omits the story invitation when no story is authored", () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
@@ -183,11 +184,11 @@ it("omits the story invitation when no story is authored", () => {
     expect(mediaRows).toHaveLength(4);
     expect(mediaRows[0]).toHaveAttribute("data-media-side", "right");
     expect(mediaRows[1]).toHaveAttribute("data-media-side", "left");
-    expect(within(mediaRows[0]).getByText("What This Project Is")).toBeInTheDocument();
+    expect(within(mediaRows[0]).getByText("Purpose")).toBeInTheDocument();
     expect(
       within(mediaRows[0]).getByAltText("Sellpath dashboard screenshot"),
     ).toBeInTheDocument();
-    expect(within(mediaRows[1]).getByText("What I Focused On")).toBeInTheDocument();
+    expect(within(mediaRows[1]).getByText("My contribution")).toBeInTheDocument();
     expect(
       within(mediaRows[1]).getByLabelText("Mimesis interaction preview"),
     ).toBeInTheDocument();
@@ -220,12 +221,47 @@ it("omits the story invitation when no story is authored", () => {
     const projectLink = screen.getByRole("link", { name: "Visit project: Sellpath" });
     expect(headerTitleRow).toContainElement(projectLink);
     expect(projectLink).toHaveTextContent("sellpath.ai");
+    expect(projectLink).toHaveAttribute("href", "https://worksine.com/");
+    expect(projectLink).toHaveAccessibleDescription("* Now Worksine; service and UI changed after I left.");
+    expect(within(headerTitleRow).getByText(`* ${projectWithMedia.urlNote!}`)).toBeVisible();
     expect(screen.queryByText("Visit project")).not.toBeInTheDocument();
     expect(within(headerTitleRow).getByRole("heading", { name: "Sellpath" })).toBeInTheDocument();
     expect(within(headerTitleRow).queryByText("Frontend Engineer")).not.toBeInTheDocument();
     expect(screen.getByTestId("project-detail-header-role")).toHaveTextContent(
       "Frontend Engineer",
     );
+    expect(screen.queryByTestId("project-detail-header-period")).not.toBeInTheDocument();
+  });
+
+  it("renders period beside role in the header without the context string", () => {
+    const projectWithMeta: ProjectItem = {
+      ...projectWithMedia,
+      details: {
+        ...projectWithMedia.details,
+        meta: [
+          "Context: Team product · U.S. sales market",
+          "Role: Frontend Engineer",
+          "Period: Feb 2024–Jan 2026",
+        ],
+      },
+    };
+    const { container } = render(
+      <ProjectDetail
+        project={projectWithMeta}
+        backLabel="Back to work projects"
+        visitLabel="Visit project"
+        onBack={vi.fn()}
+      />,
+    );
+
+    const header = container.querySelector("header")!;
+    const roleEl = within(header).getByTestId("project-detail-header-role");
+    const periodEl = within(header).getByTestId("project-detail-header-period");
+
+    expect(roleEl).toHaveTextContent("Frontend Engineer");
+    expect(periodEl).toHaveTextContent("Feb 2024–Jan 2026");
+    expect(roleEl.parentElement).toBe(periodEl.parentElement);
+    expect(within(header).queryByText(/Team product/i)).not.toBeInTheDocument();
   });
 
   it("reveals detail rows as they scroll into view", async () => {
@@ -250,6 +286,20 @@ it("omits the story invitation when no story is authored", () => {
       expect(mediaRows[0]).toHaveAttribute("data-row-visibility", "hidden");
       expect(mediaRows[1]).toHaveAttribute("data-row-visibility", "visible");
     });
+  });
+
+  it("reveals design decisions independently from overview rows", () => {
+    render(<ProjectDetail project={{ ...projectWithMedia, uxPerspective: uxPerspectiveFixture }} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
+    const decisions = screen.getByTestId("project-ux-perspective").querySelectorAll("section");
+    const overview = screen.getAllByTestId("project-detail-row")[0];
+    expect(decisions[0]).toHaveAttribute("data-row-visibility", "hidden");
+    expect(decisions[1]).toHaveAttribute("data-row-visibility", "hidden");
+    act(() => mockIntersectionObservers[0].trigger(decisions[0], 0.01));
+    expect(decisions[0]).toHaveAttribute("data-row-visibility", "visible");
+    expect(decisions[1]).toHaveAttribute("data-row-visibility", "hidden");
+    expect(overview).toHaveAttribute("data-row-visibility", "hidden");
+    act(() => mockIntersectionObservers[0].trigger(decisions[0], 0));
+    expect(decisions[0]).toHaveAttribute("data-row-visibility", "visible");
   });
 
   it("reveals tall rows at their first small intersection", async () => {
@@ -329,7 +379,7 @@ it("omits the story invitation when no story is authored", () => {
   it("keeps keyboard-revealed rows visible after blur and later observer delivery", async () => {
     render(<ProjectDetail project={projectWithMedia} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
     const row = screen.getAllByTestId("project-detail-row")[0];
-    const button = within(row).getByRole("button");
+    const button = within(row).getByRole("button", { name: /View larger image:/ });
     fireEvent.focusIn(button);
     await waitFor(() => expect(row).toHaveAttribute("data-row-visibility", "visible"));
     expect(row).toHaveAttribute("data-row-focus-revealed", "true");
@@ -505,22 +555,57 @@ it("omits the story invitation when no story is authored", () => {
     }
   });
 
-  it("keeps focus and scroll locked until the lightbox exit finishes", async () => {
+  it("keeps focus and scroll locked until dismissal finishes without extending it on repeated requests", async () => {
     const user = userEvent.setup();
     render(<ProjectDetail project={projectWithMedia} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
     const trigger = screen.getByRole("button", { name: "View larger image: Sellpath dashboard screenshot" });
     await user.click(trigger);
     const close = screen.getByRole("button", { name: "Close image preview" });
-    await waitFor(() => expect(screen.getByRole("dialog")).toHaveStyle({ opacity: "1" }));
+    vi.useFakeTimers();
     fireEvent.click(close);
-    expect(screen.getByRole("dialog", { name: "Expanded project image" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Expanded project image" })).toHaveAttribute("data-closing", "true");
     expect(document.body.style.overflow).toBe("hidden");
     expect(close).toHaveFocus();
     expect(fireEvent.keyDown(window, { key: "Tab" })).toBe(false);
     expect(close).toHaveFocus();
-    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    act(() => vi.advanceTimersByTime(100));
+    fireEvent.click(close);
+    fireEvent.keyDown(window, { key: "Escape" });
+    act(() => vi.advanceTimersByTime(79));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(1));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
     expect(document.body.style.overflow).not.toBe("hidden");
+  });
+
+  it("cancels pending dismissal when the lightbox is externally unmounted", () => {
+    vi.useFakeTimers();
+    const onClose = vi.fn();
+    const { unmount } = render(<ProjectImageLightbox
+      image={{ type: "image", src: "/preview.png", alt: "Project preview", caption: "Preview", width: 800, height: 600 }}
+      shouldReduceMotion={false} onClose={onClose}
+    />);
+    fireEvent.click(screen.getByRole("button", { name: "Close image preview" }));
+    unmount();
+    act(() => vi.advanceTimersByTime(180));
+    expect(onClose).not.toHaveBeenCalled();
+    expect(document.body.style.overflow).not.toBe("hidden");
+  });
+
+  it("preserves modal focus and scroll locking when reduced motion changes while open", () => {
+    const onClose = vi.fn();
+    const props = {
+      image: { type: "image" as const, src: "/preview.png", alt: "Project preview", caption: "Preview", width: 800, height: 600 },
+      onClose,
+    };
+    const { rerender } = render(<ProjectImageLightbox {...props} shouldReduceMotion={false} />);
+    const close = screen.getByRole("button", { name: "Close image preview" });
+    rerender(<ProjectImageLightbox {...props} shouldReduceMotion />);
+    expect(close).toHaveFocus();
+    expect(document.body.style.overflow).toBe("hidden");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledExactlyOnceWith();
   });
 
   it("renders custom project detail sections with a left-starting media rhythm", async () => {
@@ -585,6 +670,7 @@ it("omits the story invitation when no story is authored", () => {
             {
               id: "page-curl",
               title: "iOS Page Curl Effect",
+              body: "I built four browser interaction studies from original references.",
               reference: "Page Curl inspiration from the iOS reference.",
               implementation:
                 "My Mimesis implementation rebuilds the drag interaction in R3F.",
@@ -641,6 +727,7 @@ it("omits the story invitation when no story is authored", () => {
     expect(
       screen.getByRole("heading", { name: "Black & White Circle" }),
     ).toBeInTheDocument();
+    expect(screen.getByText("I built four browser interaction studies from original references.")).toBeVisible();
     expect(screen.getAllByText("Original reference")).toHaveLength(3);
     expect(screen.getAllByText("My Mimesis implementation")).toHaveLength(3);
     expect(
@@ -710,7 +797,7 @@ it("omits the story invitation when no story is authored", () => {
     expect(
       screen.queryByRole("link", { name: /Open My Mimesis/i }),
     ).not.toBeInTheDocument();
-    expect(screen.queryByText("What This Project Is")).not.toBeInTheDocument();
+    expect(screen.queryByText("Purpose")).not.toBeInTheDocument();
   });
 
   it("renders image comparisons once inside the same passive visual wrappers", () => {
@@ -732,5 +819,99 @@ it("omits the story invitation when no story is authored", () => {
       expect(pane).not.toHaveAttribute("tabindex");
     }
     expect(container.querySelectorAll("video")).toHaveLength(0);
+  });
+
+  it("renders reference links as the image caption instead of repeating the image description", () => {
+    const project: ProjectItem = {
+      ...projectWithMedia,
+      media: projectWithMedia.media?.slice(0, 1),
+      detailSections: [
+        {
+          id: "home",
+          title: "Home & Interactive Intro",
+          body: "Interactive copy runs inside the intro sentence.",
+          referenceLinks: [
+            { label: "Rauno Freiberg", url: "https://x.com/raunofreiberg/status/1826969932099104959" },
+            { label: "Bendd", url: "https://www.bendd.me/" },
+            { label: "James Chugh", url: "https://www.jameschugh.com/journey" },
+          ],
+        },
+      ],
+    };
+
+    render(<ProjectDetail project={project} backLabel="Back" visitLabel="Visit" onBack={vi.fn()} />);
+
+    expect(screen.queryByText("Original reference")).not.toBeInTheDocument();
+
+    const firstLink = screen.getByRole("link", { name: "Rauno Freiberg" });
+    expect(firstLink).toHaveAttribute(
+      "href",
+      "https://x.com/raunofreiberg/status/1826969932099104959",
+    );
+    expect(firstLink.closest("figcaption")?.textContent).toBe(
+      "Inspired by Rauno Freiberg, Bendd, and James Chugh.",
+    );
+    expect(screen.queryByText("Sales dashboard")).not.toBeInTheDocument();
+  });
+
+  it("renders an icon-only dev toggle with a note below the Website summary", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    document.documentElement.dataset.devFeatures = "hidden";
+    const storage = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => storage.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        storage.set(key, value);
+      },
+    });
+    const user = userEvent.setup();
+
+    const { rerender } = render(
+      <ProjectDetail
+        project={{
+          ...projectWithMedia,
+          id: "website",
+          title: "Website",
+          uxPerspective: uxPerspectiveFixture,
+        }}
+        backLabel="Back"
+        visitLabel="Visit"
+        onBack={vi.fn()}
+      />,
+    );
+
+    const summary = screen.getByText("Sellpath summary");
+    const summaryParagraph = summary.closest("p")!;
+    const buttons = screen.getAllByRole("button", { name: "Toggle dev features" });
+    expect(buttons).toHaveLength(1);
+    const button = buttons[0];
+    const invitation = summaryParagraph.nextElementSibling;
+    expect(invitation).toContainElement(button);
+    expect(button.textContent).toBe("");
+    expect(button.nextElementSibling).toHaveTextContent("Try the dev features");
+    expect(button).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(button);
+    expect(button).toHaveAttribute("aria-pressed", "true");
+    expect(document.documentElement.dataset.devFeatures).toBe("visible");
+    expect(window.localStorage.getItem("site_dev_features")).toBe("visible");
+
+    await user.click(button);
+    expect(button).toHaveAttribute("aria-pressed", "false");
+    expect(document.documentElement.dataset.devFeatures).toBe("hidden");
+    expect(window.localStorage.getItem("site_dev_features")).toBe("hidden");
+
+    rerender(
+      <ProjectDetail
+        project={projectWithMedia}
+        backLabel="Back"
+        visitLabel="Visit"
+        onBack={vi.fn()}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Toggle dev features" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Try the dev features")).not.toBeInTheDocument();
+    delete document.documentElement.dataset.devFeatures;
+    vi.unstubAllEnvs();
   });
 });

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="650" viewBox="0 0 850 650" role="img" aria-labelledby="title desc" style="--sheet:#2b2a27;--ink:#e9ebe3;--ink2:#c5c7bd;--ink3:#96998f;--fill:#34332f;--fill2:#41403b;--f:Helvetica,Arial,sans-serif">
+  <title id="title">Reading cadence, gated word flights, and true-scale companion crossfades</title>
+  <desc id="desc">Schematic showing word opacity sweeps at 200 words per minute, WAAPI completion gating for curved chip arcs into the stack tray, and true-scale photo crossfades.</desc>
+  <style>
+    text{font-family:var(--f);fill:var(--ink)}
+    .lbl{font-size:12px;fill:var(--ink2);letter-spacing:1px;text-transform:uppercase}
+    .cap{font-size:13px;fill:var(--ink);font-weight:500}
+    .sub{font-size:12px;fill:var(--ink2)}
+    .frame{fill:var(--sheet);stroke:var(--ink);stroke-width:1.3}
+    .frameDash{fill:none;stroke:var(--ink3);stroke-width:1.1;stroke-dasharray:5 3}
+    .well{fill:var(--fill);stroke:var(--ink2);stroke-width:1}
+    .pillRead{fill:var(--ink)}
+    .pillMid{fill:var(--ink);opacity:0.55}
+    .pillUnread{fill:none;stroke:var(--ink3);stroke-width:1;opacity:0.45}
+    .arc{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:6 4}
+    .cl{fill:none;stroke:var(--ink3);stroke-width:.9;stroke-dasharray:10 3 2 3}
+    .line{fill:none;stroke:var(--ink2);stroke-width:1.2}
+    .dot{fill:var(--ink)}
+  </style>
+  <defs>
+    <marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0.5 L6,3.5 L0,6.5 z" fill="var(--ink)"/>
+    </marker>
+  </defs>
+
+  <rect width="850" height="650" fill="var(--sheet)"/>
+
+  <text x="52" y="46" class="lbl">01 / READING PACE · 200 WPM (300MS / WORD)</text>
+  <rect x="52" y="64" width="746" height="162" rx="4" class="frame"/>
+
+  <rect x="78" y="102" width="72" height="22" rx="4" class="pillRead"/>
+  <rect x="160" y="102" width="58" height="22" rx="4" class="pillRead"/>
+  <rect x="228" y="102" width="84" height="22" rx="4" class="pillRead"/>
+  <rect x="322" y="102" width="96" height="22" rx="4" class="pillMid"/>
+  <line x1="322" y1="130" x2="418" y2="130" stroke="var(--ink)" stroke-width="1.8"/>
+  <rect x="428" y="102" width="76" height="22" rx="4" class="pillUnread"/>
+  <rect x="514" y="102" width="88" height="22" rx="4" class="pillUnread"/>
+  <rect x="612" y="102" width="74" height="22" rx="4" class="pillUnread"/>
+  <rect x="696" y="102" width="76" height="22" rx="4" class="pillUnread"/>
+
+  <text x="190" y="160" class="cap" text-anchor="middle">100% read</text>
+  <text x="370" y="160" class="cap" text-anchor="middle">15% → 100% (420ms)</text>
+  <text x="605" y="160" class="sub" text-anchor="middle">15% awaiting turn</text>
+
+  <line x1="78" y1="194" x2="772" y2="194" class="line"/>
+  <circle cx="490" cy="194" r="5" class="dot"/>
+  <text x="490" y="214" class="cap" text-anchor="middle">200 WPM (~43s)</text>
+  <line x1="600" y1="184" x2="600" y2="204" class="cl"/>
+  <text x="610" y="214" class="sub">238 WPM avg</text>
+
+  <text x="52" y="268" class="lbl">02 / WORD-TO-STACK FLIGHT ARC</text>
+  <rect x="52" y="286" width="444" height="310" rx="4" class="frame"/>
+
+  <rect x="84" y="324" width="110" height="28" rx="4" class="well"/>
+  <line x1="84" y1="358" x2="194" y2="358" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="139" y="343" class="cap" text-anchor="middle">underlined term</text>
+
+  <circle cx="139" cy="368" r="4" class="dot"/>
+  <text x="152" y="372" class="sub">WAAPI finished()</text>
+
+  <path d="M139 374 Q295 384 316 496" class="arc" marker-end="url(#ar)"/>
+  <circle cx="256" cy="410" r="14" class="frame"/>
+  <text x="278" y="408" class="sub">720ms curve</text>
+  <text x="278" y="424" class="sub">surface fades mid-flight</text>
+
+  <rect x="74" y="502" width="400" height="72" rx="4" class="frameDash"/>
+  <rect x="88" y="520" width="56" height="24" rx="12" class="pillUnread"/>
+  <rect x="152" y="520" width="60" height="24" rx="12" class="pillUnread"/>
+  <text x="148" y="562" class="sub" text-anchor="middle">prior chips dim 24%</text>
+
+  <rect x="284" y="520" width="64" height="24" rx="12" class="well"/>
+  <text x="316" y="536" class="sub" text-anchor="middle">lands</text>
+  <rect x="356" y="520" width="50" height="24" rx="12" class="pillRead"/>
+  <rect x="412" y="520" width="50" height="24" rx="12" class="pillRead"/>
+  <text x="408" y="562" class="cap" text-anchor="middle">+ AI workflow</text>
+
+  <text x="524" y="268" class="lbl">03 / COMPANION PHOTO FRAME</text>
+  <rect x="524" y="286" width="274" height="310" rx="4" class="frame"/>
+
+  <rect x="556" y="324" width="210" height="176" rx="4" class="frameDash"/>
+  <text x="661" y="344" class="sub" text-anchor="middle">× 1.035× zoom + 6px blur</text>
+
+  <rect x="580" y="362" width="162" height="120" rx="3" class="well"/>
+  <rect x="592" y="374" width="138" height="96" rx="2" class="frameDash"/>
+  <text x="661" y="420" class="cap" text-anchor="middle">1:1 true scale</text>
+  <text x="661" y="438" class="sub" text-anchor="middle">edge-feather fade</text>
+
+  <text x="661" y="544" class="cap" text-anchor="middle">✓ Comfortable crossfade</text>
+  <text x="661" y="564" class="sub" text-anchor="middle">120ms reduced motion</text>
+
+  <text x="425" y="628" class="lbl" text-anchor="middle">200 WPM READING PACE · SKILL TAG FLIGHTS · 1:1 PHOTO CROSSFADE</text>
+</svg>

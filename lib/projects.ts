@@ -1,19 +1,28 @@
 import type { AboutTechStackItem, ProjectType } from "@/types/site";
 
-export interface ProjectBehindStoryContent {
-  titles: Record<"constraint" | "decision" | "reflection", string>;
-  teaser: string;
-  constraint: string;
-  decision: string;
-  reflection: string;
+export interface ProjectPerspectiveContent {
+  title: string;
+  body: string;
+  devFeature?: string;
+  image?: Pick<ProjectImageMedia, "src" | "lightSrc" | "alt" | "caption" | "width" | "height">;
+}
+
+export interface ProjectPerspectiveSection extends ProjectPerspectiveContent {
+  subsections?: ProjectPerspectiveContent[];
 }
 
 export interface ProjectDetailContent {
   summary: string;
+  mobileSummary?: string;
   whatThisProjectIs: string;
   whatIFocusedOn: string;
-  considerations: string;
+  implementation: string;
   meta: string[];
+}
+
+export interface ProjectReferenceLink {
+  label: string;
+  url: string;
 }
 
 export interface ProjectDetailSection {
@@ -22,6 +31,8 @@ export interface ProjectDetailSection {
   body?: string;
   reference?: string;
   implementation?: string;
+  referencePrefix?: string;
+  referenceLinks?: ProjectReferenceLink[];
 }
 
 interface ProjectReferenceImageMedia {
@@ -49,6 +60,7 @@ export type ProjectReferenceMedia =
 interface ProjectImageMedia {
   type: "image";
   src: string;
+  lightSrc?: string;
   alt: string;
   label?: string;
   caption: string;
@@ -76,11 +88,13 @@ export interface ProjectItem {
   description: string;
   type: ProjectType;
   url: string;
+  urlLabel?: string;
+  urlNote?: string;
   stack: AboutTechStackItem[];
   media?: ProjectMediaItem[];
   mediaStartSide?: "left" | "right";
   detailSections?: ProjectDetailSection[];
-  behindStory?: ProjectBehindStoryContent;
+  uxPerspective?: ProjectPerspectiveSection[];
   details: ProjectDetailContent;
 }
 
@@ -88,22 +102,103 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "sellpath",
     title: "Sellpath",
-    behindStory: {
-      titles: {
-        constraint: "Context during a live conversation",
-        decision: "Keeping the workflow together",
-        reflection: "Designing for attention",
+    uxPerspective: [
+      {
+        title: "Understanding the day at a glance",
+        body:
+          "Salespeople opening the dashboard need to see where they stand and what needs attention. We grouped performance, pipeline health, and daily activity into clear modules so users can take in a lot of information at a glance.",
+        image: {
+          src: "/images/projects/sellpath-dashboard-drawing-dark.svg",
+          lightSrc: "/images/projects/sellpath-dashboard-drawing.svg",
+          alt: "Sellpath dashboard desktop plan showing modular cards, the navigation shell, and measured regions",
+          caption: "Desktop plan · modular cards within a shared dashboard layout.",
+          width: 850,
+          height: 600,
+        },
       },
-      teaser: "Making room for customer context while a conversation is still happening.",
-      constraint: "The Activity Modal brings customer context into an active sales conversation. Analytics, chat, calls, transcription, and reply suggestions share the same working environment, so the interface has to make dense information readable while updates continue to arrive.",
-      decision: "My frontend work focused on the Activity Modal and related workflow surfaces, including engagement and sentiment visualization, chat, and real-time communication. Responsive structure and state updates were part of the same problem: keeping useful context available during the conversation.",
-      reflection: "The central design tension is attention. Customer information has to be easy to consult without competing with the live exchange. That is the connection between the layout work and the WebSocket, WebRTC, and speech-to-text behavior described in this project.",
-    },
+      {
+        title: "Keeping customer context beside the call",
+        body:
+          "The Activity Modal keeps customer records and call context beside the conversation. I built resizable desktop panels and labeled Details and Chat views on mobile, so salespeople could consult context within the same activity. Earlier call-detail sketches explored separate areas for plan progress, Caddy assistance, and transcription. The drawing abstracts the shared layout principle: give each stream a place while keeping the call in view.",
+        // Lark export: voice-and-calls/call-detail-ux-sketch/Untitled.md.
+        image: {
+          src: "/images/projects/sellpath-context-layout-dark.svg",
+          lightSrc: "/images/projects/sellpath-context-layout.svg",
+          alt: "Activity layout diagram keeping customer details beside the conversation on desktop, with both views available inside one mobile activity",
+          caption: "Context and conversation · one activity across screen sizes.",
+          width: 850,
+          height: 650,
+        },
+      },
+      {
+        title: "Making short waits understandable",
+        body:
+          "A connected call, an arriving transcript, and a generated suggestion have different readiness states. I kept pending feedback beside the relevant message and made suggested replies editable before sending. My July 31 notes compared SSE status updates with a WebRTC data connection when live transcription required that connection anyway. My frontend work included SSE integration and the later call UI/WebRTC migration; the drawing shows the separate streams the interface has to communicate.",
+        // Lark export: voice-and-calls/call-status-meeting/Jul 31 Meeting Notes.md.
+        // Related implementation references in the source README: 5adb934a6, ae82773cf.
+        image: {
+          src: "/images/projects/sellpath-readiness-states-dark.svg",
+          lightSrc: "/images/projects/sellpath-readiness-states.svg",
+          alt: "Three independent status tracks: a connected call, an arriving transcript, and a pending suggestion",
+          caption: "Call, transcript, suggestion · each has its own readiness.",
+          width: 850,
+          height: 650,
+        },
+      },
+      {
+        title: "Choosing when an attachment leaves the browser",
+        body:
+          "A selected file may never be sent. Uploading immediately can leave unused files in storage; sending base64 with the message, as the implementation did at the time, requires backend processing. I proposed holding the attachment locally until Send, then uploading it and passing its path with the message. That keeps abandoned drafts local, though it adds upload time when the user hits Send.",
+        // Lark export: task-workflows/file-upload-in-chat/File Upload in Chat.md.
+        image: {
+          src: "/images/projects/sellpath-attachment-boundary-dark.svg",
+          lightSrc: "/images/projects/sellpath-attachment-boundary.svg",
+          alt: "An attachment stays inside the browser until Send, then crosses the upload boundary into storage",
+          caption: "Hold locally, upload on Send · April 2024 proposal.",
+          width: 850,
+          height: 650,
+        },
+      },
+    ],
+    detailSections: [
+      {
+        id: "dashboard",
+        title: "Dashboard",
+        body:
+          "The dashboard is the salesperson’s starting point for the day. It brings performance, a morning overview, pipeline health, and recent activity into one workspace, helping users orient themselves and decide where to focus before opening a specific customer activity.",
+      },
+      {
+        id: "activity-modal",
+        title: "Activity Modal",
+        body:
+          "The Activity Modal is a workspace for a customer interaction. It combines CRM details and call context with summaries, engagement and sentiment information, and the conversation itself, giving salespeople a place to prepare, follow the call, and review what happened.",
+      },
+      {
+        id: "chat-ui",
+        title: "Chat UI",
+        body:
+          "The chat UI brings call transcription, messages, and AI reply suggestions into a single conversation view. Speaker labels and timestamps identify each exchange, while Highlights and Voice Notes provide additional ways to revisit useful information. Suggested replies stay close to the message they support.",
+      },
+      {
+        id: "dashboard-iteration",
+        title: "An earlier dashboard iteration",
+        body:
+          "My June 2024 redesign board organized task and app counts above weekly summaries and activity charts, with quick links and follow-up items in a side rail. It captures an earlier product stage centered on tasks and AI apps, while the sales dashboard above shows the later sales workflow. My contribution included the dashboard redesign and related frontend implementation, alongside the team’s evolving product direction.",
+      },
+      {
+        id: "project-meta",
+        title: "Project facts",
+        body:
+          "Team product · U.S. sales market. Frontend Engineer, Feb 2024–Jan 2026. Scope: dashboard and task interfaces, Activity Modal, chat, and live-call UI. Evidence: delivered interface screenshots and dated design artifacts, with proposals labeled in their sections. Sellpath is now Worksine, and the linked service has changed since I left.",
+      },
+    ],
     role: "Frontend Engineer",
     description:
-      "Contributed frontend work for an AI agent-based CRM and sales platform serving the U.S. market.",
+      "An AI agent-based CRM and sales platform for U.S. sales teams. I built interfaces for customer context and live communication.",
     type: "work",
-    url: "https://www.sellpath.ai",
+    url: "https://worksine.com/",
+    urlLabel: "sellpath.ai",
+    urlNote: "Now Worksine; service and UI changed after I left.",
     stack: [
       { label: "Next.js", category: "frontend", proficiency: "strong" },
       { label: "React", category: "frontend", proficiency: "strong" },
@@ -116,61 +211,77 @@ export const PROJECTS: ProjectItem[] = [
       {
         type: "image",
         src: "/images/projects/sellpath_main.png",
+        lightSrc: "/images/projects/sellpath_main_light.png",
         alt: "Sellpath sales dashboard screenshot",
         caption: "Sales dashboard",
-        width: 1641,
-        height: 865,
+        width: 1918,
+        height: 931,
       },
       {
         type: "image",
         src: "/images/projects/sellpath_detail1.png",
-        alt: "Sellpath Activity Modal customer analytics screenshot",
-        caption: "Activity Modal analytics",
-        width: 1161,
-        height: 846,
+        lightSrc: "/images/projects/sellpath_detail1_light.png",
+        alt: "Sellpath Activity Modal customer summary and conversation screenshot",
+        caption: "Activity Modal summary and conversation",
+        width: 1655,
+        height: 871,
       },
       {
         type: "image",
         src: "/images/projects/sellpath_detail2.png",
+        lightSrc: "/images/projects/sellpath_detail2_light.png",
         alt: "Sellpath Activity Modal chat UI screenshot",
         caption: "Chat UI",
-        width: 495,
-        height: 846,
+        width: 497,
+        height: 802,
+      },
+      {
+        // Lark export: dashboards/dashboard-redesign/Dashboard redesign.md.
+        // Related frontend redesign commit: 5b712de31.
+        type: "image",
+        src: "/images/projects/sellpath-dashboard-redesign.png",
+        alt: "YongMin’s June 2024 dashboard redesign board with task and app metrics, weekly summaries, activity charts, and a quick-link side rail",
+        caption: "Original dashboard redesign board · June 2024 · earlier task-and-app product stage",
+        width: 1636,
+        height: 930,
       },
     ],
     details: {
       summary:
-        "Built production-facing frontend surfaces for a sales platform that brings CRM context, real-time communication, and AI-assisted workflows into one working environment.",
+        "Helping salespeople keep customer context in view during a call. As a Frontend Engineer at Sellpath (Feb 2024–Jan 2026), I built dashboard, chat, and live-call interfaces with the product team, connecting CRM information, transcription, and AI assistance in the Activity Modal.",
+      mobileSummary: "Helping salespeople keep customer context in view during a call.",
       whatThisProjectIs:
-        "Sellpath is an AI agent-based CRM and sales platform for U.S. sales teams. The product combines sales dashboards, CRM-integrated tables, and an Activity Modal that helps teams understand customer context while they communicate.",
+        "Sellpath brings customer records, sales activity, and communication into one workspace for U.S. sales teams. The Activity Modal places engagement and sentiment information alongside the conversation it supports.",
       whatIFocusedOn:
-        "Focused on the Activity Modal and related sales workflow surfaces, including customer context summaries, engagement and sentiment visualization, chat UI, real-time calls, transcription, and AI agent-powered reply suggestions.",
-      considerations:
-        "The core frontend challenge was making dense sales context readable during live communication. I worked around responsive modal structure, real-time state updates, WebSocket and WebRTC behavior, and OpenAI API-based speech-to-text flows while keeping the experience fast enough for active sales work.",
+        "As a frontend engineer, I worked on the Activity Modal and related sales surfaces: customer summaries, analytics, chat, calls, transcription, and AI reply suggestions. The main interface constraint was fitting this information around an ongoing conversation at different screen sizes.",
+      implementation:
+        "My contribution included responsive modal layouts and frontend state for live communication, connecting WebSocket updates, WebRTC calls, and OpenAI API-based transcription across the dashboard, analytics, and chat views.",
       meta: [
-        "Type: Work Project",
+        "Context: Team product · U.S. sales market",
         "Role: Frontend Engineer",
-        "Stack: Next.js, React, TypeScript, OpenAI API, WebSocket, WebRTC",
+        "Period: Feb 2024–Jan 2026",
+        "Scope: Activity Modal and related sales interfaces",
       ],
     },
   },
   {
     id: "mimesis",
     title: "Mimesis",
-    behindStory: {
-      titles: {
-        constraint: "Translating motion into the browser",
-        decision: "Choosing the right tools",
-        reflection: "Working with the platform",
+    uxPerspective: [
+      {
+        title: "Making the page respond to a dragged corner",
+        body:
+          "A page curl needs to show both what is moving and what sits underneath it. I rebuilt the corner-peel interaction in R3F, connecting draggable corners to page deformation and a reverse-side reveal. A preset animation could mimic the shape, but tying the curl directly to pointer input makes the page itself feel tangible. The paired recordings compare the motion against the original reference, and the live demo lets visitors try the drag gesture directly.",
       },
-      teaser: "Recreating a reference means deciding what its behavior should become on the web.",
-      constraint: "The references span page curls, expressive typography, and audio-driven particles. Each has its own interaction and rendering requirements, so translating their visual character into the browser involves more than reproducing a single animation timeline.",
-      decision: "I used R3F for the page-curl and wiper studies, browser audio analysis for the particle study, and Framer Motion for staggered text. The implementations also introduce ways to explore the behavior, including draggable corners and editable text with click-driven previews.",
-      reflection: "These studies connect visual fidelity with the capabilities of the platform. The audio example makes that relationship concrete: its particles respond to analyzed browser output rather than directly extracted YouTube audio. The reference guides the result, while browser behavior shapes the implementation.",
-    },
+      {
+        title: "Giving the typography reveal a spatial setting",
+        body:
+          "In the wiper reference, the motion reads clearly because the lettering changes as the blade passes over it. I recreated that relationship in R3F and placed it inside a 3D Tesla model viewed from the driver’s seat. While a flat HTML/CSS version would need less setup, framing the reveal through a windshield gives the wiper motion a familiar physical context while keeping the focus on the type.",
+      },
+    ],
     role: "Design Engineer",
     description:
-      "A creative coding project that recreates interactive UIs and extends them through web technologies.",
+      "Four browser interaction studies exploring page gestures, 3D typography, audio-driven particles, and editable text animation.",
     type: "side",
     url: "https://ymkim-mimesis.vercel.app",
     stack: [
@@ -254,69 +365,73 @@ export const PROJECTS: ProjectItem[] = [
       {
         id: "ios-page-curl-effect",
         title: "iOS Page Curl Effect",
+        body:
+          "I built Mimesis as four browser interaction studies, adapting reference work through page geometry, a 3D scene, audio analysis, and text animation. The delivered experiments and paired recordings show my implementations alongside the originals. The first study explores how a page responds to a dragged corner.",
         reference:
-          "Reference inspiration from the Page Curl effect used in iBooks and Apple Maps, with Minsang Choi's Metal shader work as the visual benchmark.",
+          "Reference: the Page Curl interaction in iBooks and Apple Maps, with Minsang Choi’s Metal shader study as the visual benchmark.",
         implementation:
-          "My Mimesis implementation rebuilds the corner-peel interaction in R3F from a SwiftUI reference, with draggable page corners and a reverse-side reveal.",
+          "My Mimesis implementation uses R3F for draggable corners, page deformation, and a reverse-side reveal, translating the SwiftUI reference into a browser experiment.",
       },
       {
         id: "wiper-typography",
         title: "Wiper Typography",
         reference:
-          "Reference inspiration from Jongmin Kim's FFF typography experiment, where a wiper reveals and transforms type in real time.",
+          "Reference: Jongmin Kim’s FFF typography experiment, where a wiper reveals and transforms type as it moves.",
         implementation:
-          "My Mimesis implementation recreates the interaction in R3F by combining the original HTML/CSS behavior with a Tesla 3D model and a driver-view wiper scene.",
+          "My Mimesis implementation adapts the HTML/CSS reference to R3F, placing the wiper and type in a Tesla 3D model viewed from the driver’s seat.",
       },
       {
         id: "black-white-circle",
         title: "Black & White Circle",
         reference:
-          "Reference inspiration from SABUM's Yin and Yang Dynamics project, which connects sound to black-and-white particle motion.",
+          "Reference inspiration: SABUM’s Yin and Yang Dynamics, which connects sound with black-and-white particle motion.",
         implementation:
-          "My Mimesis implementation analyzes the browser's audio output instead of extracting YouTube audio directly, then drives the particle motion in real time.",
+          "My Mimesis implementation drives particle motion from browser audio analysis rather than direct YouTube audio extraction. The experiment depends on the audio the browser makes available; the recording shows one captured response.",
       },
       {
         id: "staggered-text",
         title: "Staggered Text",
         reference:
-          "Reference inspiration from Rauno Freiberg's staggered text interaction with a soft 3D feel.",
+          "Reference: Rauno Freiberg’s staggered text interaction, with sequential movement and a soft 3D appearance.",
         implementation:
-          "My Mimesis implementation recreates the motion with Framer Motion, supporting user text input and click-driven previews that make the staggered motion easier to test and tune.",
+          "My Mimesis implementation uses Framer Motion with editable text and click-triggered previews. Visitors can repeat the transition with different words to inspect timing and readability; the recording shows one example.",
       },
     ],
     details: {
       summary:
-        "A study of interaction fidelity, 3D rendering, audio-driven motion, and expressive text animation on the web.",
+        "Rebuilding interactive references to study how gestures, scenes, sound, and timing translate to the web. Each experiment pairs the original with my browser implementation.",
       whatThisProjectIs:
-        "Mimesis is a side project focused on recreating interactive UI and creative digital works, then extending them through React, R3F, Three.js, Framer Motion, and browser APIs.",
+        "Mimesis is a collection of four browser experiments for exploring interaction design through code. The reference work establishes a behavior to study; each implementation adapts it to web tools and adds a way to explore the effect.",
       whatIFocusedOn:
-        "Focused on four interaction studies: an iOS-style Page Curl effect rebuilt in R3F, Wiper Typography with a Tesla 3D model, Black & White Circle with browser audio analysis, and Staggered Text with click-driven Framer Motion previews.",
-      considerations:
-        "Each recreation needed a balance between the reference interaction and what the browser can reliably support. The work involved drag behavior, 3D scene composition, real-time audio analysis without direct YouTube extraction, motion timing, and keeping demos responsive enough to feel immediate.",
+        "I built the Page Curl, Wiper Typography, Black & White Circle, and Staggered Text experiments. My work covers draggable page geometry, a driver-view 3D scene, browser audio analysis, and editable, click-triggered text previews.",
+      implementation:
+        "The project brings together four browser experiments with side-by-side recordings against the originals. R3F and Three.js handle the page geometry and 3D scene, browser audio analysis drives the particle motion, and Framer Motion sequences the staggered text.",
       meta: [
-        "Type: Side Project",
+        "Context: Independent interaction studies",
         "Role: Design Engineer",
-        "Stack: Next.js, React, TypeScript, Vite, R3F, Three.js, Framer Motion",
+        "Status: Browser experiments",
+        "Evidence: Four paired reference and implementation recordings",
       ],
     },
   },
   {
     id: "dsskills",
     title: "DSSkills",
-    behindStory: {
-      titles: {
-        constraint: "Making generated UI inspectable",
-        decision: "From selection to preview",
-        reflection: "Generation needs evaluation",
+    uxPerspective: [
+      {
+        title: "Making generated output inspectable",
+        body:
+          "A skill description can explain its rules, but it doesn’t show how a generated component will actually look or behave. I connected component and skill selection to OpenAI API generation and paired the code output with a live preview. Showing only the code would have been simpler, but putting the rendered component beside the source makes it much easier to judge the result before using it.",
       },
-      teaser: "A generated component needs a workflow that makes the result easy to inspect.",
-      constraint: "The playground combines a component choice, agent-skill selection, and generated output. Users need enough context to choose the skills they want and enough visibility afterward to judge whether the generated component is useful for their design-system work.",
-      decision: "I connected skill descriptions and GitHub star counts with the selection flow, then paired generation with an instant preview, visible code, and persistent history. The workflow keeps selection, inspection, comparison, and reuse within the same environment.",
-      reflection: "The important connection is between generation and evaluation. A preview exposes the interface, code exposes the output, and history supports comparison. Together, those surfaces make the generated result something users can inspect and apply, rather than an answer they have to accept without context.",
-    },
+      {
+        title: "Keeping earlier generations available for comparison",
+        body:
+          "Trying out different skills produces variations worth comparing. I used PostgreSQL with Prisma to save generation history so earlier runs stay available beyond the current preview. Keeping results only in memory would have avoided database work, but saving past attempts makes it easy to revisit and compare how different skills shape the same component.",
+      },
+    ],
     role: "Fullstack Engineer",
     description:
-      "A playground for applying trending agent skills to design system components and previewing the generated output.",
+      "A playground where developers apply agent skills to UI components, inspect the generated preview and code, and revisit earlier attempts.",
     type: "side",
     url: "https://ymkim-dsskills.vercel.app",
     stack: [
@@ -356,39 +471,221 @@ export const PROJECTS: ProjectItem[] = [
     ],
     details: {
       summary:
-        "A design-system generation sandbox where users choose a component, apply UI-focused agent skills, preview the result, and copy the generated code.",
+        "A component-generation playground that connects choosing agent skills with inspecting the result. I built the flow from skill selection to preview, code output, and saved history.",
       whatThisProjectIs:
-        "DSSkills explores how agent skills can support design system work. It fetches skill descriptions and GitHub star counts, then lets users choose both the target component and the skills to apply before generation.",
+        "DSSkills lets developers explore how UI-focused agent skills affect generated design system components. Users choose a component and the guidance to apply, then inspect the resulting interface and code before reusing it.",
       whatIFocusedOn:
-        "Focused on the component-generation flow: skill selection, OpenAI API-powered output generation, instant preview, history review, and code output that can be reused directly.",
-      considerations:
-        "The product needed to make AI generation inspectable rather than opaque. I emphasized skill context before selection, instant preview after generation, persistent history for comparison, and code visibility so users can evaluate and apply results without leaving the workflow.",
+        "I built the application across the frontend and persistence layer: skill descriptions and GitHub star counts, selection, OpenAI API generation, instant preview, reusable code output, and history. The central constraint is that generated output still needs inspection before it belongs in someone’s project.",
+      implementation:
+        "Built with Next.js, the playground combines component generation, an instant preview, and copy-ready code output, with PostgreSQL and Prisma storing past runs for comparison.",
       meta: [
-        "Type: Side Project",
+        "Context: Independent component-generation playground",
         "Role: Fullstack Engineer",
-        "Stack: Next.js, React, TypeScript, OpenAI API, PostgreSQL, Prisma, Tailwind CSS",
+        "Status: Web playground",
+        "Scope: Selection, generation, preview, code, and history",
       ],
     },
   },
   {
     id: "website",
     title: "Website",
-    behindStory: {
-      titles: {
-        constraint: "Room to scan, room to explore",
-        decision: "Motion that supports reading",
-        reflection: "Letting the story evolve",
+    uxPerspective: [
+      {
+        title: "Keeping the intro calm until you interact",
+        body:
+          "In early versions, all four interactive words were colored from the start and opened floating cards that covered neighboring lines. It made the paragraph look noisy before you even read it. I toned down the default state and kept every hover, click, and drag interaction inside the bounds of the word itself so the surrounding text never shifts. I also shortened the first title change from 5 seconds to 2 seconds so visitors notice it before moving on. For the portrait, loading 173 full-frame WebP images took 9.2 MB, so I switched to rendering one base image and swapping only the 181×221 eye region from four sprite sheets (2.07 MB).",
+        devFeature:
+          "Dev tool · Shows a 2s/5s role timer above the greeting and a face-tracking overlay for the 12 gaze sectors and active eye patch.",
+        image: {
+          src: "/images/projects/website-home-interaction-drawing-dark.svg",
+          lightSrc: "/images/projects/website-home-interaction-drawing.svg",
+          alt: "Diagram comparing floating popovers with inline word interactions, the 2-second first title change, and 181 by 221 eye-patch sprite sheets",
+          caption:
+            "Home details · inline word interactions, a 2s first title flip, and eye-patch sprite sheets.",
+          width: 850,
+          height: 650,
+        },
       },
-      teaser: "The portfolio itself is a study in how much motion a clear story needs.",
-      constraint: "The site brings together an introduction, experience, project filtering, and detailed case studies. It needs to support quick scanning while leaving room for closer reading, with navigation and transitions that keep the relationship between those views clear.",
-      decision: "I focused on information hierarchy, compact project cards, editorial detail layouts, and reusable content structures. Motion supports orientation between views, while separating project copy from UI components makes the portfolio easier to update as the work changes.",
-      reflection: "The same balance appears throughout the site: enough detail to communicate the work, with a clear path through it. Keeping content and interaction concerns separate supports that balance, because the story can evolve without requiring a new interaction for every edit.",
-    },
-    role: "Frontend Engineer",
+      {
+        title: "Pacing the story around reading speed",
+        body:
+          "On About Me, words fade in at 200 words per minute (300ms per word, slightly slower than the 238 WPM adult average from Marc Brysbaert’s study), and clicking anywhere pauses the story. When the text reaches an underlined skill, that phrase finishes fading in before a matching tag arcs down into the stack below, so the animation follows your reading instead of jumping ahead of it. For the photos beside the story, I initially tried a blur-and-zoom effect, but it felt tiring on the eyes; a simple crossfade at 1:1 scale turned out to be much more comfortable to watch.",
+        devFeature:
+          "Dev tool · Adds a control on About Me to preview photo transitions at normal (1×) or quarter (0.25×) speed.",
+        image: {
+          src: "/images/projects/website-about-reading-drawing-dark.svg",
+          lightSrc: "/images/projects/website-about-reading-drawing.svg",
+          alt: "Diagram showing 200 WPM word fade, skill tags flying into the stack after each term is read, and 1:1 photo crossfades",
+          caption:
+            "About Me pacing · 200 WPM word fade, skill tags that drop in as you read, and 1:1 photo crossfades.",
+          width: 850,
+          height: 650,
+        },
+      },
+      {
+        title: "Lining up two sheets without text colliding",
+        body:
+          "I wanted each project page to separate what I built from why I built it that way, inspired by translucent vellum overlays. On desktop, both sheets share a CSS subgrid so each overview section and its matching design note line up row by row. When you stack the sheets together, each block lands in reserved vertical space instead of colliding with text on the other layer. I also softened the 600ms slide curve and waited 250ms after the paper settles before bringing the back-sheet text forward, so the shift feels unhurried and stays easy to read.",
+        devFeature:
+          "Dev tool · Opens a Paper controls panel on Projects to adjust transition speed, stacked readability, and paper texture sliders.",
+        image: {
+          src: "/images/projects/website-paper-architecture-drawing-dark.svg",
+          lightSrc: "/images/projects/website-paper-architecture-drawing.svg",
+          alt: "Plan of the Projects layout showing two sheets sharing desktop CSS subgrid rows and the bottom-right stacking toggle",
+          caption:
+            "Two-sheet layout · shared subgrid rows keep the overview and design-decision sheets aligned when split or stacked.",
+          width: 850,
+          height: 645,
+        },
+      },
+      {
+        title: "Keeping navigation steady and theme switches smooth",
+        body:
+          "When you switch themes, an 800ms View Transition sends the sun setting on the left while the moon rises on the right, expanding the circular reveal fast enough that the screen corners never clip. I also paid attention to small layout shifts in the header: nav links reserve their bold width in a hidden layer so hovering doesn’t nudge neighboring items, the header ignores scroll movements under 8px so it doesn’t flicker on trackpads, and entrance animations run only on your first visit per session so clicking between pages stays immediate.",
+        devFeature:
+          "Dev tool · Adds a theme-transition tuner in the header (duration, easing, and playback speed) along with the 12-column grid overlay.",
+        image: {
+          src: "/images/projects/website-theme-orbit-drawing-dark.svg",
+          lightSrc: "/images/projects/website-theme-orbit-drawing.svg",
+          alt: "Diagram showing the 800ms sun-and-moon theme transition, fixed-width navigation links, 8px scroll threshold, and first-visit page animations",
+          caption:
+            "Header & theme details · 800ms sun-and-moon transition, fixed-width nav links, and first-visit page animations.",
+          width: 850,
+          height: 650,
+        },
+      },
+    ],
+    detailSections: [
+      {
+        id: "home",
+        title: "Home",
+        body:
+          "The home page introduces who I am in a single screen: a rotating role title, a portrait that follows your cursor, and a short intro where highlighted words (UX and HCI, design, frontend development, and interaction) respond when you hover, click, or drag them.",
+        referenceLinks: [
+          {
+            label: "Rauno Freiberg’s 3D letter roll",
+            url: "https://x.com/raunofreiberg/status/1826969932099104959",
+          },
+          {
+            label: "Bendd’s interactive intro text",
+            url: "https://www.bendd.me/",
+          },
+          {
+            label: "James Chugh’s journey page",
+            url: "https://www.jameschugh.com/journey",
+          },
+        ],
+      },
+      {
+        id: "about-me",
+        title: "About Me",
+        body:
+          "About Me traces my path from studying Computer Science and HCI at Yonsei University to building Matey in San Francisco, working at Sellpath, and focusing on design engineering today. As you read, photos from each chapter fade in and the skills mentioned in the text drop into the stack below.",
+        referenceLinks: [
+          {
+            label: "Motion’s word reveal",
+            url: "https://motion.dev/examples/react-text-scroll-word-reveal",
+          },
+          {
+            label: "Marc Brysbaert’s 2019 reading-speed study",
+            url: "https://doi.org/10.1016/j.jml.2019.104047",
+          },
+        ],
+      },
+      {
+        id: "projects-papers",
+        title: "Projects",
+        body:
+          "Each project is presented on two translucent paper sheets lined up row by row: an overview with product visuals on the left, and the design decisions and diagrams behind it on the right. On desktop, a toggle in the bottom-right corner lets you spread the sheets side by side or stack them together.",
+        referenceLinks: [
+          {
+            label: "MOSU Seoul’s paper menu",
+            url: "https://mosuseoul.com/",
+          },
+          {
+            label: "Emil Kowalski’s comparison wipe",
+            url: "https://animations.dev/",
+          },
+          {
+            label: "Apple’s dimensional drawings",
+            url: "https://developer.apple.com/accessories/dimensional-drawings/",
+          },
+        ],
+      },
+      {
+        id: "shell-and-theme",
+        title: "Navigation & Theme",
+        body:
+          "Across every page, the header brings together a handwritten signature logo, navigation links, a mobile menu, and a theme toggle. Switching between light and dark mode sends the sun and moon arcing across the bottom of the screen, and entrance animations play only on your first visit so moving between pages feels quick.",
+        referenceLinks: [
+          {
+            label: "Rauno Freiberg’s Novelty",
+            url: "https://rauno.me/craft/novelty",
+          },
+          {
+            label: "Paco Coursey’s site",
+            url: "https://paco.me/",
+          },
+          {
+            label: "Linear’s mobile navigation",
+            url: "https://linear.app/",
+          },
+        ],
+      },
+      {
+        id: "project-meta",
+        title: "Project facts",
+        body:
+          "Personal portfolio · Role: Design Engineer · Status: Live site. Stack: Next.js, TypeScript, React, Framer Motion, Web Animations API, View Transitions API, and CSS Subgrid.",
+      },
+    ],
+    media: [
+      {
+        type: "image",
+        src: "/images/projects/website_home.png",
+        lightSrc: "/images/projects/website_home_light.png",
+        alt: "Home page with rotating role title, interactive intro sentence, and cursor-tracking portrait",
+        caption:
+          "Home · rotating role title, interactive intro text, and cursor-tracking portrait.",
+        width: 1440,
+        height: 860,
+      },
+      {
+        type: "image",
+        src: "/images/projects/website_about.png",
+        lightSrc: "/images/projects/website_about_light.png",
+        alt: "About Me story showing collected skill tags and AI workflow tools",
+        caption:
+          "About Me · paced story that collects skills and AI tools as you read.",
+        width: 1440,
+        height: 860,
+      },
+      {
+        type: "image",
+        src: "/images/projects/website_projects.png",
+        lightSrc: "/images/projects/website_projects_light.png",
+        alt: "Projects page showing side-by-side overview and design-decision sheets",
+        caption:
+          "Projects · side-by-side overview and design-decision sheets with the stacking toggle.",
+        width: 1440,
+        height: 860,
+      },
+      {
+        type: "image",
+        src: "/images/projects/website_theme.png",
+        lightSrc: "/images/projects/website_theme_light.png",
+        alt: "Portfolio header with handwritten logo, navigation links, theme toggle, and footer",
+        caption:
+          "Header & theme · handwritten logo, navigation, theme toggle, and footer link.",
+        width: 1440,
+        height: 860,
+      },
+    ],
+    role: "Design Engineer",
     description:
-      "A personal portfolio site focused on clear hierarchy, restrained motion, and project storytelling.",
+      "My personal portfolio, built around single-screen interactions, a paced About Me story, and layered project notes.",
     type: "side",
-    url: "https://ymkim-portfolio.vercel.app",
+    url: "https://ymkim.vercel.app",
     stack: [
       { label: "Next.js", category: "frontend", proficiency: "strong" },
       { label: "TypeScript", category: "frontend", proficiency: "strong" },
@@ -398,17 +695,18 @@ export const PROJECTS: ProjectItem[] = [
     ],
     details: {
       summary:
-        "A focused portfolio site for presenting experience, technical range, and selected projects through direct navigation and polished transitions.",
+        "When I started building this portfolio, one of my main goals was to make it interactive without relying on scrolling, which is how most portfolios work. Aside from the project pages, the site fits on a single screen across most desktop resolutions.",
       whatThisProjectIs:
-        "Website is the portfolio product itself. It organizes a concise home introduction, about copy, project filtering, editorial project detail views, and contact information into a small English-only site.",
+        "When I started building this portfolio, one of my main goals was to make it interactive without relying on scrolling, which is how most portfolios work. Aside from the project pages, the site fits on a single screen across most desktop resolutions.",
       whatIFocusedOn:
-        "Focused on information hierarchy, page transitions, scroll-driven home hero rotation, card density, project filtering, and reusable content structures that make future portfolio updates straightforward.",
-      considerations:
-        "The site prioritizes fast scanning and low-friction navigation. I tuned motion to support orientation rather than decoration, kept project cards compact, and separated project copy from UI components so content changes can happen without touching interaction logic.",
+        "I focused on keeping interactive details subtle until you engage with them, timing animations around natural reading speed, and making sure hover and layout changes never cause the page to jump.",
+      implementation:
+        "Built with Next.js, TypeScript, React, CSS Modules, CSS Subgrid, Framer Motion, the Web Animations API, and the View Transitions API.",
       meta: [
-        "Type: Side Project",
-        "Role: Frontend Engineer",
-        "Stack: Next.js, TypeScript, React, Framer Motion, CSS Modules",
+        "Context: Personal portfolio",
+        "Role: Design Engineer",
+        "Status: Live site",
+        "Scope: Design, motion, and frontend implementation",
       ],
     },
   },
