@@ -1,7 +1,7 @@
 "use client";
 
 import { Grid3x3 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import {
   GRID_OVERLAY_STORAGE_KEY,
   normalizeGridOverlayState,
@@ -18,19 +18,27 @@ function getCurrentGridOverlayState(): GridOverlayState {
   return normalizeGridOverlayState(document.documentElement.dataset.gridOverlay);
 }
 
-export function GridOverlayToggle() {
-  const [isVisible, setIsVisible] = useState(false);
+function subscribeGridOverlay(listener: () => void) {
+  const observer = new MutationObserver(listener);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-grid-overlay"],
+  });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    setIsVisible(getCurrentGridOverlayState() === "visible");
-  }, []);
+export function GridOverlayToggle() {
+  const isVisible = useSyncExternalStore(
+    subscribeGridOverlay,
+    () => getCurrentGridOverlayState() === "visible",
+    () => false,
+  );
 
   const handleToggle = () => {
     const nextState: GridOverlayState =
       getCurrentGridOverlayState() === "visible" ? "hidden" : "visible";
 
     applyGridOverlayState(nextState);
-    setIsVisible(nextState === "visible");
   };
 
   return (

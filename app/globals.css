@@ -2,9 +2,11 @@
   --bg: #fbfbfa;
   --surface: #ffffff;
   --surface-soft: #efefec;
+  --paper: #f4f1ea;
   --text: #1b1b1a;
   --text-muted: #52514d;
   --border: #d9d8d2;
+  --radius-image: 0.25rem;
   --radius-md: 0.875rem;
   --radius-lg: 1.125rem;
   --radius-full: 999rem;
@@ -35,6 +37,7 @@
   --bg: #151514;
   --surface: #1d1d1b;
   --surface-soft: #242422;
+  --paper: #2b2a27;
   --text: #f2f2ef;
   --text-muted: #c5c4bf;
   --border: #35342f;
@@ -68,12 +71,55 @@ html {
   max-width: 100%;
   overflow-x: hidden;
   scrollbar-gutter: stable;
+  background: var(--bg);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(root),
+::view-transition-group(theme-sun),
+::view-transition-group(theme-moon) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(theme-sun),
+::view-transition-new(theme-sun),
+::view-transition-old(theme-moon),
+::view-transition-new(theme-moon) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(theme-sun),
+::view-transition-group(theme-moon) {
+  z-index: 1;
+}
+
+html[data-theme="dark"]::view-transition-old(root),
+html[data-theme="light"]::view-transition-new(root) {
+  z-index: 1;
+  mask-image: radial-gradient(circle closest-side, #000 calc(100% - 36px), transparent 100%);
+  mask-repeat: no-repeat;
+}
+
+html[data-theme="dark"]::view-transition-new(root),
+html[data-theme="light"]::view-transition-old(root) {
+  z-index: 0;
 }
 
 body {
   min-height: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-regular), "Noto Sans KR", sans-serif;
@@ -473,6 +519,12 @@ html[data-dev-features="hidden"] .grid-overlay {
 
 .contact-link:hover {
   color: var(--text-muted);
+}
+
+@media (any-pointer: coarse) {
+  .contact-link {
+    min-height: var(--control-size);
+  }
 }
 
 .contact-icon {

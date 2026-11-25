@@ -21,7 +21,9 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const response = NextResponse.rewrite(new URL(rewriteDestination, request.nextUrl));
+  const rewriteUrl = request.nextUrl.clone();
+  rewriteUrl.pathname = rewriteDestination;
+  const response = NextResponse.rewrite(rewriteUrl);
   response.cookies.set(COOKIE_PENDING_TRANSITION, "", {
     maxAge: 0,
     path: "/",

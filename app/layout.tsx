@@ -54,7 +54,7 @@ const rootUiInitScript = `
 
     try {
       const stored = window.localStorage.getItem("${DEV_FEATURES_STORAGE_KEY}");
-      document.documentElement.dataset.devFeatures = ${process.env.NODE_ENV === "development"} && stored !== "hidden" ? "visible" : "hidden";
+      document.documentElement.dataset.devFeatures = stored === "visible" || (${process.env.NODE_ENV === "development"} && stored !== "hidden") ? "visible" : "hidden";
     } catch {
       document.documentElement.dataset.devFeatures = "${process.env.NODE_ENV === "development" ? "visible" : "hidden"}";
     }
@@ -96,7 +96,7 @@ export default async function RootLayout({
             showGridOverlayToggle={showGridOverlayToggle}
           />
           {children}
-          <SiteFooter rightsLabel={SITE_COPY.footer.rights} />
+          <SiteFooter />
         </div>
       </body>
     </html>

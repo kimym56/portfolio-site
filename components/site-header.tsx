@@ -5,8 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { GridOverlayToggle } from "@/components/grid-overlay-toggle";
 import { CharacterDebugToggle } from "@/components/character-debug-toggle";
-import { DevFeaturesToggle } from "@/components/dev-features-toggle";
+import { DevFeaturesToggle, useDevFeaturesEnabled } from "@/components/dev-features-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { DEFAULT_THEME_MOTION } from "@/lib/theme-transition";
+import { SignatureLogo } from "@/components/signature-logo";
 import {
   buildCookieAssignment,
   COOKIE_PENDING_TRANSITION,
@@ -34,9 +36,20 @@ const PENDING_TRANSITION_MAX_AGE = 90;
 
 function MenuIcon() {
   return (
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-      <rect className={styles.menuBarFirst} x="1" y="7.5" width="14" height="1" rx="0.5" />
-      <rect className={styles.menuBarSecond} x="1" y="7.5" width="14" height="1" rx="0.5" />
+    <svg
+      className={styles.menuIcon}
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+    >
+      <g className={styles.menuBarFirstWrap}>
+        <rect className={styles.menuBarFirst} x="1" y="7.5" width="14" height="1" rx="0.5" />
+      </g>
+      <g className={styles.menuBarSecondWrap}>
+        <rect className={styles.menuBarSecond} x="1" y="7.5" width="14" height="1" rx="0.5" />
+      </g>
     </svg>
   );
 }
@@ -46,17 +59,79 @@ export function SiteHeader({
   showGridOverlayToggle,
 }: SiteHeaderProps) {
   const pathname = usePathname();
+  const devFeaturesEnabled = useDevFeaturesEnabled();
+  const showDevControls = showGridOverlayToggle || devFeaturesEnabled;
   const [menuPathname, setMenuPathname] = useState<string | null>(null);
   const [menuClosing, setMenuClosing] = useState(false);
+  const [themeMotion, setThemeMotion] = useState(DEFAULT_THEME_MOTION);
   const menuOpen = menuPathname === pathname;
+  const headerRef = useRef<HTMLElement>(null);
   const menuDialogRef = useRef<HTMLDialogElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openViaKeyboardRef = useRef(false);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    let lastScrollY = window.scrollY;
+    const showHeader = () => {
+      header.dataset.scrollHidden = "false";
+      lastScrollY = window.scrollY;
+    };
+    const handleScroll = () => {
+      // Clamp rubber-band scrolling so bouncing at either edge cannot flip direction.
+      const scrollY = Math.max(0, Math.min(window.scrollY,
+        document.documentElement.scrollHeight - window.innerHeight));
+      if (menuOpen || scrollY <= header.offsetHeight || header.querySelector(":focus-visible")) {
+        showHeader();
+        return;
+      }
+      // Accumulate small deltas without reacting to trackpad/touch jitter.
+      if (Math.abs(scrollY - lastScrollY) < 8) return;
+      header.dataset.scrollHidden = String(scrollY > lastScrollY);
+      lastScrollY = scrollY;
+    };
+
+    showHeader();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    header.addEventListener("focusin", showHeader);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      header.removeEventListener("focusin", showHeader);
+    };
+  }, [pathname, menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
     const dialog = menuDialogRef.current;
     if (!dialog) return;
 
+    // Native showModal() auto-focuses the first focusable descendant (the brand logo link),
+    // which can trigger a visible focus outline on pointer/touch opens. Focus the close
+    // button on keyboard opens, or the dialog container itself on pointer/touch opens.
     dialog.showModal();
+    // Keep the autograph logo animation seamless across the header and top-layer dialog
+    // by locking the dialog logo onto the exact timeline origin of the header logo.
+    const sourceLogoAnim = headerRef.current
+      ?.querySelector(`.${styles.brand} svg`)
+      ?.getAnimations?.()[0];
+    const dialogLogoAnim = dialog
+      .querySelector(`.${styles.mobileTop} .${styles.logo} svg`)
+      ?.getAnimations?.()[0];
+    if (sourceLogoAnim && dialogLogoAnim) {
+      if (sourceLogoAnim.startTime !== null) {
+        dialogLogoAnim.startTime = sourceLogoAnim.startTime;
+      } else if (sourceLogoAnim.currentTime !== null) {
+        dialogLogoAnim.currentTime = sourceLogoAnim.currentTime;
+      }
+    }
+    if (openViaKeyboardRef.current) {
+      closeButtonRef.current?.focus();
+    } else {
+      dialog.focus();
+    }
+    openViaKeyboardRef.current = false;
     const desktop = window.matchMedia("(min-width: 48.001rem)");
     const closeOnDesktop = () => {
       if (desktop.matches) setMenuPathname(null);
@@ -71,7 +146,8 @@ export function SiteHeader({
 
   useEffect(() => {
     if (!menuOpen || !menuClosing) return;
-    const timer = window.setTimeout(() => setMenuPathname(null), 180);
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => setMenuPathname(null), reduced ? 180 : 510);
     return () => window.clearTimeout(timer);
   }, [menuOpen, menuClosing]);
 
@@ -171,13 +247,12 @@ export function SiteHeader({
   );
 
   return (
-    <header className={styles.header}>
+    <header ref={headerRef} className={styles.header}>
       <div className={`${styles.inner} layout-frame`}>
         <div className={styles.brand}>
-          <Link href="/" className={styles.logo} onClick={(event) => handleNavClick(event, "/")}>
-            YMKim
+          <Link href="/" aria-label="YMKim" className={styles.logo} onClick={(event) => handleNavClick(event, "/")}>
+            <SignatureLogo />
           </Link>
-          {showGridOverlayToggle ? <DevFeaturesToggle /> : null}
         </div>
 
         <button
@@ -186,7 +261,9 @@ export function SiteHeader({
           aria-label="Open menu"
           aria-expanded={menuOpen && !menuClosing}
           aria-controls="site-mobile-menu"
-          onClick={() => {
+          onClick={(event) => {
+            openViaKeyboardRef.current =
+              event.detail === 0 && event.currentTarget.matches(":focus-visible");
             setMenuClosing(false);
             setMenuPathname(pathname);
           }}
@@ -199,9 +276,14 @@ export function SiteHeader({
         </nav>
 
         <div id="site-controls" className={styles.controls}>
-          {showGridOverlayToggle ? <GridOverlayToggle /> : null}
-          {showGridOverlayToggle ? <CharacterDebugToggle /> : null}
-          <ThemeToggle />
+          {showDevControls ? <GridOverlayToggle /> : null}
+          {showDevControls ? <CharacterDebugToggle /> : null}
+          <ThemeToggle
+            motion={themeMotion}
+            onMotionChange={showDevControls ? setThemeMotion : undefined}
+            enableViewTransitionNames={!menuOpen}
+          />
+          {showDevControls ? <DevFeaturesToggle /> : null}
         </div>
       </div>
       <dialog
@@ -209,6 +291,7 @@ export function SiteHeader({
         id="site-mobile-menu"
         className={styles.mobileMenu}
         aria-label="Menu"
+        tabIndex={-1}
         data-closing={menuClosing ? "true" : undefined}
         onCancel={(event) => {
           event.preventDefault();
@@ -221,16 +304,16 @@ export function SiteHeader({
         {menuOpen ? (
           <>
             <div className={styles.mobileTop}>
-              <Link href="/" className={styles.logo} onClick={(event) => handleNavClick(event, "/")}>
-                YMKim
+              <Link href="/" aria-label="YMKim" className={styles.logo} onClick={(event) => handleNavClick(event, "/")}>
+                <SignatureLogo />
               </Link>
               <button
+                ref={closeButtonRef}
                 className={styles.menuToggle}
                 type="button"
                 aria-label={menuClosing ? "Open menu" : "Close menu"}
                 aria-expanded={!menuClosing}
                 onClick={() => setMenuClosing(!menuClosing)}
-                autoFocus
               >
                 <MenuIcon />
               </button>
@@ -240,12 +323,17 @@ export function SiteHeader({
                 {navLinks}
               </nav>
               <div className={styles.mobileControls}>
-                {showGridOverlayToggle ? <DevFeaturesToggle /> : null}
-                {showGridOverlayToggle ? <GridOverlayToggle /> : null}
-                {showGridOverlayToggle ? <CharacterDebugToggle /> : null}
-                <ThemeToggle />
+                {showDevControls ? <DevFeaturesToggle /> : null}
+                {showDevControls ? <GridOverlayToggle /> : null}
+                {showDevControls ? <CharacterDebugToggle /> : null}
+                <ThemeToggle
+                  motion={themeMotion}
+                  onMotionChange={showDevControls ? setThemeMotion : undefined}
+                  enableViewTransitionNames={menuOpen}
+                />
               </div>
             </div>
+            <div className={styles.mobileBackdrop} aria-hidden="true" />
           </>
         ) : null}
       </dialog>

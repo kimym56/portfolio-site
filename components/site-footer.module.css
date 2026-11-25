@@ -1,5 +1,4 @@
 .footer {
-  box-shadow: inset 0 0.0625rem 0 var(--border);
   color: var(--text-muted);
 }
 
@@ -13,11 +12,13 @@
 }
 
 .inner p {
-  grid-column: 1 / span 6;
+  grid-column: 1 / -1;
+  text-align: center;
 }
 
-@media (max-width: 48rem) {
-  .inner p {
-    grid-column: 1 / -1;
-  }
+.link {
+  display: inline-block;
+  padding-block: 0.625rem;
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
 }

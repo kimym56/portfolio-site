@@ -70,6 +70,7 @@ describe("SiteHeader", () => {
 
   afterEach(() => {
     cleanup();
+    delete document.documentElement.dataset.devFeatures;
   });
 
   it("does not render a language toggle", () => {
@@ -90,7 +91,41 @@ describe("SiteHeader", () => {
     expect(screen.getByText("grid-overlay-toggle")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Toggle cursor debug overlay" })).toHaveAttribute("aria-pressed", "false");
     const devToggle = screen.getByRole("button", { name: "Toggle dev features" });
-    expect(screen.getByRole("link", { name: "YMKim" }).nextElementSibling).toBe(devToggle);
+    expect(document.getElementById("site-controls")?.lastElementChild).toBe(devToggle);
+  });
+
+  it("shows top-right dev controls in deployed mode only after dev features are toggled on", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <SiteHeader
+        navCopy={{
+          home: "Home",
+          about: "About Me",
+          projects: "Projects",
+          contact: "Contact",
+        }}
+        showGridOverlayToggle={false}
+      />,
+    );
+
+    expect(screen.queryByRole("button", { name: "Toggle dev features" })).not.toBeInTheDocument();
+    expect(screen.queryByText("grid-overlay-toggle")).not.toBeInTheDocument();
+
+    document.documentElement.dataset.devFeatures = "visible";
+
+    expect(await screen.findByRole("button", { name: "Toggle dev features" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByText("grid-overlay-toggle")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Toggle cursor debug overlay" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Toggle dev features" }));
+
+    expect(document.documentElement.dataset.devFeatures).toBe("hidden");
+    expect(screen.queryByRole("button", { name: "Toggle dev features" })).not.toBeInTheDocument();
+    expect(screen.queryByText("grid-overlay-toggle")).not.toBeInTheDocument();
   });
 
   it("hides the grid overlay toggle when the shell disables it", () => {

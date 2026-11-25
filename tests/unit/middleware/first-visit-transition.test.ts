@@ -6,6 +6,16 @@ import { proxy } from "@/proxy";
 import { COOKIE_PENDING_TRANSITION } from "@/lib/transition-cookies";
 
 describe("first visit route rewrites", () => {
+  it("preserves a project deep link when rewriting the animated route", () => {
+    const request = new NextRequest("https://example.com/projects?project=website", {
+      headers: { cookie: `${COOKIE_PENDING_TRANSITION}=%2Fprojects` },
+    });
+
+    expect(proxy(request).headers.get("x-middleware-rewrite")).toBe(
+      "https://example.com/__animated/projects?project=website",
+    );
+  });
+
   it("rewrites an armed /about request to the animated route and clears the cookie", () => {
     const request = new NextRequest("https://example.com/about", {
       headers: {

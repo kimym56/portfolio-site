@@ -4,35 +4,60 @@
   z-index: 40;
   backdrop-filter: blur(0.875rem);
   background: color-mix(in srgb, var(--bg) 84%, transparent);
-  box-shadow: inset 0 -0.0625rem 0 var(--border);
+  transition: transform 360ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.inner {
+.header[data-scroll-hidden="true"] {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: opacity 150ms ease;
+  }
+
+  .header[data-scroll-hidden="true"] {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+/* Keep offscreen links reachable; keyboard focus reveals them immediately. */
+.header:has(:focus-visible) {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
+}
+
+.header .inner {
   align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   min-height: var(--shell-height);
   padding-block: 0;
   row-gap: 0.5rem;
+  width: 100%;
 }
 
 .brand {
   align-items: center;
   display: flex;
   gap: 0.5rem;
-  grid-column: 1 / span 2;
+  grid-column: 1;
 }
 
 .logo {
-  font-family: var(--font-bold), "Noto Serif KR", serif;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: var(--rhythm-step);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-size);
+  flex-shrink: 0;
 }
 
 .nav {
   display: flex;
   gap: 0.5rem;
-  grid-column: 4 / span 6;
+  grid-column: 2;
   justify-content: center;
   min-width: 0;
 }
@@ -82,9 +107,11 @@
   align-items: center;
   display: flex;
   gap: 0.5rem;
-  grid-column: 11 / span 2;
+  grid-column: 3;
   justify-self: end;
 }
+
+
 
 .menuToggle {
   display: none;
@@ -100,72 +127,101 @@
   cursor: pointer;
 }
 
-.menuBarFirst,
-.menuBarSecond {
+.menuIcon {
+  display: block;
   transform-origin: center;
-  transition: transform 160ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.menuBarFirst {
+.menuToggle:active .menuIcon {
+  transform: scale(0.92);
+}
+
+/* Apple globalnav two-phase bread morph:
+   open  = converge to center (0-120ms) -> pivot into X (120-240ms)
+   close = un-rotate to line (0-120ms)  -> separate bars (120-240ms) */
+.menuBarFirstWrap,
+.menuBarSecondWrap {
+  transition: transform 120ms cubic-bezier(0, 0, 0.58, 1) 120ms;
+}
+
+.menuBarFirstWrap {
   transform: translateY(-3.5px);
 }
 
-.menuBarSecond {
+.menuBarSecondWrap {
   transform: translateY(3.5px);
+}
+
+.menuBarFirst,
+.menuBarSecond {
+  transform: rotate(0deg);
+  transform-box: view-box;
+  transform-origin: 8px 8px;
+  transition: transform 120ms cubic-bezier(0.42, 0, 1, 1) 0ms;
+}
+
+.menuToggle[aria-expanded="true"] .menuBarFirstWrap,
+.menuToggle[aria-expanded="true"] .menuBarSecondWrap {
+  transform: translateY(0);
+  transition: transform 120ms cubic-bezier(0.42, 0, 1, 1) 0ms;
 }
 
 .menuToggle[aria-expanded="true"] .menuBarFirst {
   transform: rotate(45deg);
+  transition: transform 120ms cubic-bezier(0, 0, 0.58, 1) 120ms;
 }
 
 .menuToggle[aria-expanded="true"] .menuBarSecond {
   transform: rotate(-45deg);
+  transition: transform 120ms cubic-bezier(0, 0, 0.58, 1) 120ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .menuIcon,
+  .menuBarFirstWrap,
+  .menuBarSecondWrap,
   .menuBarFirst,
-  .menuBarSecond {
+  .menuBarSecond,
+  .menuToggle[aria-expanded="true"] .menuBarFirstWrap,
+  .menuToggle[aria-expanded="true"] .menuBarSecondWrap,
+  .menuToggle[aria-expanded="true"] .menuBarFirst,
+  .menuToggle[aria-expanded="true"] .menuBarSecond {
     transition: none;
+  }
+
+  .menuToggle:active .menuIcon {
+    transform: none;
   }
 }
 
 @media (max-width: 64rem) {
-  .brand {
-    grid-column: 1 / span 2;
-  }
-
-  .nav {
-    grid-column: 3 / span 4;
-    justify-content: flex-end;
-  }
-
-  .controls {
-    grid-column: 7 / span 2;
+  .header .inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 }
 
 @media (max-width: 48rem) {
-  .inner {
+  .header .inner {
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: var(--shell-height);
     row-gap: 0;
   }
 
   .brand {
-    grid-column: 1 / span 3;
     grid-row: 1;
   }
 
   .menuToggle {
     display: inline-flex;
-    grid-column: 4;
+    grid-column: 2;
     grid-row: 1;
     justify-self: end;
     flex-shrink: 0;
   }
 
   .nav,
-  .controls,
-  .brand > button {
+  .controls {
     display: none;
   }
 
@@ -200,7 +256,28 @@
   background: transparent;
 }
 
+.mobileMenu:focus {
+  outline: none;
+}
+
+.mobileBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+  backdrop-filter: blur(20px);
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.mobileMenu[data-closing="true"] .mobileBackdrop {
+  opacity: 0;
+}
+
 .mobileTop {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -208,7 +285,6 @@
   flex-shrink: 0;
   padding-inline: var(--layout-padding);
   background: var(--bg);
-  box-shadow: inset 0 -0.0625rem 0 var(--border);
 }
 
 .mobileNav {
@@ -219,12 +295,13 @@
 }
 
 .mobileBody {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 1;
   flex-direction: column;
   padding: 0 var(--layout-padding) max(1.5rem, env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
-  backdrop-filter: blur(20px);
+  background: var(--bg);
   opacity: 1;
   transition: opacity 180ms ease;
 }
@@ -250,16 +327,152 @@
   padding-top: 1.5rem;
 }
 
+.mobileControls > [data-dev-feature] {
+  order: -1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Apple globalnav exact timing & curve choreography (cubic-bezier(0.4, 0, 0.6, 1)):
+     1. Curtain unfolds down over 422ms (GPU clip-path) while top bar blends into var(--bg).
+     2. Frosted backdrop veil dissolves over 320ms after an 80ms delay.
+     3. Nav items glide down -8px -> 0 over 240ms starting at 200ms in 20ms steps.
+     4. On close, items exit immediately (0ms delay, bottom-up 160-220ms), then curtain
+        and backdrop retract after an 80ms beat. */
+  .mobileBackdrop {
+    transition: opacity 320ms cubic-bezier(0.4, 0, 0.6, 1) 80ms;
+  }
+
+  .mobileMenu[data-closing="true"] .mobileBackdrop {
+    opacity: 0;
+    transition: opacity 320ms cubic-bezier(0.4, 0, 0.6, 1) 80ms;
+  }
+
+  .mobileTop {
+    transition: background-color 422ms cubic-bezier(0.4, 0, 0.6, 1);
+  }
+
+  .mobileMenu[data-closing="true"] .mobileTop {
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    transition: background-color 422ms cubic-bezier(0.4, 0, 0.6, 1) 80ms;
+  }
+
+  .mobileBody {
+    clip-path: inset(0 0 0% 0);
+    transition:
+      clip-path 422ms cubic-bezier(0.4, 0, 0.6, 1),
+      opacity 110ms cubic-bezier(0.4, 0, 0.6, 1);
+  }
+
+  .mobileMenu[data-closing="true"] .mobileBody {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transition:
+      clip-path 422ms cubic-bezier(0.4, 0, 0.6, 1) 80ms,
+      opacity 340ms cubic-bezier(0.4, 0, 0.6, 1) 160ms;
+  }
+
+  .mobileNav .navLink,
+  .mobileControls {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 240ms cubic-bezier(0.4, 0, 0.6, 1),
+      transform 240ms cubic-bezier(0.4, 0, 0.6, 1);
+  }
+
+  .mobileNav .navLink:nth-child(1) {
+    transition-delay: 200ms;
+  }
+
+  .mobileNav .navLink:nth-child(2) {
+    transition-delay: 220ms;
+  }
+
+  .mobileNav .navLink:nth-child(3) {
+    transition-delay: 240ms;
+  }
+
+  .mobileNav .navLink:nth-child(4) {
+    transition-delay: 260ms;
+  }
+
+  .mobileControls {
+    transition-delay: 280ms;
+  }
+
+  .mobileMenu[data-closing="true"] .mobileNav .navLink {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition-property: opacity, transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+    transition-delay: 0ms;
+  }
+
+  .mobileMenu[data-closing="true"] .mobileNav .navLink:nth-child(1) {
+    transition-duration: 220ms;
+  }
+
+  .mobileMenu[data-closing="true"] .mobileNav .navLink:nth-child(2) {
+    transition-duration: 200ms;
+  }
+
+  .mobileMenu[data-closing="true"] .mobileNav .navLink:nth-child(3) {
+    transition-duration: 180ms;
+  }
+
+  .mobileMenu[data-closing="true"] .mobileNav .navLink:nth-child(4) {
+    transition-duration: 160ms;
+  }
+
+  .mobileMenu[data-closing="true"] .mobileControls {
+    opacity: 0;
+    transform: translateY(-4px);
+    transition-property: opacity, transform;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+    transition-delay: 0ms;
+  }
+}
+
 @starting-style {
+  .mobileMenu[open] .mobileBackdrop,
   .mobileMenu[open] .mobileBody {
     opacity: 0;
   }
+}
 
-  .mobileTop .menuToggle[aria-expanded="true"] .menuBarFirst {
-    transform: translateY(-3.5px);
-  }
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .mobileMenu[open] .mobileTop {
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+    }
 
-  .mobileTop .menuToggle[aria-expanded="true"] .menuBarSecond {
-    transform: translateY(3.5px);
+    .mobileMenu[open] .mobileBody {
+      clip-path: inset(0 0 100% 0);
+      opacity: 0;
+    }
+
+    .mobileMenu[open] .mobileNav .navLink {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    .mobileMenu[open] .mobileControls {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    .mobileTop .menuToggle[aria-expanded="true"] .menuBarFirstWrap {
+      transform: translateY(-3.5px);
+    }
+
+    .mobileTop .menuToggle[aria-expanded="true"] .menuBarSecondWrap {
+      transform: translateY(3.5px);
+    }
+
+    .mobileTop .menuToggle[aria-expanded="true"] .menuBarFirst,
+    .mobileTop .menuToggle[aria-expanded="true"] .menuBarSecond {
+      transform: rotate(0deg);
+    }
   }
 }
