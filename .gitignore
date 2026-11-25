@@ -46,3 +46,18 @@ next-env.d.ts
 
 # offline character preprocessing cache
 /.cache/character/
+
+# local agent/tool caches and audit evidence
+/.gemini/
+/output/
+/plans/*-evidence/
+/plans/*.png
+/plans/*.json
+/plans/*.log
+**/__pycache__/
+/skills-lock.json
+
+# local-only prototypes (kept out of git & deployments)
+/app/prototypes/
+/components/sellpath-prototypes/
+/public/images/projects/proto-sellpath-*.svg
