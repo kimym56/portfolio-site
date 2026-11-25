@@ -26,12 +26,10 @@ test("About hydrates consistently after navigation and reload", async ({ page, c
     await page.reload();
     await word.click();
     await expect(word).toHaveAttribute("aria-pressed", "true");
-    const chapter = page.getByRole("list", { name: "Experiences" }).locator('button:not([data-photo-word])').first();
-    await chapter.focus();
-    await chapter.press("Space");
-    await expect(chapter).toHaveAccessibleDescription(
-      "Resume story. Use Left or Right arrow keys to select a chapter; Home or End to jump.",
-    );
+    const playback = page.getByRole("button", { name: "Pause story" });
+    await playback.focus();
+    await playback.press("Space");
+    await expect(page.getByRole("button", { name: "Resume story" })).toBeVisible();
     expect(hydrationErrors).toEqual([]);
   }
 });

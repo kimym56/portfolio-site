@@ -13,7 +13,7 @@ export default function HomePage() {
         }
         @media (max-width: 47.999rem) {
           body {
-            overflow-y: auto;
+            overflow-y: visible;
           }
         }
       `}</style>

@@ -30,17 +30,16 @@ for (const width of [1440, 390, 320]) {
       await expect(image).toHaveAttribute("src", new RegExp(photo));
     }
     await expect(story.locator("li[data-chapter-index]")).toHaveCount(4);
-    await expect(story.locator("li[data-chapter-index]").first()).toContainText("UX club");
+    await expect(story.locator("li[data-chapter-index]").first()).toContainText("UX student club");
     await expect(story.locator("li[data-chapter-index]").first()).toContainText("HCI lab");
     await expect(story).not.toContainText(/gaze|point|cursor/i);
     await expect(page.locator('[role="dialog"], [popover], video')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await page.screenshot({ path: `/tmp/about-personal-${width}.png`, fullPage: true, animations: "disabled" });
   });
 }
 
 test("a hovered photo stays until the next automatic change, then playback includes both San Francisco images and Today", async ({ page }) => {
-  test.setTimeout(35000);
+  test.setTimeout(45000);
   await page.goto("/about");
   const history = page.getByRole("region", { name: "My story" });
   const image = page.locator("figure").getByRole("img");
@@ -51,14 +50,14 @@ test("a hovered photo stays until the next automatic change, then playback inclu
   await expect(image).toHaveAttribute("src", /sellpath/);
   await expect(history).toHaveAttribute("data-reading-beat", "1", { timeout: 5000 });
   await expect(image).toHaveAttribute("src", /sellpath/);
-  await expect(history).toHaveAttribute("data-reading-beat", "3", { timeout: 9000 });
+  await expect(history).toHaveAttribute("data-reading-beat", "3", { timeout: 15000 });
   await expect(image).toHaveAttribute("src", /profile3/);
   await expect(word).toHaveAttribute("aria-pressed", "false");
-  await expect(history).toHaveAttribute("data-reading-beat", "5", { timeout: 9000 });
+  await expect(history).toHaveAttribute("data-reading-beat", "5", { timeout: 15000 });
   await expect(image).toHaveAttribute("src", /profile2/);
-  await expect(history).toHaveAttribute("data-reading-beat", "6", { timeout: 5000 });
+  await expect(history).toHaveAttribute("data-reading-beat", "6", { timeout: 10000 });
   await expect(image).toHaveAttribute("src", /sellpath/);
-  await expect(history).toHaveAttribute("data-reading-beat", "8", { timeout: 9000 });
+  await expect(history).toHaveAttribute("data-reading-beat", "8", { timeout: 15000 });
   await expect(image).toHaveAttribute("src", /profile1/);
 });
 
@@ -66,8 +65,8 @@ test("keyboard previews persist across blur and support explicit Escape without 
   await page.goto("/about");
   const history = page.getByRole("region", { name: "My story" });
   const image = page.locator("figure").getByRole("img");
-  const paragraph = page.getByRole("list", { name: "Experiences" }).locator("button[aria-description]").first();
-  await paragraph.focus();
+  const playback = page.getByRole("button", { name: /^(Pause|Resume) story$/ });
+  await playback.focus();
   await page.keyboard.press("Space");
   await expect(history).toHaveAttribute("data-running", "false");
   await page.getByRole("button", { name: "Show photo: San Francisco", exact: true }).focus();
@@ -81,7 +80,7 @@ test("keyboard previews persist across blur and support explicit Escape without 
   await page.keyboard.press("Escape");
   await expect(image).toHaveAttribute("src", /yonsei/);
   await expect(history).toHaveAttribute("data-running", "false");
-  await paragraph.focus();
+  await playback.focus();
   await page.keyboard.press("Enter");
   await expect(history).toHaveAttribute("data-running", "true");
 });

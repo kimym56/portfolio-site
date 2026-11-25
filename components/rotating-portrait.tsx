@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { domAnimation, LazyMotion, m, useAnimationControls } from "framer-motion";
 import { useLayoutEffect, type ReactNode } from "react";
+import { useDevFeaturesEnabled } from "./dev-features-toggle";
 import { useRotationPlayback, RotationTimer } from "./rotation-playback";
 import styles from "./hero-split.module.css";
 
@@ -40,11 +41,12 @@ function PortraitLayer({ shown, animate, active, onComplete, children }: {
 }
 
 export function RotatingPortrait({ images, alt, className }: { images: string[]; alt: string; className?: string }) {
+  const devFeaturesEnabled = useDevFeaturesEnabled();
   const { activeIndex, previousIndex, currentSource, transitioning, playbackAllowed,
     holdMs, timerStatus, holdDeadline, uniqueIndices, imageSource, dispatch } = useRotationPlayback(images.length, images, false);
   return (
     <div className={[styles.media, className].filter(Boolean).join(" ")} data-portrait-rotation="" data-transitioning={transitioning}>
-      {process.env.NODE_ENV === "development" && <RotationTimer key={`${activeIndex}:${timerStatus}`} deadline={holdDeadline} durationMs={holdMs} status={timerStatus} />}
+      {(process.env.NODE_ENV === "development" || devFeaturesEnabled) && <RotationTimer key={`${activeIndex}:${timerStatus}`} deadline={holdDeadline} durationMs={holdMs} status={timerStatus} />}
       <LazyMotion features={domAnimation}>
         {uniqueIndices.map(index => {
           const src = imageSource(index);

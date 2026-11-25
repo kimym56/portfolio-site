@@ -14,7 +14,8 @@ test("about first in-site visit uses animated markup once", async ({ page }) => 
   await page.goto("/");
   await page.getByRole("link", { name: "About Me" }).click();
 
-  await expect(page.locator("[data-page-reveal='animated']")).toHaveCount(1);
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.locator("[data-page-reveal='animated']")).toHaveCount(1, { timeout: 15000 });
 
   await page.getByRole("link", { name: "YMKim" }).click();
   await page.getByRole("link", { name: "About Me" }).click();

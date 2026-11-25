@@ -29,8 +29,9 @@
 .selection i:nth-child(2) { top: -2px; right: -2px; }
 .selection i:nth-child(3) { bottom: -2px; left: -2px; }
 .selection i:nth-child(4) { bottom: -2px; right: -2px; }
-.cursor { position: absolute; right: -8px; bottom: -8px; fill: var(--intro-design); stroke: var(--surface); stroke-width: 1; opacity: 0; transform: translate(3px, 3px); }
-.word[data-word-active="true"] .selection, .word[data-word-active="true"] .cursor { opacity: 1; transform: none; }
+.cursorTrack { position: absolute; inset: 0; transform: translate(100%, 100%); }
+.cursor { position: absolute; left: -1px; top: -1px; fill: var(--intro-design); stroke: var(--surface); stroke-width: 1; opacity: 0; }
+.word[data-word-active="true"] .selection, .word[data-word-active="true"] .cursor { opacity: 1; }
 .exchange { grid-area: 1 / 1; align-self: center; width: 100%; height: 1.6em; opacity: 0; pointer-events: none; }
 .input, .feedback, .confirmation { opacity: 0; }
 .word[data-word-kind="research"][data-word-active="true"] { text-decoration: none; }
@@ -38,7 +39,8 @@
 .word[data-word-active="true"] :is(.exchange, .input, .feedback, .confirmation) { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .word:not([data-instant="true"]) :is(.source, .code, .selection, .cursor, .exchange) { transition: opacity 150ms ease; }
-  .word:not([data-instant="true"]) .cursor { transition: opacity 150ms ease, transform 180ms cubic-bezier(.19, 1, .22, 1); }
+  .word:not([data-instant="true"]) .cursorTrack { transform: translate(0, 0); transition: transform 180ms ease-out; }
+  .word:not([data-instant="true"])[data-word-active="true"] .cursorTrack { transform: translate(100%, 100%); transition: transform 480ms cubic-bezier(.45, 0, .55, 1); }
   .word:not([data-instant="true"]) :is(.input, .feedback, .confirmation) { transition: opacity 180ms ease, transform 300ms cubic-bezier(.25, .46, .45, .94); }
   .word:not([data-instant="true"]) .input { transform: translateX(-7px); }
   .word:not([data-instant="true"]) .feedback { transform: translateX(7px); }

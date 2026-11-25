@@ -9,7 +9,17 @@ async function ready(page: Page) {
 }
 
 async function checkHover(page: Page, moves: boolean) {
-  const theme = page.getByRole("button", { name: "Toggle color theme" });
+  const menuToggle = page.getByRole("button", { name: "Open menu" });
+  const usesMobileMenu = await menuToggle.isVisible();
+  if (usesMobileMenu) {
+    await menuToggle.tap();
+    const dialog = page.getByRole("dialog", { name: "Menu" });
+    await expect(dialog).toBeVisible();
+    await expect.poll(() =>
+      transform(dialog.getByRole("button", { name: "Toggle color theme" }).locator("..")),
+    ).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
+  }
+  const theme = (usesMobileMenu ? page.getByRole("dialog", { name: "Menu" }) : page).getByRole("button", { name: "Toggle color theme" });
   const button = page.getByTestId("project-card").first().getByRole("button");
   const content = button.locator(":scope > span");
   const action = button.locator('span[aria-hidden="true"]');
@@ -35,6 +45,10 @@ async function checkHover(page: Page, moves: boolean) {
     }
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await expect.poll(() => transform(page.locator(".page-reveal-body"))).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
+  }
+  if (usesMobileMenu) {
+    await page.getByRole("button", { name: "Close menu" }).tap();
+    await expect(page.getByRole("dialog", { name: "Menu" })).toBeHidden();
   }
   await button.scrollIntoViewIfNeeded();
   const buttonBox = await button.boundingBox();
@@ -79,8 +93,13 @@ test.describe("touch", () => {
     expect(await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches)).toBe(false);
     await checkHover(page, false);
     const themeBefore = await page.locator("html").getAttribute("data-theme");
-    await page.getByRole("button", { name: "Toggle color theme" }).tap();
+    await page.getByRole("button", { name: "Open menu" }).tap();
+    const dialog = page.getByRole("dialog", { name: "Menu" });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("button", { name: "Toggle color theme" }).tap();
     await expect(page.locator("html")).not.toHaveAttribute("data-theme", themeBefore!);
+    await page.getByRole("button", { name: "Close menu" }).tap();
+    await expect(dialog).toBeHidden();
     await page.getByTestId("project-card").first().getByRole("button").tap();
     await expect(page.getByTestId("project-detail-panel")).toBeVisible();
   });

@@ -34,7 +34,7 @@ export function InteractiveWord({ kind, label, ariaLabel, children, reduced }: P
     onKeyDown={event => { setKeyboard(true); if (event.key === "Escape") { event.preventDefault(); setPinned(false); setFocused(false); setHovered(false); } }}>
     <span className={styles.source}>{children}</span>
     {kind === "code" && <code className={styles.code} aria-hidden="true">{label === "frontend development" ? <span className={styles.typing}><span className={styles.codeLine}><span className={styles.syntax}>{"() "}</span><span className={styles.operator}>{"=> "}</span><span className={styles.function}>render</span><span className={styles.syntax}>(</span>ui<span className={styles.syntax}>)</span></span><span className={styles.caret} /></span> : <><span>&lt;</span>{code}<span> /&gt;</span></>}</code>}
-    {kind === "design" && <span className={styles.selection} aria-hidden="true"><i /><i /><i /><i /><svg className={styles.cursor} width="12" height="16" viewBox="0 0 12 16"><path d="M1 1v12l3-3 2 5 2-1-2-5h5Z" /></svg></span>}
+    {kind === "design" && <span className={styles.selection} aria-hidden="true"><i /><i /><i /><i /><span className={styles.cursorTrack}><svg className={styles.cursor} width="12" height="16" viewBox="0 0 12 16"><path d="M1 1v12l3-3 2 5 2-1-2-5h5Z" /></svg></span></span>}
     {kind === "research" && <svg className={styles.exchange} viewBox="0 0 100 30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="15" cy="8" r="4" />
       <path d="M7 25v-4a8 8 0 0 1 16 0v4" />

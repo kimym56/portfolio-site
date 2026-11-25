@@ -1,5 +1,5 @@
 import type { ImgHTMLAttributes } from "react";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AboutPageContent } from "@/components/about-page-content";
@@ -27,11 +27,15 @@ function selectChapter(index: number) {
 }
 const story = () => screen.getByRole("region", { name: "My story" });
 const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+function finishRead(beat = Number(document.querySelector("[data-reading-beat]")?.getAttribute("data-reading-beat"))) {
+  // jsdom lacks AnimationEvent, so React registers its supported WebKit-prefixed completion event.
+  for (const word of document.querySelectorAll(`[data-beat="${beat}"] [data-reading-word]`)) fireEvent(word, new Event("webkitAnimationEnd", { bubbles: true }));
+}
 beforeEach(() => {
   vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
   vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
 });
-afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => { delete document.documentElement.dataset.devFeatures; cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe("About continuous story", () => {
   it("previews a personal photo without restarting the reading clock, then restores the current automatic photo", () => {
@@ -41,7 +45,7 @@ describe("About continuous story", () => {
     fireEvent.click(place);
     expect(screen.getByRole("img")).toHaveAttribute("src", "/images/profile3.webp");
     expect(story()).toHaveAttribute("data-running", "true");
-    advance(2800); advance(2800);
+    finishRead(0); advance(250); finishRead(1); advance(250);
     expect(story()).toHaveAttribute("data-reading-beat", "2");
     expect(screen.getByRole("img")).toHaveAttribute("src", "/images/profile3.webp");
     fireEvent.keyDown(place, { key: "Escape" });
@@ -49,23 +53,29 @@ describe("About continuous story", () => {
     expect(story()).toHaveAttribute("data-reading-beat", "2");
     expect(story()).toHaveAttribute("data-running", "true");
   });
-  it("toggles playback from plain story text without changing the beat or handling highlighted word clicks", () => {
+  it("toggles playback only from the playback text button without changing the beat or handling story clicks", () => {
     environment(); render(<AboutPageContent />); load();
     const text = screen.getByRole("list", { name: "Experiences" });
     expect(story()).toHaveAttribute("data-running", "true");
     expect(text).toHaveAttribute("data-paused", "false");
+    expect(text).not.toHaveAttribute("title");
     fireEvent.click(text);
+    fireEvent.click(screen.getByRole("button", { name: sentences[0] }));
+    expect(story()).toHaveAttribute("data-running", "true");
+    expect(text).toHaveAttribute("data-paused", "false");
+    const pauseButton = screen.getByRole("button", { name: "Pause story" });
+    expect(pauseButton).toHaveTextContent("Pause");
+    fireEvent.click(pauseButton);
     expect(story()).toHaveAttribute("data-running", "false");
     expect(text).toHaveAttribute("data-paused", "true");
-    expect(text).toHaveTextContent("Paused");
-    fireEvent.click(text);
+    const resumeButton = screen.getByRole("button", { name: "Resume story" });
+    expect(resumeButton).toHaveTextContent("Resume");
+    fireEvent.click(resumeButton);
     expect(story()).toHaveAttribute("data-running", "true");
     expect(text).toHaveAttribute("data-paused", "false");
     fireEvent.click(screen.getByRole("button", { name: "Show photo: Yonsei University" }));
     expect(story()).toHaveAttribute("data-running", "true");
     expect(story()).toHaveAttribute("data-reading-beat", "0");
-    fireEvent.click(screen.getByRole("button", { name: sentences[0] }));
-    expect(story()).toHaveAttribute("data-running", "false");
     expect(document.querySelector("figcaption")).toBeNull();
     expect(screen.queryByRole("button", { name: "Next experience" })).not.toBeInTheDocument();
   });
@@ -91,6 +101,7 @@ describe("About continuous story", () => {
     expect(document.querySelector("video")).toBeNull();
     expect(story()).toHaveAttribute("data-running", "false");
     expect(screen.getByRole("list", { name: "Experiences" })).toHaveAttribute("data-paused", "false");
+    expect(screen.queryByRole("button", { name: /^(Pause|Resume|Replay) story$/ })).not.toBeInTheDocument();
   });
   it("keeps every sentence accessible and syncs keyboard selection with the photograph", () => { render(<AboutPageContent />);
     for (const sentence of sentences) expect(screen.getByRole("button", { name: sentence })).toBeVisible();
@@ -107,22 +118,46 @@ describe("About continuous story", () => {
     await user.keyboard("{End}"); expect(screen.getByRole("button", { name: sentences[3] })).toHaveFocus();
     await user.keyboard("{Home}{ArrowLeft}"); expect(screen.getByRole("button", { name: sentences[3] })).toHaveFocus();
   });
-  it("collects at 2100ms, advances at 2800ms and resumes exact remaining time after a long pause", () => {
+  it("paces words consistently and pauses briefly after stacked words and commas", () => {
+    environment(); render(<AboutPageContent />);
+    const beat0 = [...document.querySelectorAll('[data-beat="0"] [data-reading-lexical="true"]')].map(word => parseFloat((word as HTMLElement).style.animationDelay));
+    expect(beat0[0]).toBe(0);
+    expect(beat0.at(-1)).toBe(1800);
+    for (let word = 1; word < beat0.length; word++) expect(beat0[word] - beat0[word - 1]).toBe(300);
+
+    const beat1 = [...document.querySelectorAll('[data-beat="1"] [data-reading-lexical="true"]')].map(word => parseFloat((word as HTMLElement).style.animationDelay));
+    // Pauses once after stacked "UX research" (index 2) and once after stacked "HCI principles" (index 5).
+    expect(beat1[3] - beat1[2]).toBe(670);
+    expect(beat1[6] - beat1[5]).toBe(670);
+
+    const beat9 = [...document.querySelectorAll('[data-beat="9"] [data-reading-lexical="true"]')].map(word => parseFloat((word as HTMLElement).style.animationDelay));
+    // "WebGL," (index 4) and "Three.js," (index 5) each pause only once even though the comma sits in the next text part.
+    expect(beat9[5] - beat9[4]).toBe(670);
+    expect(beat9[6] - beat9[5]).toBe(670);
+  });
+  it("waits for actual words and preserves the remaining post-reading hold across a long pause", () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] }); environment(); render(<AboutPageContent />); load();
     selectChapter(0);
-    fireEvent.click(screen.getByRole("list", { name: "Experiences" }));
-    advance(2800); advance(2800);
-    advance(1000); fireEvent.click(screen.getByRole("list", { name: "Experiences" })); advance(10000);
-    fireEvent.click(screen.getByRole("list", { name: "Experiences" })); advance(1099);
-    expect(document.querySelector('[data-skill="HCI"]')).toHaveAttribute("data-earned", "false");
-    advance(1); expect(document.querySelector('[data-skill="HCI"]')).toHaveAttribute("data-earned", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Resume story" }));
+    advance(10000); expect(story()).toHaveAttribute("data-reading-beat", "0");
+    finishRead(0);
+    advance(249); expect(story()).toHaveAttribute("data-reading-beat", "0");
+    advance(1); expect(story()).toHaveAttribute("data-reading-beat", "1");
+    finishRead(1);
+    advance(249); expect(story()).toHaveAttribute("data-reading-beat", "1");
+    advance(1); expect(story()).toHaveAttribute("data-reading-beat", "2");
+    finishRead(2); advance(100);
+    fireEvent.click(screen.getByRole("button", { name: "Pause story" })); advance(10000);
+    expect(document.querySelector('[data-skill="HCI principles"]')).toHaveAttribute("data-earned", "true");
     expect(story()).toHaveAttribute("data-reading-beat", "2");
-    advance(700); expect(story()).toHaveAttribute("data-reading-beat", "3");
+    fireEvent.click(screen.getByRole("button", { name: "Resume story" })); advance(599);
+    expect(story()).toHaveAttribute("data-reading-beat", "2");
+    advance(1); expect(story()).toHaveAttribute("data-reading-beat", "3");
   });
   it("waits for images, resumes after failure, and cancels old selection callbacks", () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] }); environment(); render(<AboutPageContent />);
     advance(10000); expect(story()).toHaveAttribute("data-reading-beat", "0");
-    fireEvent.error(screen.getByRole("img")); advance(2800);
+    fireEvent.error(screen.getByRole("img")); finishRead(0); advance(250);
     expect(story()).toHaveAttribute("data-reading-beat", "1");
     expect(screen.getByRole("status")).toHaveTextContent("Photo unavailable");
     selectChapter(1); advance(10000);
@@ -135,21 +170,62 @@ describe("About continuous story", () => {
     const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
     environment(); render(<AboutPageContent />); load();
     selectChapter(1);
-    fireEvent.click(screen.getByRole("list", { name: "Experiences" }));
-    now = 12000; advance(2100);
+    fireEvent.click(screen.getByRole("button", { name: "Resume story" }));
+    finishRead(3); now = 12000; advance(0);
     expect(story()).toHaveAttribute("data-reading-beat", "4");
-    expect(document.querySelector('[data-skill="HCI"]')).toHaveAttribute("data-earned", "true");
-    expect(document.querySelector('[data-skill="Figma"]')).toHaveAttribute("data-earned", "false");
+    expect(document.querySelector('[data-skill="Motion"]')).toHaveAttribute("data-earned", "false");
+    expect(document.querySelectorAll('[data-skill-flight]')).toHaveLength(0);
     clock.mockRestore();
   });
   it("freezes while hidden and stays paused after reduced motion is toggled off", () => {
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] }); const toggle = environment(); render(<AboutPageContent />); load(); advance(1000);
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] }); const toggle = environment(); render(<AboutPageContent />); load(); finishRead(0); advance(100);
     act(() => { Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" }); document.dispatchEvent(new Event("visibilitychange")); });
     advance(10000); expect(story()).toHaveAttribute("data-reading-beat", "0");
     act(() => { Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" }); document.dispatchEvent(new Event("visibilitychange")); });
-    advance(1800); expect(story()).toHaveAttribute("data-reading-beat", "1");
+    advance(150); expect(story()).toHaveAttribute("data-reading-beat", "1");
     toggle(true); toggle(false); advance(10000);
     expect(story()).toHaveAttribute("data-reading-beat", "1");
-    expect(screen.getByRole("list", { name: "Experiences" })).toHaveAttribute("title", "Resume story");
+    expect(screen.getByRole("button", { name: "Resume story" })).toHaveTextContent("Resume");
+  });
+  it("applies slow, normal, and fast playback speeds without pausing playback", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] });
+    document.documentElement.dataset.devFeatures = "visible";
+    const updatePlaybackRate = vi.fn();
+    environment(); render(<AboutPageContent />); load();
+    const photoFrame = document.getElementById("about-story-photo")!;
+    const experiences = screen.getByRole("list", { name: "Experiences" });
+    photoFrame.getAnimations = () => [{ updatePlaybackRate } as unknown as Animation];
+    experiences.getAnimations = () => [{ updatePlaybackRate } as unknown as Animation];
+    expect(story()).toHaveAttribute("data-running", "true");
+
+    const expectedSpeeds = [
+      ["Set playback speed to 0.1×", "0.1×", 0.1],
+      ["Set playback speed to quarter speed", "0.25×", 0.25],
+      ["Set playback speed to half speed", "0.5×", 0.5],
+      ["Set playback speed to normal speed", "1×", 1],
+      ["Set playback speed to 1.5×", "1.5×", 1.5],
+      ["Set playback speed to double speed", "2×", 2],
+      ["Set playback speed to quadruple speed", "4×", 4],
+    ] as const;
+
+    const tools = document.querySelector("main details[data-dev-feature]") as HTMLDetailsElement;
+    for (const [ariaLabel, text, rate] of expectedSpeeds) {
+      tools.open = true;
+      const button = within(tools).getByRole("button", { name: ariaLabel });
+      expect(button).toHaveTextContent(text);
+      updatePlaybackRate.mockClear();
+      fireEvent.click(button);
+      expect(tools.open).toBe(false);
+      expect(button).toHaveAttribute("aria-pressed", "true");
+      expect(story()).toHaveAttribute("data-running", "true");
+      expect(updatePlaybackRate).toHaveBeenCalledWith(rate);
+    }
+
+    // Verify post-reading beat timer also scales with playbackRate (2x -> 250ms hold becomes 125ms).
+    tools.open = true;
+    fireEvent.click(within(tools).getByRole("button", { name: "Set playback speed to double speed" }));
+    finishRead(0);
+    advance(124); expect(story()).toHaveAttribute("data-reading-beat", "0");
+    advance(1); expect(story()).toHaveAttribute("data-reading-beat", "1");
   });
 });
