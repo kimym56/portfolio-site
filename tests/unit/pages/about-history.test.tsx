@@ -102,6 +102,8 @@ describe("About continuous story", () => {
     expect(story()).toHaveAttribute("data-running", "false");
     expect(screen.getByRole("list", { name: "Experiences" })).toHaveAttribute("data-paused", "false");
     expect(screen.queryByRole("button", { name: /^(Pause|Resume|Replay) story$/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "2× speed" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Skip story" })).not.toBeInTheDocument();
   });
   it("keeps every sentence accessible and syncs keyboard selection with the photograph", () => { render(<AboutPageContent />);
     for (const sentence of sentences) expect(screen.getByRole("button", { name: sentence })).toBeVisible();
@@ -227,5 +229,84 @@ describe("About continuous story", () => {
     finishRead(0);
     advance(124); expect(story()).toHaveAttribute("data-reading-beat", "0");
     advance(1); expect(story()).toHaveAttribute("data-reading-beat", "1");
+  });
+  it("skips autoplay to the completed story, earns all skills, and restores Skip on Replay", async () => {
+    const user = userEvent.setup();
+    environment(); render(<AboutPageContent />); load();
+    const skipButton = screen.getByRole("button", { name: "Skip story" });
+    expect(skipButton).toHaveTextContent("Skip");
+    fireEvent.click(screen.getByRole("button", { name: "Show photo: San Francisco" }));
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/profile3.webp");
+    fireEvent.click(skipButton, { detail: 1 });
+    expect(story()).toHaveAttribute("data-complete", "true");
+    expect(story()).toHaveAttribute("data-running", "false");
+    expect(story()).toHaveAttribute("data-reading-beat", "10");
+    expect(story()).toHaveAttribute("data-reading-complete", "true");
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/images/profile1.webp");
+    expect(screen.queryByRole("button", { name: "Skip story" })).not.toBeInTheDocument();
+    const replayButton = screen.getByRole("button", { name: "Replay story" });
+    expect(replayButton).toHaveTextContent("Replay");
+    const stack = screen.getByRole("group", { name: "Tech stack" });
+    expect(stack).toHaveAttribute("data-ai-era", "true");
+    expect(stack).toHaveAttribute("data-ai-stacked", "true");
+    expect(within(within(stack).getByRole("list", { name: "Collected skills" })).getAllByRole("listitem")).toHaveLength(12);
+    expect(within(within(stack).getByRole("list", { name: "AI workflow" })).getAllByRole("listitem")).toHaveLength(4);
+    expect(document.querySelectorAll("[data-skill-flight]")).toHaveLength(0);
+
+    fireEvent.click(replayButton);
+    expect(story()).toHaveAttribute("data-complete", "false");
+    expect(story()).toHaveAttribute("data-running", "true");
+    expect(story()).toHaveAttribute("data-reading-beat", "0");
+    expect(screen.getByRole("button", { name: "Pause story" })).toBeVisible();
+    const nextSkip = screen.getByRole("button", { name: "Skip story" });
+    expect(nextSkip).toBeVisible();
+
+    // Skipping while paused via keyboard moves focus to Replay instead of losing focus.
+    fireEvent.click(screen.getByRole("button", { name: "Pause story" }));
+    expect(screen.getByRole("button", { name: "Resume story" })).toBeVisible();
+    nextSkip.focus();
+    await user.keyboard("{Enter}");
+    expect(story()).toHaveAttribute("data-complete", "true");
+    expect(screen.getByRole("button", { name: "Replay story" })).toHaveFocus();
+  });
+  it("toggles 2× playback speed without pausing or restarting the story", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] });
+    const updatePlaybackRate = vi.fn();
+    environment(); render(<AboutPageContent />); load();
+    const photoFrame = document.getElementById("about-story-photo")!;
+    const experiences = screen.getByRole("list", { name: "Experiences" });
+    photoFrame.getAnimations = () => [{ updatePlaybackRate } as unknown as Animation];
+    experiences.getAnimations = () => [{ updatePlaybackRate } as unknown as Animation];
+
+    const speedButton = screen.getByRole("button", { name: "2× speed" });
+    expect(speedButton).toHaveTextContent("2×");
+    expect(speedButton).toHaveAttribute("aria-pressed", "false");
+    const estimate1x = screen.getByText(/sec read$/).textContent;
+
+    updatePlaybackRate.mockClear();
+    fireEvent.click(speedButton);
+    expect(speedButton).toHaveAttribute("aria-pressed", "true");
+    expect(story()).toHaveAttribute("data-running", "true");
+    expect(updatePlaybackRate).toHaveBeenCalledWith(2);
+    expect(screen.getByText(/sec read$/).textContent).not.toBe(estimate1x);
+
+    // Beat hold halves from 250ms to 125ms in 2× mode.
+    finishRead(0);
+    advance(124); expect(story()).toHaveAttribute("data-reading-beat", "0");
+    advance(1); expect(story()).toHaveAttribute("data-reading-beat", "1");
+
+    // Toggling off restores 1× speed without pausing.
+    updatePlaybackRate.mockClear();
+    fireEvent.click(speedButton);
+    expect(speedButton).toHaveAttribute("aria-pressed", "false");
+    expect(story()).toHaveAttribute("data-running", "true");
+    expect(updatePlaybackRate).toHaveBeenCalledWith(1);
+    expect(screen.getByText(/sec read$/).textContent).toBe(estimate1x);
+
+    // Completing the story hides 2× alongside Skip, and Replay restores it.
+    fireEvent.click(screen.getByRole("button", { name: "Skip story" }));
+    expect(screen.queryByRole("button", { name: "2× speed" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Replay story" }));
+    expect(screen.getByRole("button", { name: "2× speed" })).toBeVisible();
   });
 });

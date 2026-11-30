@@ -243,6 +243,21 @@ export function SiteHeader({
         </span>
         <span className={styles.navLabel}>{navCopy.contact}</span>
       </Link>
+      {showDevControls ? (
+        <Link
+          aria-current={pathname?.startsWith("/prototypes") ? "page" : undefined}
+          className={styles.navLink}
+          data-dev-feature=""
+          href="/prototypes"
+          onClick={(event) => handleNavClick(event, "/prototypes")}
+          prefetch={false}
+        >
+          <span className={styles.navLabelReserve} aria-hidden="true">
+            {navCopy.prototypes ?? "Prototypes"}
+          </span>
+          <span className={styles.navLabel}>{navCopy.prototypes ?? "Prototypes"}</span>
+        </Link>
+      ) : null}
     </>
   );
 

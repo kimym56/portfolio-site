@@ -18,33 +18,33 @@ describe("Sellpath image previews", () => {
     expect(screen.getAllByRole("button", { name: /View larger image:/ })).toHaveLength(8);
   });
 
-  it("enlarges the desktop plan in the shared lightbox and restores focus after Escape", () => {
+  it("enlarges the dashboard diagram in the shared lightbox and restores focus after Escape", () => {
     renderSellpath();
-    const trigger = screen.getByRole("button", { name: /View larger image: Sellpath dashboard desktop plan/ });
+    const trigger = screen.getByRole("button", { name: /View larger image: Before and after dashboard diagram/ });
     trigger.focus();
     fireEvent.click(trigger);
     const dialog = screen.getByRole("dialog", { name: "Expanded project image" });
-    expect(within(dialog).getByRole("img")).toHaveAttribute("src", "/images/projects/sellpath-dashboard-drawing.svg");
+    expect(within(dialog).getByRole("img")).toHaveAttribute("src", "/images/projects/sellpath-dashboard-steady.svg");
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
   });
 
-  it("switches the desktop plan and its lightbox with the site theme", async () => {
+  it("switches the dashboard diagram and its lightbox with the site theme", async () => {
     document.documentElement.dataset.theme = "light";
     renderSellpath();
-    const trigger = screen.getByRole("button", { name: /View larger image: Sellpath dashboard desktop plan/ });
-    expect(within(trigger).getByRole("img")).toHaveAttribute("src", "/images/projects/sellpath-dashboard-drawing.svg");
+    const trigger = screen.getByRole("button", { name: /View larger image: Before and after dashboard diagram/ });
+    expect(within(trigger).getByRole("img")).toHaveAttribute("src", "/images/projects/sellpath-dashboard-steady.svg");
     await act(async () => { document.documentElement.dataset.theme = "dark"; });
-    await waitFor(() => expect(within(trigger).getByRole("img")).toHaveAttribute("src", "/images/projects/sellpath-dashboard-drawing-dark.svg"));
+    await waitFor(() => expect(within(trigger).getByRole("img")).toHaveAttribute("src", "/images/projects/sellpath-dashboard-steady-dark.svg"));
     fireEvent.click(trigger);
     const dialog = screen.getByRole("dialog", { name: "Expanded project image" });
-    expect(within(dialog).getByRole("img")).toHaveAttribute("src", "/images/projects/sellpath-dashboard-drawing-dark.svg");
+    expect(within(dialog).getByRole("img")).toHaveAttribute("src", "/images/projects/sellpath-dashboard-steady-dark.svg");
     fireEvent.keyDown(window, { key: "Escape" });
     await act(async () => { document.documentElement.dataset.theme = "light"; });
-    await waitFor(() => expect(within(trigger).getByRole("img")).toHaveAttribute("src", "/images/projects/sellpath-dashboard-drawing.svg"));
+    await waitFor(() => expect(within(trigger).getByRole("img")).toHaveAttribute("src", "/images/projects/sellpath-dashboard-steady.svg"));
     fireEvent.click(trigger);
-    expect(within(screen.getByRole("dialog")).getByRole("img")).toHaveAttribute("src", "/images/projects/sellpath-dashboard-drawing.svg");
+    expect(within(screen.getByRole("dialog")).getByRole("img")).toHaveAttribute("src", "/images/projects/sellpath-dashboard-steady.svg");
   });
 
   it.each([0, 1, 2])("keeps image %i clickable to open the preview", (index) => {

@@ -5,7 +5,7 @@
 .history { display: grid; grid-column: 1 / -1; grid-row: 1 / span 3; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); grid-template-rows: subgrid; gap: .75rem clamp(1.5rem, 4vw, 4rem); min-width: 0; }
 .content { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: subgrid; align-self: start; min-width: 0; }
 .storyColumn { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: .75rem; min-width: 0; align-self: start; }
-.readingEstimate { align-self: flex-end; margin: 0; color: var(--text-muted); font-size: .75rem; line-height: 1rem; }
+.readingEstimate { align-self: flex-end; margin: 0; color: var(--text-muted); font-size: .75rem; line-height: 1rem; font-variant-numeric: tabular-nums; }
 .story { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; align-self: start; min-width: 0; }
 .paragraph { position: relative; display: block; padding: 0; min-height: 44px; border: 0; background: none; color: var(--text); font-weight: 400; font-family: var(--font-regular), sans-serif; font-size: 16px; line-height: 26px; text-align: left; width: 100%; }
 .paragraphSelect { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; color: inherit; pointer-events: none; z-index: 1; }
@@ -86,6 +86,7 @@
     animation-play-state: paused;
   }
   .history[data-running="true"] .beat[data-active="true"] .word { animation-play-state: running; }
+  .history[data-complete="true"] .beat[data-active="true"] .word { animation: none; opacity: 1; }
   @keyframes wordReveal { from { opacity: .15; } to { opacity: 1; } }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -115,10 +116,13 @@
 
 
 .story { position: relative; padding-bottom: 1.75rem; }
-.pauseCue { position: absolute; right: 0; bottom: 0; display: flex; }
-.playbackButton { position: relative; display: inline-flex; align-items: center; gap: .375rem; border: 0; padding: 0; background: none; color: var(--text-muted); font-family: inherit; font-size: .75rem; line-height: 1rem; cursor: pointer; transition: color 120ms ease; }
+.pauseCue { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: 1rem; }
+.playbackButton { position: relative; display: inline-flex; align-items: center; gap: .375rem; border: 0; padding: 0; background: none; color: var(--text-muted); font-family: inherit; font-size: .75rem; line-height: 1rem; cursor: pointer; transition: color 150ms ease, background-color 150ms ease, transform 150ms cubic-bezier(.25, .46, .45, .94); }
 .playbackButton::before { content: ""; position: absolute; inset: 50% -.5rem auto; height: max(100%, 44px); min-width: 44px; transform: translateY(-50%); }
 .playbackButton:hover { color: var(--text); }
+.playbackButton:active { transform: scale(.97); }
+.speedButton { padding: .125rem .375rem; margin: -.125rem -.375rem; border-radius: .25rem; font-variant-numeric: tabular-nums; }
+.speedButton[aria-pressed="true"] { color: var(--text); background: color-mix(in srgb, var(--text) 10%, transparent); }
 
 /* Reserve a separate AI row so arrivals never cover the collected skills or shift the photo. */
 .aiStack { grid-area: 2 / 1; display: flex; flex-wrap: wrap; gap: 4px; list-style: none; padding: 0; margin: 0; }
@@ -127,61 +131,37 @@
   .history[data-keyboard="false"] .skillList { transition: opacity 320ms ease, filter 320ms cubic-bezier(.22, 1, .36, 1); }
   .history[data-keyboard="false"] .skills[data-ai-era="true"] .skillList { transition: opacity 1800ms cubic-bezier(.645, .045, .355, 1), filter 1800ms cubic-bezier(.645, .045, .355, 1); }
   .skills[data-ai-era="true"] .skillList { filter: blur(2px); }
-  .skills[data-ai-era="true"] .skillList .chip {
-    transform: scale(.985);
-    transition: transform 320ms cubic-bezier(.19, 1, .22, 1), border-color 180ms ease, background-color 180ms ease;
-  }
-  /* Once auto-reading ends, allow a snappy rack-focus pull when inspecting the blurred stack. */
+  /* Once auto-reading ends, let the blurred stack glide smoothly into focus on inspection
+     while keeping the AI workflow stack below crisp and unaffected. */
   .history[data-complete="true"] .skills[data-ai-era="true"] .skillList {
-    transition: opacity 340ms cubic-bezier(.25, .46, .45, .94), filter 360ms cubic-bezier(.25, .46, .45, .94);
+    will-change: opacity, filter;
+    transition: opacity 450ms ease, filter 450ms ease;
   }
-  .history[data-complete="true"] .skills[data-ai-era="true"] .aiStack {
-    transition: opacity 300ms cubic-bezier(.19, 1, .22, 1), filter 300ms cubic-bezier(.19, 1, .22, 1);
+  .history[data-complete="true"] .skills[data-ai-era="true"] .skillList .chip {
+    transition: border-color 200ms ease, background-color 200ms ease;
   }
   .history[data-complete="true"] .skills[data-ai-era="true"][data-skills-revealed="true"] .skillList {
     opacity: 1;
     filter: blur(0px);
-    transition: opacity 260ms cubic-bezier(.19, 1, .22, 1), filter 320ms cubic-bezier(.19, 1, .22, 1);
-  }
-  .history[data-complete="true"] .skills[data-ai-era="true"][data-skills-revealed="true"] .skillList .chip {
-    transform: scale(1);
-  }
-  .history[data-complete="true"] .skills[data-ai-era="true"][data-skills-revealed="true"] .aiStack {
-    opacity: .42;
-    filter: blur(.6px);
   }
 }
 @media (hover: hover) and (pointer: fine) {
   .history[data-complete="true"] .skills[data-ai-era="true"] .skillList:hover {
     opacity: 1;
     filter: blur(0px);
-    transition: opacity 260ms cubic-bezier(.19, 1, .22, 1), filter 320ms cubic-bezier(.19, 1, .22, 1);
-  }
-  .history[data-complete="true"] .skills[data-ai-era="true"] .skillList:hover .chip {
-    transform: scale(1);
   }
   .history[data-complete="true"] .skills[data-ai-era="true"] .skillList:hover .chip:hover {
     border-color: color-mix(in srgb, var(--text) 28%, var(--border));
     background: var(--surface);
   }
-  .history[data-complete="true"] .skills[data-ai-era="true"]:has(.skillList:hover) .aiStack {
-    opacity: .42;
-    filter: blur(.6px);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .history[data-keyboard="false"] .skillList { transition: opacity 120ms ease; }
-  .history[data-complete="true"] .skills[data-ai-era="true"] .aiStack { transition: opacity 160ms ease; }
+  .history[data-complete="true"] .skills[data-ai-era="true"] .skillList { transition: opacity 180ms ease; }
   .history[data-complete="true"] .skills[data-ai-era="true"][data-skills-revealed="true"] .skillList { opacity: 1; }
-  .history[data-complete="true"] .skills[data-ai-era="true"][data-skills-revealed="true"] .aiStack { opacity: .45; }
   @media (hover: hover) and (pointer: fine) {
     .history[data-complete="true"] .skills[data-ai-era="true"] .skillList:hover {
       opacity: 1;
-      filter: none;
-      transition: opacity 160ms ease;
-    }
-    .history[data-complete="true"] .skills[data-ai-era="true"]:has(.skillList:hover) .aiStack {
-      opacity: .45;
       filter: none;
     }
   }

@@ -403,10 +403,87 @@ test("hovering the blurred skill stack after auto reading ends reveals it smooth
   await earlier.hover();
   await expect(earlier).toHaveCSS("opacity", "1");
   await expect(earlier).toHaveCSS("filter", "blur(0px)");
-  await expect(ai).toHaveCSS("opacity", "0.42");
+  await expect(ai).toHaveCSS("opacity", "1");
+  await expect(ai).toHaveCSS("filter", "none");
 
   await page.mouse.move(0, 0);
   await expect(earlier).toHaveCSS("opacity", "0.24");
   await expect(earlier).toHaveCSS("filter", "blur(2px)");
   await expect(ai).toHaveCSS("opacity", "1");
+  await expect(ai).toHaveCSS("filter", "none");
+});
+
+test("skip button next to pause reveals the entire story, stack, and final photo immediately", async ({ page }) => {
+  await page.goto("/about");
+  const story = page.getByRole("region", { name: "My story" });
+  const pause = page.getByRole("button", { name: "Pause story" });
+  const skip = page.getByRole("button", { name: "Skip story" });
+  await expect(story).toHaveAttribute("data-running", "true");
+  await expect(pause).toBeVisible();
+  await expect(skip).toHaveText("Skip");
+  const pauseBox = (await pause.boundingBox())!;
+  const skipBox = (await skip.boundingBox())!;
+  expect(skipBox.x).toBeGreaterThan(pauseBox.x + pauseBox.width);
+  expect(Math.abs(skipBox.y - pauseBox.y)).toBeLessThan(4);
+
+  await skip.click();
+  await expect(story).toHaveAttribute("data-complete", "true");
+  await expect(story).toHaveAttribute("data-running", "false");
+  await expect(story).toHaveAttribute("data-reading-beat", "10");
+  await expect(skip).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Replay story" })).toHaveText("Replay");
+  await expect(page.locator("figure").getByRole("img")).toHaveAttribute("src", /profile1/);
+  await expect(page.locator('[data-skill][aria-hidden="false"]')).toHaveCount(12);
+  await expect(page.locator('[data-ai-tool][aria-hidden="false"]')).toHaveCount(4);
+  await expect(page.locator("[data-skill-flight]")).toHaveCount(0);
+  const allWordsOpaque = await page.locator("[data-beat] [data-reading-word]").evaluateAll(nodes =>
+    nodes.every(node => Number(getComputedStyle(node).opacity) === 1),
+  );
+  expect(allWordsOpaque).toBe(true);
+
+  const earlier = page.getByRole("list", { name: "Collected skills" });
+  await earlier.hover();
+  await expect(earlier).toHaveCSS("opacity", "1");
+  await expect(earlier).toHaveCSS("filter", "blur(0px)");
+
+  await page.getByRole("button", { name: "Replay story" }).click();
+  await expect(story).toHaveAttribute("data-complete", "false");
+  await expect(story).toHaveAttribute("data-reading-beat", "0");
+  await expect(page.getByRole("button", { name: "Pause story" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "2× speed" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Skip story" })).toBeVisible();
+});
+
+test("2x toggle next to pause accelerates playback and updates reading estimate", async ({ page }) => {
+  await page.goto("/about");
+  const story = page.getByRole("region", { name: "My story" });
+  const pause = page.getByRole("button", { name: "Pause story" });
+  const speed = page.getByRole("button", { name: "2× speed" });
+  const skip = page.getByRole("button", { name: "Skip story" });
+  await expect(story).toHaveAttribute("data-running", "true");
+  await expect(speed).toHaveText("2×");
+  await expect(speed).toHaveAttribute("aria-pressed", "false");
+
+  const pauseBox = (await pause.boundingBox())!;
+  const speedBox = (await speed.boundingBox())!;
+  const skipBox = (await skip.boundingBox())!;
+  expect(speedBox.x).toBeGreaterThan(pauseBox.x + pauseBox.width);
+  expect(skipBox.x).toBeGreaterThan(speedBox.x + speedBox.width);
+  expect(Math.abs(speedBox.y - pauseBox.y)).toBeLessThan(4);
+
+  const estimate = page.locator("p", { hasText: /sec read$/ });
+  const normalEstimate = await estimate.textContent();
+
+  await speed.click();
+  await expect(speed).toHaveAttribute("aria-pressed", "true");
+  await expect(estimate).not.toHaveText(normalEstimate!);
+  const ratesAt2x = await page.locator('[data-beat="0"] [data-reading-word]').evaluateAll(nodes =>
+    nodes.flatMap(node => node.getAnimations().map(animation => animation.playbackRate)),
+  );
+  expect(ratesAt2x.length).toBeGreaterThan(0);
+  expect(ratesAt2x.every(rate => rate === 2)).toBe(true);
+
+  await speed.click();
+  await expect(speed).toHaveAttribute("aria-pressed", "false");
+  await expect(estimate).toHaveText(normalEstimate!);
 });

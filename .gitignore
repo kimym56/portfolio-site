@@ -59,5 +59,9 @@ next-env.d.ts
 
 # local-only prototypes (kept out of git & deployments)
 /app/prototypes/
+/components/prototypes-dev-gate.tsx
 /components/sellpath-prototypes/
+/lib/prototypes.ts
+/tests/unit/components/prototypes-dev-gate.test.tsx
 /public/images/projects/proto-sellpath-*.svg
+/public/images/projects/proto-sellpath-*.png

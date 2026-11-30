@@ -127,7 +127,7 @@ it.each(["left", "right", "none"] as const)(
     expect(note.closest("figure")).toBeNull();
     expect(note.parentElement).toContainElement(screen.getByText("Sellpath overview"));
     expect(screen.getAllByTestId("project-papers")).toHaveLength(1);
-    expect(within(note).getByRole("region", { name: "Design decisions · Sellpath" })).toBeVisible();
+    expect(within(note).getByRole("region", { name: "Design decisions: Sellpath" })).toBeVisible();
     expect(within(note).queryByRole("button", { name: /story/i })).not.toBeInTheDocument();
     const viewToggle = screen.getByRole("button", { name: "Switch to layered view" });
     expect(viewToggle.closest("header")).toBeNull();

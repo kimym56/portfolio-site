@@ -151,5 +151,13 @@ export function useAboutReading(timings: readonly ReturnType<typeof getAboutRead
     setComplete(false);
     setPlaying(play);
   }, []);
-  return { beat, revision, readComplete, setReadingComplete, playing, complete, running, setPlaying, reset };
+  const finish = useCallback(() => {
+    generation.current += 1;
+    setPosition(current => ({ beat: timings.length - 1, revision: current.revision + 1, readComplete: true }));
+    elapsed.current = 0;
+    collected.current = true;
+    setComplete(true);
+    setPlaying(false);
+  }, [timings.length]);
+  return { beat, revision, readComplete, setReadingComplete, playing, complete, running, setPlaying, reset, finish };
 }

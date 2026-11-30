@@ -78,7 +78,7 @@ describe("ProjectPapers", () => {
   it("keeps project content and design decisions visible without changing their titles", () => {
     render(papers(true));
     const overview = screen.getByRole("region", { name: "Sellpath project details" });
-    const ux = screen.getByRole("region", { name: "Design decisions · Sellpath" });
+    const ux = screen.getByRole("region", { name: "Design decisions: Sellpath" });
     expect(within(overview).getByText("The project scope and implementation.")).toBeVisible();
     for (const section of perspective) {
       expect(within(ux).getByRole("heading", { name: section.title })).toBeVisible();

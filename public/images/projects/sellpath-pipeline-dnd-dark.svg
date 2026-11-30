@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="600" viewBox="0 0 850 600" role="img" aria-labelledby="title desc">
+<title id="title">Pairing native drag physics with menu-based stage moves</title>
+<desc id="desc">Left column shows Pragmatic Drag-and-Drop with 0.4 source opacity, preserveOffsetOnSource native drag preview, closest-edge drop indicator, and horizontal window auto-scroll. Right column shows the card overflow menu dispatching the same moveCard transition for keyboard and trackpad parity.</desc>
+<defs>
+  <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.32"/>
+  </filter>
+  <pattern id="dot-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="0.9" fill="var(--wire)" opacity="0.65"/>
+  </pattern>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--wire-hi)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arr-accent" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arr-warn" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--warn)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  
+</defs>
+<style>
+svg{color-scheme:dark;--tray-bg:rgba(255,255,255,0.03);--tray-stroke:#2f2f2c;--card-bg:#21211f;--card-stroke:#353531;--bar:#32322e;--skel:#373732;--skel-hi:#4d4d47;--wire:#3c3c38;--wire-hi:#6b6a63;--accent:#38bdf8;--accent-soft:rgba(56,189,248,0.14);--warn:#f87171;--warn-soft:rgba(248,113,113,0.13);--ink:#ededeb;--muted:#8f8e88}
+text{font-variant-numeric:tabular-nums}
+.tray{fill:var(--tray-bg);stroke:var(--tray-stroke);stroke-width:1.25}
+.card{fill:var(--card-bg);stroke:var(--card-stroke);stroke-width:1.25;filter:url(#sh)}
+.well{fill:var(--tray-bg);stroke:var(--card-stroke);stroke-width:1.25;stroke-dasharray:4 5}
+.well-grid{fill:url(#dot-grid);stroke:var(--card-stroke);stroke-width:1.25;stroke-dasharray:4 5}
+.pill-out{fill:var(--tray-bg);stroke:var(--tray-stroke);stroke-width:1.25}
+.pill-in{fill:var(--card-bg);stroke:var(--card-stroke);stroke-width:1.25}
+.pill-accent{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.25}
+.pill-warn{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.25}
+.node{fill:var(--card-bg);stroke:var(--card-stroke);stroke-width:1.25;filter:url(#sh)}
+.node-accent{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.35}
+.node-warn{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.35}
+.node-ghost{fill:var(--tray-bg);stroke:var(--wire-hi);stroke-width:1.25;stroke-dasharray:4 4}
+.bar{fill:var(--bar);stroke:none}
+.bar-accent{fill:var(--accent);stroke:none}
+.wire{fill:none;stroke:var(--wire-hi);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.wire-accent{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wire-warn{fill:none;stroke:var(--warn);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wire-dash{fill:none;stroke:var(--wire);stroke-width:1.25;stroke-dasharray:4 6}
+.wire-flow{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 6;stroke-linecap:round;animation:dashCrawl 1.8s linear infinite}
+.wire-loop{fill:none;stroke:var(--warn);stroke-width:1.6;stroke-dasharray:5 5;stroke-linecap:round;animation:dashCrawl 1.5s linear infinite}
+.guide{fill:none;stroke:var(--accent);stroke-width:1.35;stroke-linecap:round}
+.guide-m{fill:none;stroke:var(--wire-hi);stroke-width:1.25;stroke-linecap:round}
+.port{fill:var(--card-bg);stroke:var(--wire-hi);stroke-width:1.4}
+.port-accent{fill:var(--accent);stroke:var(--card-bg);stroke-width:1.4}
+.port-warn{fill:var(--warn);stroke:var(--card-bg);stroke-width:1.4}
+.mono{font:500 12.5px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:0.04em;fill:var(--ink)}
+.mono-s{font:600 11.5px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fill:var(--ink)}
+.mono-m{font:500 11px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:0.03em;fill:var(--muted)}
+.mono-a{font:600 11px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:0.04em;fill:var(--accent)}
+.mono-a-hd{font:600 12.5px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:0.04em;fill:var(--accent)}
+.mono-w{font:600 11px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:0.04em;fill:var(--warn)}
+.lbl{font:500 14px Inter,-apple-system,BlinkMacSystemFont,sans-serif;fill:var(--ink)}
+.lbl-s{font:500 12.5px Inter,-apple-system,BlinkMacSystemFont,sans-serif;fill:var(--ink)}
+.lbl-muted{font:500 14px Inter,-apple-system,BlinkMacSystemFont,sans-serif;fill:var(--muted)}
+.sub{font:400 12px Inter,-apple-system,BlinkMacSystemFont,sans-serif;fill:var(--muted)}
+.sub-s{font:400 11px Inter,-apple-system,BlinkMacSystemFont,sans-serif;fill:var(--muted)}
+.pulse-soft{animation:softPulse 2.6s ease-in-out infinite}
+@keyframes dashCrawl{from{stroke-dashoffset:0}to{stroke-dashoffset:-22}}
+@keyframes softPulse{0%,100%{opacity:1}50%{opacity:0.48}}
+
+@media(prefers-reduced-motion:reduce){.wire-flow,.wire-loop,.pulse-soft{animation:none}}
+</style>
+
+<text x="222" y="48" text-anchor="middle" class="mono-a-hd">/DRAG AND DROP</text>
+<text x="628" y="48" text-anchor="middle" class="mono">/CARD MENU</text>
+<path d="M425 70V556" class="wire-dash"/>
+
+<!-- LEFT: Pragmatic DnD Physics -->
+<rect x="44" y="70" width="356" height="364" rx="18" class="tray"/>
+<rect x="50" y="76" width="344" height="352" rx="13" class="card"/>
+<text x="66" y="105" class="lbl">Direct Drag</text>
+<text x="378" y="105" text-anchor="end" class="mono-a">DRAG PREVIEW</text>
+
+<!-- Two Kanban columns -->
+<rect x="66" y="122" width="146" height="236" rx="12" class="well"/>
+<text x="80" y="144" class="mono-m">DISCOVERY (1)</text>
+
+<!-- Source card dimmed -->
+<g opacity="0.42">
+  <rect x="76" y="158" width="126" height="72" rx="9" class="node-ghost"/>
+  <text x="88" y="182" class="lbl-s">Meridian</text>
+  <text x="88" y="202" class="mono-m">$72K, 50%</text>
+  <text x="88" y="220" class="mono-m">DIMMED SOURCE</text>
+</g>
+
+<rect x="228" y="122" width="150" height="236" rx="12" class="well"/>
+<text x="242" y="144" class="mono-a">PROPOSAL (2)</text>
+
+<!-- Existing target card -->
+<rect x="238" y="158" width="130" height="62" rx="9" class="node"/>
+<text x="250" y="182" class="lbl-s">Atlas Rollout</text>
+<text x="250" y="202" class="mono-m">$120K, 60%</text>
+
+<!-- Closest-edge drop indicator line -->
+<circle cx="242" cy="233" r="4" class="port-accent"/>
+<path d="M246 233H366" class="wire-accent" stroke-width="2.5"/>
+<text x="366" y="250" text-anchor="end" class="mono-a">DROP LINE</text>
+
+<!-- Elevated native drag preview floating across columns -->
+<g transform="translate(154 256) rotate(-2)">
+  <rect x="0" y="0" width="132" height="66" rx="9" class="node-accent" filter="url(#sh)"/>
+  <text x="12" y="24" class="lbl-s">Meridian</text>
+  <text x="12" y="42" class="mono-a">$72K, 50%</text>
+  <text x="12" y="57" class="mono-m">offset preserved</text>
+  <!-- Pointer crosshair -->
+  <circle cx="96" cy="20" r="4" class="port-accent"/>
+</g>
+
+<!-- Drag path arc -->
+<path d="M168 194C198 206 206 232 216 254" class="wire-flow" marker-end="url(#arr-accent)"/>
+
+<!-- Bottom status pills -->
+<rect x="66" y="376" width="166" height="30" rx="9" class="pill-out"/>
+<rect x="69" y="379" width="160" height="24" rx="6.5" class="pill-accent"/>
+<text x="149" y="395" text-anchor="middle" class="mono-a">NATIVE DRAG PREVIEW</text>
+
+<rect x="240" y="376" width="138" height="30" rx="9" class="pill-out"/>
+<rect x="243" y="379" width="132" height="24" rx="6.5" class="pill-in"/>
+<text x="309" y="395" text-anchor="middle" class="mono-m">AUTO-SCROLL →</text>
+
+<!-- LEFT: Auto-scroll strip -->
+<rect x="44" y="454" width="356" height="102" rx="18" class="tray"/>
+<rect x="50" y="460" width="344" height="90" rx="13" class="card"/>
+<text x="66" y="484" class="lbl">Horizontal Auto-Scroll</text>
+<text x="378" y="484" text-anchor="end" class="mono-m">EDGE SCROLL</text>
+<text x="66" y="505" class="sub-s">Scrolls wide boards when dragging near viewport edge</text>
+<rect x="66" y="516" width="312" height="22" rx="7" class="well"/>
+<path d="M84 527H360" class="wire-flow" marker-end="url(#arr-accent)"/>
+
+<!-- RIGHT: Accessible Card Action Menu -->
+<rect x="450" y="70" width="356" height="364" rx="18" class="tray"/>
+<rect x="456" y="76" width="344" height="352" rx="13" class="card"/>
+<text x="472" y="105" class="lbl">Card Actions Menu</text>
+<text x="784" y="105" text-anchor="end" class="mono-m">NO DRAG NEEDED</text>
+
+<rect x="472" y="122" width="312" height="236" rx="12" class="well"/>
+
+<!-- Card with highlighted overflow trigger -->
+<rect x="488" y="136" width="280" height="62" rx="10" class="node"/>
+<text x="504" y="160" class="lbl-s">Meridian cloud expansion</text>
+<text x="504" y="182" class="mono-m">Jordan Lee, $72K, 50%</text>
+<rect x="728" y="146" width="28" height="28" rx="7" class="pill-accent"/>
+<circle cx="742" cy="155" r="1.5" fill="var(--accent)"/>
+<circle cx="742" cy="160" r="1.5" fill="var(--accent)"/>
+<circle cx="742" cy="165" r="1.5" fill="var(--accent)"/>
+
+<!-- Popover menu anchored cleanly below card -->
+<rect x="572" y="198" width="194" height="148" rx="11" class="card"/>
+<text x="588" y="221" class="sub">Delete</text>
+<path d="M584 232H754" class="wire-dash"/>
+<rect x="582" y="241" width="174" height="28" rx="7" class="pill-accent"/>
+<text x="594" y="259" class="mono-a">Move to Proposal ↵</text>
+<text x="594" y="290" class="sub">Move to Negotiation</text>
+<text x="594" y="318" class="sub">Move to Closed Won</text>
+
+<rect x="472" y="376" width="164" height="30" rx="9" class="pill-out"/>
+<rect x="475" y="379" width="158" height="24" rx="6.5" class="pill-accent"/>
+<text x="554" y="395" text-anchor="middle" class="mono-a">KEYBOARD ACCESSIBLE</text>
+
+<rect x="646" y="376" width="138" height="30" rx="9" class="pill-out"/>
+<rect x="649" y="379" width="132" height="24" rx="6.5" class="pill-in"/>
+<text x="715" y="395" text-anchor="middle" class="mono-m">TRACKPAD SAFE</text>
+
+<!-- RIGHT: Shared Handler card -->
+<rect x="450" y="454" width="356" height="102" rx="18" class="tray"/>
+<rect x="456" y="460" width="344" height="90" rx="13" class="card"/>
+<text x="472" y="486" class="lbl">Shared Board Context</text>
+<text x="784" y="486" text-anchor="end" class="mono-a">1 TRANSITION</text>
+<rect x="472" y="502" width="312" height="30" rx="8" class="pill-accent"/>
+<text x="628" y="521" text-anchor="middle" class="mono-a">Same stage-move handler</text>
+
+</svg>

@@ -189,7 +189,7 @@ export function ProjectPapers({
             </div>
           ))}
         </section>
-        <section className={styles.perspective} aria-label={`Design decisions · ${projectTitle}`} data-ink-front={contentInFront}>
+        <section className={styles.perspective} aria-label={`Design decisions: ${projectTitle}`} data-ink-front={contentInFront}>
           <span className={styles.label}>Design decisions</span>
           <div className={styles.body} data-testid="project-ux-perspective">
             {perspective.map(renderPerspectiveRow)}

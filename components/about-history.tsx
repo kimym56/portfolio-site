@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { FastForward, ImagePlay, Pause, Play, Rabbit, RotateCcw, Snail, Turtle, Zap } from "lucide-react";
+import { FastForward, ImagePlay, Pause, Play, Rabbit, RotateCcw, SkipForward, Snail, Turtle, Zap } from "lucide-react";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { SITE_COPY } from "@/lib/site-copy";
 import { useDevFeaturesEnabled } from "./dev-features-toggle";
@@ -15,7 +15,8 @@ const beats = chapters.flatMap((chapter, paragraph) => chapter.beats.map(beat =>
 const schedules = beats.map(beat => buildAboutBeatSchedule(beat.parts));
 const aiTools = SITE_COPY.about.techStack.map(item => item.label);
 const aiToolSet = new Set(aiTools);
-const labels = [...new Set(beats.flatMap(beat => beat.parts.flatMap(part => part.skills ?? [])))].filter(skill => !aiToolSet.has(skill));
+const allSkills = beats.flatMap(beat => beat.parts.flatMap(part => part.skills ?? []));
+const labels = [...new Set(allSkills)].filter(skill => !aiToolSet.has(skill));
 const timings = schedules.map(schedule => getAboutReadingTiming(
   schedule.readEnd,
   0,
@@ -68,6 +69,7 @@ export function AboutHistory() {
   const [readyImages, setReadyImages] = useState<string[]>([]);
   const [failedImages, setFailedImages] = useState<string[]>([]);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const playbackButtonRef = useRef<HTMLButtonElement>(null);
   const sources = useRef(new Map<string, HTMLSpanElement>());
   const story = useRef<HTMLOListElement>(null);
   const readySources = useRef<SourceReadiness | null>(null);
@@ -156,14 +158,14 @@ export function AboutHistory() {
   }, [earn, environment]);
   const collectAiOnAdvance = useCallback(() => {}, []);
   const reading = useAboutReading(timings, environment === "visible" && (readyImages.includes(image) || failedImages.includes(image)), environment === "reduced", collectAiOnAdvance, settle, effectivePlaybackRate);
-  const { beat: readingBeat, revision: readingRevision, running: readingRunning, setReadingComplete } = reading;
+  const { beat: readingBeat, revision: readingRevision, running: readingRunning, complete: readingComplete, setReadingComplete } = reading;
   useLayoutEffect(() => {
     playbackRateRef.current = effectivePlaybackRate;
     applyAnimationRate(story.current?.getAnimations?.({ subtree: true }), effectivePlaybackRate);
     for (const { animations } of flights.current.values()) applyAnimationRate(animations, effectivePlaybackRate);
   }, [effectivePlaybackRate, readingBeat, readingRevision]);
   useLayoutEffect(() => {
-    if (environment !== "visible") return;
+    if (environment !== "visible" || readingComplete) return;
     const active = story.current?.querySelector<HTMLElement>(`[data-beat="${readingBeat}"]`);
     if (readySources.current?.beat !== readingBeat || readySources.current.revision !== readingRevision) {
       readySources.current = { beat: readingBeat, revision: readingRevision, parts: new Map() };
@@ -219,7 +221,7 @@ export function AboutHistory() {
       }, () => ready.parts.delete(partIndex));
     });
     return () => { alive = false; cleanups.forEach(cleanup => cleanup()); };
-  }, [environment, readingBeat, readingRevision, setReadingComplete]);
+  }, [environment, readingBeat, readingRevision, readingComplete, setReadingComplete]);
   useLayoutEffect(() => {
     flushSources.current = () => {
       const ready = readySources.current;
@@ -297,10 +299,27 @@ export function AboutHistory() {
   const chapterHelp = `${environment === "reduced" ? "Select a chapter. " : ""}Use Left or Right arrow keys to select a chapter; Home or End to jump.`;
   const playbackLabel = reading.complete ? "Replay story" : reading.playing ? "Pause story" : "Resume story";
   const playbackText = reading.complete ? "Replay" : reading.playing ? "Pause" : "Resume";
+  const isFast = playbackRate === 2;
   function togglePlayback(fromKeyboard: boolean) {
     if (environment === "reduced") return;
     if (reading.complete) replay(fromKeyboard);
     else { setKeyboard(fromKeyboard); reading.setPlaying(!reading.playing); }
+  }
+  function toggleFastMode() {
+    if (environment === "reduced" || reading.complete) return;
+    setKeyboard(false);
+    setPlaybackRate(current => current === 2 ? 1 : 2);
+  }
+  function skip(fromKeyboard: boolean) {
+    if (environment === "reduced" || reading.complete) return;
+    setPreview(null);
+    setSkillsRevealed(false);
+    readySources.current = null;
+    settle();
+    earn(allSkills);
+    setKeyboard(fromKeyboard);
+    reading.finish();
+    if (fromKeyboard) playbackButtonRef.current?.focus();
   }
   function renderSlotChip(skill: string, isAiTool = false) {
     const visible = earned.includes(skill) && !flying.includes(skill);
@@ -374,7 +393,7 @@ export function AboutHistory() {
         </li>)}
         {environment === "visible" && (
           <li className={styles.pauseCue}>
-            <button type="button" className={styles.playbackButton} aria-label={playbackLabel} onClick={event => togglePlayback(event.detail === 0)}>
+            <button ref={playbackButtonRef} type="button" className={styles.playbackButton} aria-label={playbackLabel} onClick={event => togglePlayback(event.detail === 0)}>
               {reading.complete
                 ? <RotateCcw size={12} aria-hidden="true" />
                 : reading.playing
@@ -382,6 +401,24 @@ export function AboutHistory() {
                   : <Play size={12} fill="currentColor" aria-hidden="true" />}
               {playbackText}
             </button>
+            {!reading.complete && (
+              <>
+                <button
+                  type="button"
+                  className={`${styles.playbackButton} ${styles.speedButton}`}
+                  aria-label="2× speed"
+                  aria-pressed={isFast}
+                  onClick={() => toggleFastMode()}
+                >
+                  <FastForward size={12} fill="currentColor" aria-hidden="true" />
+                  2×
+                </button>
+                <button type="button" className={styles.playbackButton} aria-label="Skip story" onClick={event => skip(event.detail === 0)}>
+                  <SkipForward size={12} fill="currentColor" aria-hidden="true" />
+                  Skip
+                </button>
+              </>
+            )}
           </li>
         )}
       </ol>

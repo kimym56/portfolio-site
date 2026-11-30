@@ -104,59 +104,57 @@ export const PROJECTS: ProjectItem[] = [
     title: "Sellpath",
     uxPerspective: [
       {
-        title: "Understanding the day at a glance",
+        title: "Keeping the dashboard steady on repeat visits",
         body:
-          "Salespeople opening the dashboard need to see where they stand and what needs attention. We grouped performance, pipeline health, and daily activity into clear modules so users can take in a lot of information at a glance.",
+          "Salespeople open the dashboard in the morning and return to it throughout the day. If the page resets to gray loading boxes every time they come back, or reloads nearby cards when they change a time range, it feels slower than it is. I cached recent numbers locally so they appear right away and dim slightly while fresh data loads, with a manual Refresh button when needed. Keeping the Day/Week/Month toggle scoped to the performance card and loading lower charts on scroll leaves the rest of the page steady. Each card also includes an Ask Caddy button that sends its numbers straight to chat without retyping.",
+        // Related sellpath/ui commits: 53d6ef017 (#785), 2e20711a7 (#795), e58717957 (#930), 85b36b639 (#1620), d7657a926 (#1726), f56599fcf (#1736).
         image: {
-          src: "/images/projects/sellpath-dashboard-drawing-dark.svg",
-          lightSrc: "/images/projects/sellpath-dashboard-drawing.svg",
-          alt: "Sellpath dashboard desktop plan showing modular cards, the navigation shell, and measured regions",
-          caption: "Desktop plan · modular cards within a shared dashboard layout.",
+          src: "/images/projects/sellpath-dashboard-steady-dark.svg",
+          lightSrc: "/images/projects/sellpath-dashboard-steady.svg",
+          alt: "Before and after dashboard diagram contrasting global skeleton flashes and reloading siblings against cached numbers dimmed while updating, a local Day/Week/Month toggle, steady and deferred siblings, and an Ask Caddy button",
+          caption: "Before and after: cached numbers stay readable while updating, local filters leave nearby cards alone, and Ask Caddy sends card data to chat.",
           width: 850,
           height: 600,
         },
       },
       {
-        title: "Keeping customer context beside the call",
+        title: "Switching work modes without dropping the live call",
         body:
-          "The Activity Modal keeps customer records and call context beside the conversation. I built resizable desktop panels and labeled Details and Chat views on mobile, so salespeople could consult context within the same activity. Earlier call-detail sketches explored separate areas for plan progress, Caddy assistance, and transcription. The drawing abstracts the shared layout principle: give each stream a place while keeping the call in view.",
-        // Lark export: voice-and-calls/call-detail-ux-sketch/Untitled.md.
+          "During a live call, salespeople often need to check account research, files, tasks, or email. Navigating to separate pages closes the call view and hides the live transcript right when the buyer is talking. I wired the top mode bar to swap only the left pane and its toolbar optimistically while keeping the customer header, WebRTC call session, and right-hand conversation open. If the backend update fails, the mode rolls back cleanly. Keeping the call UI mounted across modes uses more memory, but lets users switch tasks mid-call without interrupting the conversation.",
         image: {
-          src: "/images/projects/sellpath-context-layout-dark.svg",
-          lightSrc: "/images/projects/sellpath-context-layout.svg",
-          alt: "Activity layout diagram keeping customer details beside the conversation on desktop, with both views available inside one mobile activity",
-          caption: "Context and conversation · one activity across screen sizes.",
+          src: "/images/projects/sellpath-activity-modes-dark.svg",
+          lightSrc: "/images/projects/sellpath-activity-modes.svg",
+          alt: "Before and after diagram contrasting leaving the Call modal for a separate Research page against switching Call and Research inside one Activity Modal while the customer header, live call, and right-hand Conversation stay open",
+          caption: "Before and after: only the left pane swaps across Call, Email, Research, Files, and Task while the live call stays open.",
           width: 850,
-          height: 650,
+          height: 600,
         },
       },
       {
-        title: "Making short waits understandable",
+        title: "Keeping live AI coaching out of the way until needed",
         body:
-          "A connected call, an arriving transcript, and a generated suggestion have different readiness states. I kept pending feedback beside the relevant message and made suggested replies editable before sending. My July 31 notes compared SSE status updates with a WebRTC data connection when live transcription required that connection anyway. My frontend work included SSE integration and the later call UI/WebRTC migration; the drawing shows the separate streams the interface has to communicate.",
-        // Lark export: voice-and-calls/call-status-meeting/Jul 31 Meeting Notes.md.
-        // Related implementation references in the source README: 5adb934a6, ae82773cf.
+          "Expanding multi-line AI suggestions beneath every customer message pushes the live transcript off-screen while the salesperson is still listening. I kept messages compact by default, showing only a small C badge beside the bubble when coaching is available. Clicking it expands suggested replies inline, opening a card brings up the full coaching panel beside the feed, and switching to Highlights filters down to coached messages only. Picking a reply inserts it into Talk to Caddy as an editable draft instead of sending it automatically. It takes one extra click during a fast call, but keeps the transcript easy to follow.",
         image: {
-          src: "/images/projects/sellpath-readiness-states-dark.svg",
-          lightSrc: "/images/projects/sellpath-readiness-states.svg",
-          alt: "Three independent status tracks: a connected call, an arriving transcript, and a pending suggestion",
-          caption: "Call, transcript, suggestion · each has its own readiness.",
+          src: "/images/projects/sellpath-chat-coaching-dark.svg",
+          lightSrc: "/images/projects/sellpath-chat-coaching.svg",
+          alt: "Before and after diagram contrasting auto-expanded AI coaching cards burying the live transcript against compact bubbles with small C badges that expand a suggested reply on click and insert an editable draft into Talk to Caddy",
+          caption: "Before and after: small C badges keep the live transcript readable while Highlights and editable draft replies stay one click away.",
           width: 850,
-          height: 650,
+          height: 600,
         },
       },
       {
-        title: "Choosing when an attachment leaves the browser",
+        title: "Supporting both drag-and-drop and menu stage moves",
         body:
-          "A selected file may never be sent. Uploading immediately can leave unused files in storage; sending base64 with the message, as the implementation did at the time, requires backend processing. I proposed holding the attachment locally until Send, then uploading it and passing its path with the message. That keeps abandoned drafts local, though it adds upload time when the user hits Send.",
-        // Lark export: task-workflows/file-upload-in-chat/File Upload in Chat.md.
+          "Dragging deal cards across a wide horizontal pipeline breaks down quickly when previews jump to the cursor corner, drop targets land in the wrong slot, or keyboard and trackpad users get stuck. Using Pragmatic Drag-and-Drop, I dimmed the source card, kept the native drag preview anchored to the exact grab point, added a clear drop indicator with horizontal edge auto-scroll, and wired Move to Stage items in each card’s menu to the same board handler. That way, every stage change works the same whether someone drags a card or uses the menu.",
+        // Related sellpath/ui components: KanbanBoard/board.tsx, KanbanBoard/card.tsx.
         image: {
-          src: "/images/projects/sellpath-attachment-boundary-dark.svg",
-          lightSrc: "/images/projects/sellpath-attachment-boundary.svg",
-          alt: "An attachment stays inside the browser until Send, then crosses the upload boundary into storage",
-          caption: "Hold locally, upload on Send · April 2024 proposal.",
+          src: "/images/projects/sellpath-pipeline-dnd-dark.svg",
+          lightSrc: "/images/projects/sellpath-pipeline-dnd.svg",
+          alt: "Two-column diagram showing direct drag-and-drop with a dimmed source card, anchored preview, drop indicator, and edge auto-scroll on the left versus the card menu triggering the same stage move on the right",
+          caption: "Drag-and-drop and menu moves: native drag previews and Move-to-Stage menus use the same board handler.",
           width: 850,
-          height: 650,
+          height: 600,
         },
       },
     ],
@@ -165,31 +163,31 @@ export const PROJECTS: ProjectItem[] = [
         id: "dashboard",
         title: "Dashboard",
         body:
-          "The dashboard is the salesperson’s starting point for the day. It brings performance, a morning overview, pipeline health, and recent activity into one workspace, helping users orient themselves and decide where to focus before opening a specific customer activity.",
+          "The dashboard is the salesperson’s starting point for the day. It brings performance, a morning overview, pipeline health, and recent activity into one view so users can check priorities before opening a specific customer activity.",
       },
       {
         id: "activity-modal",
         title: "Activity Modal",
         body:
-          "The Activity Modal is a workspace for a customer interaction. It combines CRM details and call context with summaries, engagement and sentiment information, and the conversation itself, giving salespeople a place to prepare, follow the call, and review what happened.",
+          "The Activity Modal is the main workspace for a customer call or follow-up. It combines CRM details and call context with summaries, engagement and sentiment data, and the live conversation, so salespeople can prepare, follow the call, and review notes in one place.",
       },
       {
         id: "chat-ui",
         title: "Chat UI",
         body:
-          "The chat UI brings call transcription, messages, and AI reply suggestions into a single conversation view. Speaker labels and timestamps identify each exchange, while Highlights and Voice Notes provide additional ways to revisit useful information. Suggested replies stay close to the message they support.",
+          "The chat UI combines call transcription, messages, and AI reply suggestions in one conversation view. Speaker labels and timestamps mark each message, while Highlights and Voice Notes make it easier to jump back to key moments. Suggested replies appear right next to the message they respond to.",
       },
       {
-        id: "dashboard-iteration",
-        title: "An earlier dashboard iteration",
+        id: "sales-pipeline-kanban",
+        title: "Sales Pipeline Kanban",
         body:
-          "My June 2024 redesign board organized task and app counts above weekly summaries and activity charts, with quick links and follow-up items in a side rail. It captures an earlier product stage centered on tasks and AI apps, while the sales dashboard above shows the later sales workflow. My contribution included the dashboard redesign and related frontend implementation, alongside the team’s evolving product direction.",
+          "The Sales Pipeline board lets salespeople organize active deals across customizable stages, filter by Top Deal or High Value, and inspect deal details in a slide-over panel. Cards can be dragged across columns or moved from each card’s action menu.",
       },
       {
         id: "project-meta",
         title: "Project facts",
         body:
-          "Team product · U.S. sales market. Frontend Engineer, Feb 2024–Jan 2026. Scope: dashboard and task interfaces, Activity Modal, chat, and live-call UI. Evidence: delivered interface screenshots and dated design artifacts, with proposals labeled in their sections. Sellpath is now Worksine, and the linked service has changed since I left.",
+          "Team product for the U.S. sales market. Frontend Engineer, Feb 2024–Jan 2026. Scope: dashboard and task interfaces, Activity Modal, chat, and live-call UI. Sellpath is now Worksine, and the linked service has changed since I left.",
       },
     ],
     role: "Frontend Engineer",
@@ -236,14 +234,13 @@ export const PROJECTS: ProjectItem[] = [
         height: 802,
       },
       {
-        // Lark export: dashboards/dashboard-redesign/Dashboard redesign.md.
-        // Related frontend redesign commit: 5b712de31.
         type: "image",
-        src: "/images/projects/sellpath-dashboard-redesign.png",
-        alt: "YongMin’s June 2024 dashboard redesign board with task and app metrics, weekly summaries, activity charts, and a quick-link side rail",
-        caption: "Original dashboard redesign board · June 2024 · earlier task-and-app product stage",
-        width: 1636,
-        height: 930,
+        src: "/images/projects/sellpath-pipeline-kanban.png",
+        lightSrc: "/images/projects/sellpath-pipeline-kanban-light.png",
+        alt: "Sellpath Sales Pipeline Kanban board showing Discovery, Proposal, Negotiation, and Closed Won columns with deal cards, values, close quarters, win probabilities, and status tags",
+        caption: "Sales Pipeline Kanban",
+        width: 2720,
+        height: 1412,
       },
     ],
     details: {
@@ -251,13 +248,13 @@ export const PROJECTS: ProjectItem[] = [
         "Helping salespeople keep customer context in view during a call. As a Frontend Engineer at Sellpath (Feb 2024–Jan 2026), I built dashboard, chat, and live-call interfaces with the product team, connecting CRM information, transcription, and AI assistance in the Activity Modal.",
       mobileSummary: "Helping salespeople keep customer context in view during a call.",
       whatThisProjectIs:
-        "Sellpath brings customer records, sales activity, and communication into one workspace for U.S. sales teams. The Activity Modal places engagement and sentiment information alongside the conversation it supports.",
+        "Sellpath brings customer records, sales activity, and communication into one workspace for U.S. sales teams. The Activity Modal places engagement and sentiment information alongside the live conversation.",
       whatIFocusedOn:
         "As a frontend engineer, I worked on the Activity Modal and related sales surfaces: customer summaries, analytics, chat, calls, transcription, and AI reply suggestions. The main interface constraint was fitting this information around an ongoing conversation at different screen sizes.",
       implementation:
         "My contribution included responsive modal layouts and frontend state for live communication, connecting WebSocket updates, WebRTC calls, and OpenAI API-based transcription across the dashboard, analytics, and chat views.",
       meta: [
-        "Context: Team product · U.S. sales market",
+        "Context: Team product, U.S. sales market",
         "Role: Frontend Engineer",
         "Period: Feb 2024–Jan 2026",
         "Scope: Activity Modal and related sales interfaces",

@@ -5,6 +5,7 @@ export interface NavCopy {
   about: string;
   projects: string;
   contact: string;
+  prototypes?: string;
 }
 
 export interface HomeCopy {
@@ -63,10 +64,22 @@ export interface ContactCopy {
   x: string;
 }
 
+export interface NotFoundCopy {
+  code: string;
+  title: string;
+  subtitle: string;
+  homeLink: string;
+  suggestionsLabel: string;
+  sheetStatus: string;
+  alignedStatus: string;
+  alignedNote: string;
+}
+
 export interface SiteCopy {
   nav: NavCopy;
   home: HomeCopy;
   about: AboutCopy;
   projects: ProjectsCopy;
   contact: ContactCopy;
+  notFound: NotFoundCopy;
 }

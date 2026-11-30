@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     ".superpowers/**",
     "plans/**",
     "output/**",
+    "app/prototypes/**",
+    "components/sellpath-prototypes/**",
   ]),
 ]);
 

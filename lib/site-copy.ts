@@ -6,6 +6,7 @@ export const SITE_COPY: SiteCopy = {
     about: "About Me",
     projects: "Projects",
     contact: "Contact",
+    prototypes: "Prototypes",
   },
   home: {
     rolePrefix: "I am a",
@@ -102,5 +103,15 @@ export const SITE_COPY: SiteCopy = {
     linkedin: "LinkedIn",
     github: "GitHub",
     x: "X",
+  },
+  notFound: {
+    code: "404",
+    title: "Page not found",
+    subtitle: "The page you’re looking for doesn’t exist or may have moved.",
+    homeLink: "Go home",
+    suggestionsLabel: "Or explore",
+    sheetStatus: "Not found",
+    alignedStatus: "On grid",
+    alignedNote: "Still 404, but at least it’s on the grid.",
   },
 };

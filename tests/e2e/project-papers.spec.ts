@@ -5,7 +5,7 @@ async function openProject(page: Page, title = "Sellpath") {
   await page.goto(`/projects?project=${id}`);
   const note = page.getByTestId("project-papers");
   await expect(note).toBeVisible();
-  await expect(note.getByRole("region", { name: `Design decisions · ${title === "dsskills" ? "DSSkills" : title}` })).toBeVisible();
+  await expect(note.getByRole("region", { name: `Design decisions: ${title === "dsskills" ? "DSSkills" : title}` })).toBeVisible();
   await expect.poll(() => note.evaluate(element => {
     for (let node: Element | null = element; node; node = node.parentElement) {
       if (node.getAnimations().some(animation => animation.playState === "running" || animation.pending)) return false;
@@ -105,7 +105,7 @@ for (const speed of [1, 4]) {
     const content = note.locator('[data-content-front="true"]');
     await expect(content).toHaveCount(count);
     await expect(image).toBeFocused();
-    await expect(note.getByRole("region", { name: "Design decisions · Sellpath" })).toHaveCSS("z-index", "6");
+    await expect(note.getByRole("region", { name: "Design decisions: Sellpath" })).toHaveCSS("z-index", "6");
     const samples = await content.evaluateAll(rows => rows.map(row => {
       const animations = row.getAnimations();
       animations.forEach(animation => animation.pause());
