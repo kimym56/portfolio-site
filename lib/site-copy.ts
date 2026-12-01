@@ -107,11 +107,7 @@ export const SITE_COPY: SiteCopy = {
   notFound: {
     code: "404",
     title: "Page not found",
-    subtitle: "The page you’re looking for doesn’t exist or may have moved.",
-    homeLink: "Go home",
-    suggestionsLabel: "Or explore",
-    sheetStatus: "Not found",
-    alignedStatus: "On grid",
-    alignedNote: "Still 404, but at least it’s on the grid.",
+    subtitle:
+      "Something’s missing here. You can’t fix the link, but you can fix the kerning.",
   },
 };

@@ -1,42 +1,14 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import NotFound from "@/app/not-found";
 
-const { usePathnameMock } = vi.hoisted(() => ({
-  usePathnameMock: vi.fn<() => string | null>(),
-}));
-
-vi.mock("next/link", () => ({
-  default: ({
-    children,
-    href,
-    ...props
-  }: {
-    children: React.ReactNode;
-    href: string;
-    [key: string]: unknown;
-  }) => (
-    <a href={href} {...props}>
-      {children}
-    </a>
-  ),
-}));
-
-vi.mock("next/navigation", () => ({
-  usePathname: usePathnameMock,
-}));
-
 describe("NotFound page", () => {
-  beforeEach(() => {
-    usePathnameMock.mockReturnValue("/missing-page");
-  });
-
   afterEach(() => {
     cleanup();
   });
 
-  it("renders the 404 heading, explanation, requested path, and recovery links", () => {
+  it("renders centered 404 copy without extra navigation links or pathname readout", () => {
     render(<NotFound />);
 
     expect(
@@ -44,57 +16,48 @@ describe("NotFound page", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "The page you’re looking for doesn’t exist or may have moved.",
+        "Something’s missing here. You can’t fix the link, but you can fix the kerning.",
       ),
     ).toBeInTheDocument();
-    expect(screen.getByText("/missing-page")).toBeInTheDocument();
 
-    expect(screen.getByRole("link", { name: "Go home" })).toHaveAttribute(
-      "href",
-      "/",
-    );
-    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute(
-      "href",
-      "/projects",
-    );
-    expect(screen.getByRole("link", { name: "About Me" })).toHaveAttribute(
-      "href",
-      "/about",
-    );
-    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute(
-      "href",
-      "/contact",
-    );
+    expect(screen.queryByRole("link", { name: "Go home" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Projects" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Check kerning" }),
+    ).not.toBeInTheDocument();
   });
 
-  it("omits the requested path readout for internal /_not-found renders", () => {
-    usePathnameMock.mockReturnValue("/_not-found");
-
-    render(<NotFound />);
-
-    expect(screen.queryByText("/_not-found")).not.toBeInTheDocument();
-  });
-
-  it("snaps the crooked 404 sheet onto the grid as an easter egg on activation", async () => {
+  it("plays through 404 -> WAVE -> TYPE rounds via keyboard", async () => {
     const user = userEvent.setup();
     render(<NotFound />);
 
-    const sheet = screen.getByRole("button", {
-      name: "Align the 404 sheet to the grid",
+    const glyph0 = screen.getByRole("button", {
+      name: /Kern the letter 0 in 404/,
     });
-    expect(sheet).toHaveAttribute("aria-pressed", "false");
-    expect(sheet).toHaveAttribute("data-aligned", "false");
+    glyph0.focus();
+    await user.keyboard("{ArrowLeft}{ArrowLeft}");
 
-    await user.click(sheet);
+    await user.click(screen.getByRole("button", { name: "Check kerning" }));
+    expect(screen.getByRole("status")).toHaveTextContent(/% · /);
 
-    expect(sheet).toHaveAttribute("aria-pressed", "true");
-    expect(sheet).toHaveAttribute("data-aligned", "true");
+    await user.click(screen.getByRole("button", { name: "Next word →" }));
+    const glyphA = screen.getByRole("button", {
+      name: /Kern the letter A in WAVE/,
+    });
     expect(
-      screen.getByText("Still 404, but at least it’s on the grid."),
+      screen.getByRole("button", { name: /Kern the letter V in WAVE/ }),
     ).toBeInTheDocument();
 
-    await user.keyboard("{Escape}");
-    expect(sheet).toHaveAttribute("aria-pressed", "false");
-    expect(sheet).toHaveAttribute("data-aligned", "false");
+    glyphA.focus();
+    await user.keyboard("{ArrowRight}");
+    await user.click(screen.getByRole("button", { name: "Check kerning" }));
+    await user.click(screen.getByRole("button", { name: "Next word →" }));
+
+    expect(
+      screen.getByRole("button", { name: /Kern the letter Y in TYPE/ }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Kern the letter P in TYPE/ }),
+    ).toBeInTheDocument();
   });
 });

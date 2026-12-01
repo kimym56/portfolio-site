@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import {
   useEffect,
   useRef,
@@ -11,23 +9,55 @@ import {
   type PointerEvent,
 } from "react";
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { SITE_COPY } from "@/lib/site-copy";
 import styles from "./not-found-page-content.module.css";
 
-const SUGGESTED_ROUTES = [
-  { href: "/projects", label: SITE_COPY.nav.projects },
-  { href: "/about", label: SITE_COPY.nav.about },
-  { href: "/contact", label: SITE_COPY.nav.contact },
-] as const;
+interface InnerGlyph {
+  char: string;
+  /** Target optical offset in em relative to font's native kerning position */
+  targetEm: number;
+  /** Starting scrambled offset in em */
+  startEm: number;
+}
 
-const REST_ROTATION = -2.2;
-const DRAG_LIMIT = 64;
-const DRAG_RESISTANCE = 0.22;
-const DRAG_THRESHOLD = 8;
-const SNAP_RADIUS = 22;
-const SPRING_SETTLE = { type: "spring" as const, duration: 0.5, bounce: 0.2 };
-const LIFT_EASE = [0.23, 1, 0.32, 1] as const;
+interface KernRound {
+  id: string;
+  first: string;
+  inner: readonly InnerGlyph[];
+  last: string;
+}
+
+const KERN_ROUNDS: readonly KernRound[] = [
+  {
+    id: "404",
+    first: "4",
+    inner: [{ char: "0", targetEm: -0.022, startEm: 0.145 }],
+    last: "4",
+  },
+  {
+    id: "WAVE",
+    first: "W",
+    inner: [
+      { char: "A", targetEm: 0, startEm: -0.085 },
+      { char: "V", targetEm: 0, startEm: 0.115 },
+    ],
+    last: "E",
+  },
+  {
+    id: "TYPE",
+    first: "T",
+    inner: [
+      { char: "Y", targetEm: 0, startEm: -0.08 },
+      { char: "P", targetEm: 0, startEm: 0.11 },
+    ],
+    last: "E",
+  },
+];
+
+const FALLBACK_FONT_PX = 160;
+const INTRO_DELAY_MS = 600;
+const INTRO_SPRING = { type: "spring" as const, duration: 0.65, bounce: 0.18 };
+const RESET_SPRING = { type: "spring" as const, duration: 0.5, bounce: 0.2 };
 
 const motionQuery = "(prefers-reduced-motion: reduce)";
 const subscribeMotion = (listener: () => void) => {
@@ -44,351 +74,443 @@ const getReducedMotion = () =>
     : false;
 const serverReducedMotion = () => false;
 
-function resist(value: number, limit: number) {
-  const abs = Math.abs(value);
-  if (abs <= limit) return value;
-  return Math.sign(value) * (limit + (abs - limit) * DRAG_RESISTANCE);
-}
-
-function unresist(value: number, limit: number) {
-  const abs = Math.abs(value);
-  if (abs <= limit) return value;
-  return Math.sign(value) * (limit + (abs - limit) / DRAG_RESISTANCE);
-}
-
 function clamp(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value));
 }
 
-function clampVelocity(value: number) {
-  return clamp(value, -600, 600);
+interface DraggableGlyphProps {
+  roundId: string;
+  char: string;
+  targetPx: number;
+  programmaticPx: number;
+  programmaticSeq: number;
+  programmaticSpring: typeof INTRO_SPRING | typeof RESET_SPRING | null;
+  limitPx: number;
+  checked: boolean;
+  ready: boolean;
+  showCue: boolean;
+  reducedMotion: boolean;
+  onStartInteraction: () => void;
+  onOffsetChange: (nextPx: number) => void;
+  onCheck: () => void;
 }
 
-function MissingSheetEasterEgg() {
-  const reducedMotion = useSyncExternalStore(
-    subscribeMotion,
-    getReducedMotion,
-    serverReducedMotion,
-  );
-  const [aligned, setAligned] = useState(false);
+function DraggableGlyph({
+  roundId,
+  char,
+  targetPx,
+  programmaticPx,
+  programmaticSeq,
+  programmaticSpring,
+  limitPx,
+  checked,
+  ready,
+  showCue,
+  reducedMotion,
+  onStartInteraction,
+  onOffsetChange,
+  onCheck,
+}: DraggableGlyphProps) {
   const [dragging, setDragging] = useState(false);
-  const [snapReady, setSnapReady] = useState(false);
-
   const dragRef = useRef<{
     pointerId: number;
     startClientX: number;
-    startClientY: number;
-    startX: number;
-    startY: number;
-    moved: boolean;
+    startOffset: number;
   } | null>(null);
-  const alignedRef = useRef(aligned);
-  const suppressClickRef = useRef(false);
 
-  useEffect(() => {
-    alignedRef.current = aligned;
-  }, [aligned]);
-
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotate = useMotionValue(REST_ROTATION);
-  const scale = useMotionValue(1);
-
+  const x = useMotionValue(programmaticPx);
   const transform = useTransform(
-    () =>
-      `translate3d(${x.get().toFixed(2)}px, ${y.get().toFixed(2)}px, 0) rotate(${rotate.get().toFixed(2)}deg) scale(${scale.get().toFixed(4)})`,
+    () => `translate3d(${x.get().toFixed(2)}px, 0, 0)`,
   );
 
-  const settleTo = (nextAligned: boolean, carryVelocity = false) => {
-    const targetRotate = nextAligned ? 0 : REST_ROTATION;
-    if (reducedMotion) {
+  // Sync programmatic transitions (post-render intro slip, reset, round change).
+  useEffect(() => {
+    if (programmaticSeq === 0) {
       x.stop();
-      y.stop();
-      rotate.stop();
-      scale.stop();
-      x.set(0);
-      y.set(0);
-      rotate.set(targetRotate);
-      scale.set(1);
+      x.set(programmaticPx);
       return;
     }
+    if (reducedMotion || !programmaticSpring) {
+      x.stop();
+      x.set(programmaticPx);
+    } else {
+      animate(x, programmaticPx, programmaticSpring);
+    }
+  }, [programmaticPx, programmaticSeq, programmaticSpring, reducedMotion, x]);
 
-    const vx = carryVelocity ? clampVelocity(x.getVelocity()) : 0;
-    const vy = carryVelocity ? clampVelocity(y.getVelocity()) : 0;
-    animate(x, 0, { ...SPRING_SETTLE, velocity: vx });
-    animate(y, 0, { ...SPRING_SETTLE, velocity: vy });
-    animate(rotate, targetRotate, SPRING_SETTLE);
-    animate(scale, 1, SPRING_SETTLE);
+  useEffect(() => () => x.stop(), [x]);
+
+  const applyOffset = (rawPx: number) => {
+    const clamped = Math.round(clamp(rawPx, -limitPx, limitPx));
+    x.stop();
+    x.set(clamped);
+    onOffsetChange(clamped);
   };
 
-  useEffect(() => {
-    if (!reducedMotion) return;
-    dragRef.current = null;
-    x.stop();
-    y.stop();
-    rotate.stop();
-    scale.stop();
-    x.set(0);
-    y.set(0);
-    rotate.set(alignedRef.current ? 0 : REST_ROTATION);
-    scale.set(1);
-  }, [reducedMotion, rotate, scale, x, y]);
-
-  useEffect(
-    () => () => {
-      x.stop();
-      y.stop();
-      rotate.stop();
-      scale.stop();
-    },
-    [rotate, scale, x, y],
-  );
-
   const handlePointerDown = (event: PointerEvent<HTMLButtonElement>) => {
-    if (
-      reducedMotion ||
-      dragRef.current ||
-      event.button !== 0 ||
-      !event.isPrimary
-    ) {
+    if (checked || dragRef.current || event.button !== 0 || !event.isPrimary) {
       return;
     }
-
+    onStartInteraction();
     x.stop();
-    y.stop();
-    rotate.stop();
-    scale.stop();
-    suppressClickRef.current = false;
-
     dragRef.current = {
       pointerId: event.pointerId,
       startClientX: event.clientX,
-      startClientY: event.clientY,
-      startX: unresist(x.get(), DRAG_LIMIT),
-      startY: unresist(y.get(), DRAG_LIMIT),
-      moved: false,
+      startOffset: x.get(),
     };
-
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch {
-      // jsdom or unsupported synthetic pointers
+      // ignore synthetic pointers
     }
     setDragging(true);
-    animate(scale, 1.02, { duration: 0.16, ease: LIFT_EASE });
   };
 
   const handlePointerMove = (event: PointerEvent<HTMLButtonElement>) => {
     const current = dragRef.current;
     if (!current || current.pointerId !== event.pointerId) return;
-
-    const dx = event.clientX - current.startClientX;
-    const dy = event.clientY - current.startClientY;
-
-    if (!current.moved && Math.hypot(dx, dy) > DRAG_THRESHOLD) {
-      current.moved = true;
-    }
-
-    if (!current.moved) return;
-
-    const nextX = resist(current.startX + dx, DRAG_LIMIT);
-    const nextY = resist(current.startY + dy, DRAG_LIMIT);
-    const distanceFromCenter = Math.hypot(nextX, nextY);
-    const inSnapZone = distanceFromCenter <= SNAP_RADIUS;
-
-    x.set(nextX);
-    y.set(nextY);
-    rotate.set(
-      inSnapZone
-        ? (nextX / SNAP_RADIUS) * 0.6
-        : clamp(REST_ROTATION + nextX * 0.09, -10, 10),
-    );
-    setSnapReady(inSnapZone);
+    applyOffset(current.startOffset + (event.clientX - current.startClientX));
   };
 
-  const releaseDrag = (event: PointerEvent<HTMLButtonElement>) => {
+  const handlePointerUp = (event: PointerEvent<HTMLButtonElement>) => {
     const current = dragRef.current;
     if (!current || current.pointerId !== event.pointerId) return;
-
     dragRef.current = null;
     setDragging(false);
-    setSnapReady(false);
-
-    if (current.moved) {
-      suppressClickRef.current = true;
-      const inSnapZone = Math.hypot(x.get(), y.get()) <= SNAP_RADIUS;
-      setAligned(inSnapZone);
-      settleTo(inSnapZone, true);
-    } else {
-      animate(scale, 1, { duration: 0.16, ease: LIFT_EASE });
-    }
-  };
-
-  const handleClick = () => {
-    if (suppressClickRef.current) {
-      suppressClickRef.current = false;
-      return;
-    }
-    const nextAligned = !aligned;
-    setAligned(nextAligned);
-    settleTo(nextAligned, false);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === "Escape" && aligned) {
+    if (checked) return;
+    const step = event.shiftKey ? 1 : 4;
+    if (event.key === "ArrowLeft") {
       event.preventDefault();
-      setAligned(false);
-      settleTo(false, false);
+      onStartInteraction();
+      applyOffset(x.get() - step);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      onStartInteraction();
+      applyOffset(x.get() + step);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      onStartInteraction();
+      onCheck();
     }
   };
 
   return (
-    <div className={styles.visual}>
-      <div
-        className={styles.slot}
-        data-aligned={aligned}
-        data-snap-ready={snapReady}
-      >
-        <span className={styles.corner} aria-hidden="true" />
-        <span className={styles.corner} aria-hidden="true" />
-        <span className={styles.corner} aria-hidden="true" />
-        <span className={styles.corner} aria-hidden="true" />
-        <span className={styles.guideH} aria-hidden="true" />
-        <span className={styles.guideV} aria-hidden="true" />
-
-        <motion.button
-          type="button"
-          className={styles.sheet}
-          style={{ transform }}
-          data-aligned={aligned}
-          data-dragging={dragging}
-          aria-pressed={aligned}
-          aria-label="Align the 404 sheet to the grid"
-          aria-description="Drag the paper sheet inside its frame or press to align it to the grid."
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={releaseDrag}
-          onPointerCancel={releaseDrag}
-          onLostPointerCapture={releaseDrag}
-          onClick={handleClick}
-          onKeyDown={handleKeyDown}
+    <span className={styles.kernMiddleSlot}>
+      <span
+        className={styles.kernIdealLine}
+        data-visible={checked}
+        style={{ transform: `translate3d(${targetPx}px, 0, 0)` }}
+        aria-hidden="true"
+      />
+      {checked ? (
+        <span
+          className={styles.kernGhost}
+          style={{ transform: `translate3d(${targetPx}px, 0, 0)` }}
+          aria-hidden="true"
         >
-          <span className={styles.sheetHeader} aria-hidden="true">
-            <span>04 / 04</span>
-            <span className={styles.statusStack}>
-              <span className={styles.statusDefault}>
-                {SITE_COPY.notFound.sheetStatus}
-              </span>
-              <span className={styles.statusAligned}>
-                {SITE_COPY.notFound.alignedStatus}
-              </span>
-            </span>
-          </span>
+          {char}
+        </span>
+      ) : null}
 
-          <span className={styles.sheetNumeral} aria-hidden="true">
-            {SITE_COPY.notFound.code}
-          </span>
-
-          <span className={styles.sheetFooter}>
-            <span className={styles.sheetRules} aria-hidden="true">
-              <span className={styles.sheetRule} />
-              <span
-                className={`${styles.sheetRule} ${styles.sheetRuleShort}`}
-              />
-            </span>
-            <span
-              className={styles.sheetNote}
-              aria-hidden={!aligned}
-            >
-              {SITE_COPY.notFound.alignedNote}
-            </span>
-          </span>
-        </motion.button>
-      </div>
-    </div>
+      <motion.button
+        type="button"
+        className={styles.kernDraggable}
+        style={{ transform }}
+        data-dragging={dragging}
+        data-locked={checked}
+        data-intro-ready={ready}
+        aria-label={`Kern the letter ${char} in ${roundId}. Drag left or right, or use Left and Right arrow keys.`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onLostPointerCapture={handlePointerUp}
+        onKeyDown={handleKeyDown}
+      >
+        {char}
+        <span
+          className={styles.dragCue}
+          data-visible={showCue}
+          aria-hidden="true"
+        >
+          ← →
+        </span>
+      </motion.button>
+    </span>
   );
 }
 
 export function NotFoundPageContent() {
-  const pathname = usePathname();
-  const displayPath =
-    pathname && pathname !== "/" && pathname !== "/_not-found"
-      ? pathname
-      : null;
+  const reducedMotion = useSyncExternalStore(
+    subscribeMotion,
+    getReducedMotion,
+    serverReducedMotion,
+  );
+
+  const [roundIndex, setRoundIndex] = useState(0);
+  const round = KERN_ROUNDS[roundIndex];
+
+  const [introDone, setIntroDone] = useState(false);
+  const [fontPx, setFontPx] = useState(FALLBACK_FONT_PX);
+  const [offsetsPx, setOffsetsPx] = useState<number[]>([0]);
+  const [programmaticTargets, setProgrammaticTargets] = useState<number[]>([0]);
+  const [programmaticSeq, setProgrammaticSeq] = useState(0);
+  const [programmaticSpring, setProgrammaticSpring] = useState<
+    typeof INTRO_SPRING | typeof RESET_SPRING | null
+  >(null);
+  const [hasInteracted, setHasInteracted] = useState(false);
+  const [checked, setChecked] = useState(false);
+
+  const wordRef = useRef<HTMLDivElement>(null);
+  const introTimerRef = useRef<number | null>(null);
+
+  const measureFontPx = () => {
+    const el = wordRef.current;
+    if (!el || typeof window === "undefined") return FALLBACK_FONT_PX;
+    const parsed = Number.parseFloat(window.getComputedStyle(el).fontSize);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : FALLBACK_FONT_PX;
+  };
+
+  // Post-render intro on round 0 (404): renders cleanly centered, then 0 slips off-balance.
+  useEffect(() => {
+    const measured = measureFontPx();
+    const initialTargets = KERN_ROUNDS[0].inner.map((g) =>
+      Math.round(g.startEm * measured),
+    );
+
+    if (reducedMotion) {
+      const frame = requestAnimationFrame(() => {
+        setFontPx(measured);
+        setOffsetsPx(initialTargets);
+        setProgrammaticTargets(initialTargets);
+        setProgrammaticSpring(null);
+        setProgrammaticSeq((s) => s + 1);
+        setIntroDone(true);
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+
+    introTimerRef.current = window.setTimeout(() => {
+      const currentFont = measureFontPx();
+      const targets = KERN_ROUNDS[0].inner.map((g) =>
+        Math.round(g.startEm * currentFont),
+      );
+      setFontPx(currentFont);
+      setOffsetsPx(targets);
+      setProgrammaticTargets(targets);
+      setProgrammaticSpring(INTRO_SPRING);
+      setProgrammaticSeq((s) => s + 1);
+      setIntroDone(true);
+      introTimerRef.current = null;
+    }, INTRO_DELAY_MS);
+
+    return () => {
+      if (introTimerRef.current !== null) {
+        window.clearTimeout(introTimerRef.current);
+        introTimerRef.current = null;
+      }
+    };
+  }, [reducedMotion]);
+
+  const cancelIntro = () => {
+    if (introTimerRef.current !== null) {
+      window.clearTimeout(introTimerRef.current);
+      introTimerRef.current = null;
+    }
+    if (!introDone) setIntroDone(true);
+  };
+
+  const loadRound = (nextIndex: number) => {
+    cancelIntro();
+    const next = KERN_ROUNDS[nextIndex];
+    setRoundIndex(nextIndex);
+    setChecked(false);
+    setHasInteracted(false);
+
+    // Measure after layout updates in case the new word has a different clamp font-size.
+    requestAnimationFrame(() => {
+      const currentFont = measureFontPx();
+      const nextStarts = next.inner.map((g) =>
+        Math.round(g.startEm * currentFont),
+      );
+      setFontPx(currentFont);
+      setOffsetsPx(nextStarts);
+      setProgrammaticTargets(nextStarts);
+      setProgrammaticSpring(nextIndex === roundIndex ? RESET_SPRING : null);
+      setProgrammaticSeq((s) => s + 1);
+    });
+  };
+
+  const handleStartInteraction = () => {
+    cancelIntro();
+    setHasInteracted(true);
+  };
+
+  const handleGlyphOffset = (glyphIndex: number, nextPx: number) => {
+    setFontPx(measureFontPx());
+    setOffsetsPx((prev) => {
+      const next = [...prev];
+      next[glyphIndex] = nextPx;
+      return next;
+    });
+    setHasInteracted(true);
+  };
+
+  const targetPxs = round.inner.map((g) => Math.round(g.targetEm * fontPx));
+  const errors = round.inner.map((_, idx) =>
+    Math.abs((offsetsPx[idx] ?? 0) - targetPxs[idx]),
+  );
+  const avgErrorPx = Math.round(
+    errors.reduce((sum, e) => sum + e, 0) / Math.max(errors.length, 1),
+  );
+  const meanNormalized =
+    errors.reduce((sum, e) => sum + e / Math.max(fontPx * 0.2, 1), 0) /
+    Math.max(errors.length, 1);
+  const accuracy = clamp(Math.round((1 - meanNormalized) * 100), 0, 100);
+  const verdict =
+    avgErrorPx <= 2
+      ? "Typographer’s eye."
+      : avgErrorPx <= 6
+        ? "Clean optical balance."
+        : "Still a little off-balance.";
+
+  const ready = reducedMotion || introDone;
+  const showGameBar = hasInteracted || checked;
+  const limitPx = Math.round(fontPx * 0.26);
+  const wordLength = round.inner.length + 2;
 
   return (
     <main className={`${styles.page} page`}>
       <section
-        className={`${styles.section} layout-frame`}
+        className={`${styles.stage} layout-frame`}
         aria-labelledby="not-found-title"
       >
-        <div className={styles.copy}>
-          <p className={`${styles.code} page-stagger page-stagger-0`}>
-            {SITE_COPY.notFound.code}
-          </p>
-          <h1
-            id="not-found-title"
-            className={`page-title ${styles.title} page-stagger page-stagger-0`}
-          >
-            {SITE_COPY.notFound.title}
-          </h1>
-          <p
-            className={`page-subtitle ${styles.subtitle} page-stagger page-stagger-1`}
-          >
-            {SITE_COPY.notFound.subtitle}
-          </p>
-
-          {displayPath ? (
-            <p className={`${styles.pathLine} page-stagger page-stagger-1`}>
-              <span className="visually-hidden">Requested path: </span>
-              <code className={styles.pathCode}>{displayPath}</code>
-            </p>
-          ) : null}
-
-          <div className={`${styles.actions} page-stagger page-stagger-2`}>
-            <Link href="/" className={styles.homeLink}>
-              <span className={styles.homeLinkInner}>
-                <ArrowLeft
-                  className={styles.homeArrow}
-                  size="1rem"
-                  strokeWidth={1.9}
-                  aria-hidden="true"
-                />
-                <span className={styles.homeLinkLabel}>
-                  {SITE_COPY.notFound.homeLink}
+        <div className={styles.content}>
+          <div className={styles.kernStage}>
+            <div className={styles.kernWordWrap}>
+              <div
+                ref={wordRef}
+                className={styles.kernWord}
+                data-length={wordLength}
+              >
+                <span className={styles.kernFixed} aria-hidden="true">
+                  {round.first}
                 </span>
-              </span>
-            </Link>
 
-            <nav
-              className={styles.suggestions}
-              aria-label={SITE_COPY.notFound.suggestionsLabel}
-            >
-              <p className={styles.suggestionsLabel} aria-hidden="true">
-                {SITE_COPY.notFound.suggestionsLabel}
-              </p>
-              <ul className={styles.suggestionList}>
-                {SUGGESTED_ROUTES.map((route) => (
-                  <li key={route.href} className={styles.suggestionItem}>
-                    <Link href={route.href} className={styles.suggestionLink}>
-                      <span className={styles.suggestionLinkInner}>
-                        <span>{route.label}</span>
-                        <ArrowUpRight
-                          className={styles.suggestionArrow}
-                          size="0.9375rem"
-                          strokeWidth={1.8}
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </Link>
-                  </li>
+                {round.inner.map((glyph, index) => (
+                  <DraggableGlyph
+                    key={`${round.id}-${index}`}
+                    roundId={round.id}
+                    char={glyph.char}
+                    targetPx={targetPxs[index]}
+                    programmaticPx={programmaticTargets[index] ?? 0}
+                    programmaticSeq={programmaticSeq}
+                    programmaticSpring={programmaticSpring}
+                    limitPx={limitPx}
+                    checked={checked}
+                    ready={ready}
+                    showCue={ready && !hasInteracted && !checked && index === 0}
+                    reducedMotion={reducedMotion}
+                    onStartInteraction={handleStartInteraction}
+                    onOffsetChange={(nextPx) =>
+                      handleGlyphOffset(index, nextPx)
+                    }
+                    onCheck={() => {
+                      cancelIntro();
+                      setChecked(true);
+                    }}
+                  />
                 ))}
-              </ul>
-            </nav>
+
+                <span className={styles.kernFixed} aria-hidden="true">
+                  {round.last}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.copy}>
+            <h1 id="not-found-title" className={styles.title}>
+              {SITE_COPY.notFound.title}
+            </h1>
+            <p className={styles.subtitle}>{SITE_COPY.notFound.subtitle}</p>
+          </div>
+
+          <div
+            className={styles.gameBar}
+            data-visible={showGameBar}
+            aria-hidden={!showGameBar}
+          >
+            <div className={styles.gameActions}>
+              {!checked ? (
+                <>
+                  <button
+                    type="button"
+                    className={styles.actionPrimary}
+                    tabIndex={showGameBar ? 0 : -1}
+                    onClick={() => {
+                      cancelIntro();
+                      setChecked(true);
+                    }}
+                  >
+                    <span className={styles.actionPrimaryInner}>
+                      Check kerning
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.actionMuted}
+                    tabIndex={showGameBar ? 0 : -1}
+                    onClick={() => loadRound(roundIndex)}
+                  >
+                    <span className={styles.actionMutedInner}>Reset</span>
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className={styles.actionPrimary}
+                    tabIndex={showGameBar ? 0 : -1}
+                    onClick={() =>
+                      loadRound((roundIndex + 1) % KERN_ROUNDS.length)
+                    }
+                  >
+                    <span className={styles.actionPrimaryInner}>
+                      {roundIndex === KERN_ROUNDS.length - 1
+                        ? "Play again"
+                        : "Next word →"}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.actionMuted}
+                    tabIndex={showGameBar ? 0 : -1}
+                    onClick={() => loadRound(roundIndex)}
+                  >
+                    <span className={styles.actionMutedInner}>Retry</span>
+                  </button>
+                </>
+              )}
+            </div>
+
+            <p className={styles.resultLine} role="status">
+              {checked ? (
+                <>
+                  <span className={styles.resultScore}>{accuracy}%</span>
+                  {" · "}
+                  {verdict}{" "}
+                  {round.inner.length > 1
+                    ? `(${avgErrorPx}px avg off)`
+                    : `(${avgErrorPx}px off)`}
+                </>
+              ) : null}
+            </p>
           </div>
         </div>
-
-        <MissingSheetEasterEgg />
       </section>
     </main>
   );

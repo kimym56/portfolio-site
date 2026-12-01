@@ -506,15 +506,15 @@ export const PROJECTS: ProjectItem[] = [
       {
         title: "Pacing the story around reading speed",
         body:
-          "On About Me, words fade in at 200 words per minute (300ms per word, slightly slower than the 238 WPM adult average from Marc Brysbaert’s study), and clicking anywhere pauses the story. When the text reaches an underlined skill, that phrase finishes fading in before a matching tag arcs down into the stack below, so the animation follows your reading instead of jumping ahead of it. For the photos beside the story, I initially tried a blur-and-zoom effect, but it felt tiring on the eyes; a simple crossfade at 1:1 scale turned out to be much more comfortable to watch.",
+          "On About Me, words fade in at 200 words per minute (300ms per word, slightly slower than the 238 WPM adult average from Marc Brysbaert’s study), controlled by dedicated Pause/Resume, 2× speed, and Skip buttons instead of pausing on any click. When the text reaches an underlined skill, that phrase finishes fading in before a matching tag arcs down into the stack below, so the animation follows your reading instead of jumping ahead of it. In the final AI workflow chapter, earlier skills soften into a subtle blur; once auto-reading finishes, hovering over that blurred stack (or tapping on touch devices) brings it cleanly back into focus. For the companion photos, I moved away from zoom effects that felt tiring on the eyes and built a 1:1 feathered rack-focus transition—gently blurring and feathering the edges as the outgoing photo fades while the incoming frame resolves into focus.",
         devFeature:
-          "Dev tool · Adds a control on About Me to preview photo transitions at normal (1×) or quarter (0.25×) speed.",
+          "Dev tool · Adds a playback-speed control (0.1×–4×) on About Me to inspect reading cadence and feathered rack-focus photo transitions.",
         image: {
           src: "/images/projects/website-about-reading-drawing-dark.svg",
           lightSrc: "/images/projects/website-about-reading-drawing.svg",
-          alt: "Diagram showing 200 WPM word fade, skill tags flying into the stack after each term is read, and 1:1 photo crossfades",
+          alt: "Diagram showing 200 WPM word fade, skill tags flying into the stack after each term is read, and 1:1 edge-feathered photo transitions",
           caption:
-            "About Me pacing · 200 WPM word fade, skill tags that drop in as you read, and 1:1 photo crossfades.",
+            "About Me pacing · 200 WPM word fade, skill tags that drop in as you read, and 1:1 feathered rack-focus photo transitions.",
           width: 850,
           height: 650,
         },
@@ -538,7 +538,7 @@ export const PROJECTS: ProjectItem[] = [
       {
         title: "Keeping navigation steady and theme switches smooth",
         body:
-          "When you switch themes, an 800ms View Transition sends the sun setting on the left while the moon rises on the right, expanding the circular reveal fast enough that the screen corners never clip. I also paid attention to small layout shifts in the header: nav links reserve their bold width in a hidden layer so hovering doesn’t nudge neighboring items, the header ignores scroll movements under 8px so it doesn’t flicker on trackpads, and entrance animations run only on your first visit per session so clicking between pages stays immediate.",
+          "When you switch themes, an 800ms View Transition sends the sun setting bottom-left while the moon rises bottom-right, expanding a monotonic circular mask fast enough that screen corners never clip. View Transition names bind only to the active toggle—in the header on desktop or inside the mobile menu when open—and WebKit falls back to an instant switch inside the open modal so the page behind never flashes through. On mobile, the menu unfolds as an Apple-style full-viewport curtain with a two-phase hamburger-to-X morph, a frosted backdrop, and staggered links that glide down on open and exit bottom-up on close; pointer opens focus the dialog itself to avoid a stray outline on the signature logo, while keyboard opens move focus straight to Close. In the header, nav links reserve their bold width so hovering never nudges neighbors, an 8px scroll deadband ignores trackpad jitter while keyboard focus immediately reveals the bar, and entrance animations run once per session so switching pages stays immediate.",
         devFeature:
           "Dev tool · Adds a theme-transition tuner in the header (duration, easing, and playback speed) along with the 12-column grid overlay.",
         image: {
@@ -577,7 +577,7 @@ export const PROJECTS: ProjectItem[] = [
         id: "about-me",
         title: "About Me",
         body:
-          "About Me traces my path from studying Computer Science and HCI at Yonsei University to building Matey in San Francisco, working at Sellpath, and focusing on design engineering today. As you read, photos from each chapter fade in and the skills mentioned in the text drop into the stack below.",
+          "About Me traces my path from studying Computer Science and HCI at Yonsei University to building Matey in San Francisco, working at Sellpath, and focusing on design engineering today. As you read with Pause/Resume, 2×, and Skip controls, chapter photos rack-focus into view and mentioned skills drop into the stack below.",
         referenceLinks: [
           {
             label: "Motion’s word reveal",
@@ -613,7 +613,7 @@ export const PROJECTS: ProjectItem[] = [
         id: "shell-and-theme",
         title: "Navigation & Theme",
         body:
-          "Across every page, the header brings together a handwritten signature logo, navigation links, a mobile menu, and a theme toggle. Switching between light and dark mode sends the sun and moon arcing across the bottom of the screen, and entrance animations play only on your first visit so moving between pages feels quick.",
+          "Across every page, the header brings together a handwritten signature logo, fixed-width navigation links, an Apple-style curtain mobile menu with staggered links, and a sun-and-moon theme toggle. Switching between light and dark mode arcs the sun and moon across the viewport, and entrance animations play only on your first visit so moving between pages feels quick.",
         referenceLinks: [
           {
             label: "Rauno Freiberg’s Novelty",
@@ -692,9 +692,9 @@ export const PROJECTS: ProjectItem[] = [
     ],
     details: {
       summary:
-        "When I started building this portfolio, one of my main goals was to make it interactive without relying on scrolling, which is how most portfolios work. Aside from the project pages, the site fits on a single screen across most desktop resolutions.",
+        "Designing a portfolio that feels interactive without relying on long scrolling. Outside the project case studies, every page fits on a single desktop screen—combining restrained inline interactions, a paced About Me story, and inspectable design notes.",
       whatThisProjectIs:
-        "When I started building this portfolio, one of my main goals was to make it interactive without relying on scrolling, which is how most portfolios work. Aside from the project pages, the site fits on a single screen across most desktop resolutions.",
+        "My personal portfolio website, structured around four distinct surfaces: a single-screen Home with inline word interactions and a cursor-tracking portrait, a reading-paced About Me story, two-sheet project pages pairing product visuals with design decisions, and a shared navigation shell with a sun-and-moon theme transition.",
       whatIFocusedOn:
         "I focused on keeping interactive details subtle until you engage with them, timing animations around natural reading speed, and making sure hover and layout changes never cause the page to jump.",
       implementation:

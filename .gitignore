@@ -65,3 +65,5 @@ next-env.d.ts
 /tests/unit/components/prototypes-dev-gate.test.tsx
 /public/images/projects/proto-sellpath-*.svg
 /public/images/projects/proto-sellpath-*.png
+/public/images/projects/proto-website-*.svg
+/public/images/projects/proto-website-*.png

@@ -68,11 +68,6 @@ export interface NotFoundCopy {
   code: string;
   title: string;
   subtitle: string;
-  homeLink: string;
-  suggestionsLabel: string;
-  sheetStatus: string;
-  alignedStatus: string;
-  alignedNote: string;
 }
 
 export interface SiteCopy {
