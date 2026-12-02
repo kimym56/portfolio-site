@@ -6,28 +6,92 @@ export const SITE_COPY: SiteCopy = {
     about: "About Me",
     projects: "Projects",
     contact: "Contact",
+    prototypes: "Prototypes",
   },
   home: {
+    rolePrefix: "I am a",
     roles: [
-      "I am a Design Engineer",
-      "I am a UX Engineer",
-      "I am a Frontend Engineer",
+      "Design Engineer",
+      "UX Engineer",
+      "Frontend Engineer",
+    ],
+    profileImages: [
+      "/images/profile1.webp",
+      "/images/profile2.webp",
+      "/images/profile3.webp",
     ],
     name: "YongMin Kim",
     imageAlt: "Portrait image",
   },
   about: {
     title: "About Me",
-    subtitle: "A product-minded engineer focused on quality, speed, and long-term clarity.",
-    paragraphs: [
-      "I design and build web products with a strong focus on user value and maintainable code.",
-      "I care about clear communication, practical problem solving, and delivering features that actually improve outcomes.",
-      "Across product and engineering collaboration, I aim to keep systems simple, robust, and scalable.",
+    subtitle: "YongMin Kim, based in Seoul, South Korea.",
+    chapters: [
+      {
+        id: "yonsei", year: "2020", date: "2020–2023", label: "Study",
+        title: "Yonsei University", theme: "Where curiosity took shape.",
+        beats: [
+          { parts: [{ text: "I studied Computer Science at " }, { text: "Yonsei University", photo: true }, { text: "," }] },
+          { parts: [{ text: "discovered " }, { text: "UX research", skills: ["UX research"] }, { text: " and " }, { text: "HCI principles", skills: ["HCI principles"] }, { text: " in a UX student club," }] },
+          { parts: [{ text: "and joined an HCI lab as an undergraduate research intern." }] },
+        ],
+        image: "/images/about/yonsei-graduation.webp", imageAlt: "Graduation illustration at Yonsei University, tossing a cap beside the eagle monument",
+        imageNote: "2020–2023, Yonsei University",
+      },
+      {
+        id: "matey", year: "2023", date: "Jun–Sep 2023", label: "Build",
+        title: "Matey · San Francisco", theme: "From conversations to a product.",
+        beats: [
+          { parts: [{ text: "After graduating, I went to " }, { text: "San Francisco", photo: true }, { text: " for a startup bootcamp," }] },
+          { parts: [{ text: "where I designed and built a mobile app called Matey with " }, { text: "Figma", skills: ["Figma"] }, { text: " and " }, { text: "React Native", skills: ["React Native"] }, { text: "." }] },
+          { parts: [{ text: "Away from the screen, I enjoyed " }, { text: "exploring beyond the city", photo: {
+            image: "/images/profile2.webp", imageAlt: "Illustrated portrait hiking among granite peaks and pine trees",
+            imageNote: "2023, California",
+          } }, { text: "." }] },
+        ],
+        image: "/images/profile3.webp", imageAlt: "Illustrated group portrait on a rooftop",
+        imageNote: "2023, San Francisco",
+      },
+      {
+        id: "sellpath", year: "2024", date: "Feb 2024–Jan 2026", label: "Ship",
+        title: "Sellpath", theme: "Building for the everyday.",
+        beats: [
+          { parts: [{ text: "I met the " }, { text: "Sellpath", photo: true }, { text: " team in the Bay Area," }] },
+          { parts: [{ text: "then spent two years working remotely from Seoul owning the " }, { text: "frontend", skills: ["React", "Next.js", "TypeScript"] }, { text: ", including sales " }, { text: "calls and live transcription", skills: ["WebSocket", "WebRTC"] }, { text: "." }] },
+        ],
+        image: "/images/about/sellpath-team.webp", imageAlt: "Illustration of the Sellpath team together in a snowy mountain village",
+        imageNote: "2024–2026, Sellpath",
+      },
+      {
+        id: "now", year: "Now", date: "Today", label: "Explore",
+        title: "Design Engineering", theme: "Bringing design and code closer.",
+        beats: [
+          { parts: [{ text: "Today", photo: true }, { text: ", I bring design and code closer together" }] },
+          { parts: [{ text: "through interaction experiments with " }, { text: "WebGL", skills: ["WebGL"] }, { text: ", " }, { text: "Three.js", skills: ["Three.js"] }, { text: ", and " }, { text: "Motion", skills: ["Motion"] }, { text: "." }] },
+          { lineBreak: true, parts: [
+            { text: "With " },
+            { text: "AI coding tools", skills: ["Claude Code", "Codex"], ai: true },
+            { text: " and " },
+            { text: "agent skills", skills: ["Superpowers", "AnimationDev"], ai: true },
+            { text: ", I build across stacks without losing craft." },
+          ] },
+        ],
+        image: "/images/profile1.webp", imageAlt: "Illustrated portrait on a boat",
+        imageNote: "2026, Seoul",
+      },
+    ],
+    techStack: [
+      { label: "Claude Code", category: "ai", proficiency: "strong" },
+      { label: "Codex", category: "ai", proficiency: "strong" },
+      { label: "Superpowers", category: "ai", proficiency: "strong" },
+      { label: "AnimationDev", category: "design", proficiency: "strong" },
     ],
   },
   projects: {
     title: "Projects",
-    subtitle: "Selected work and side projects with direct links to live products.",
+    subtitle:
+      "Selected work, my contributions, and the design decisions behind each project.",
+    slidesLabel: "View as slides",
     workToggle: "Work Projects",
     sideToggle: "Side Projects",
     visitLabel: "Visit project",
@@ -40,7 +104,10 @@ export const SITE_COPY: SiteCopy = {
     github: "GitHub",
     x: "X",
   },
-  footer: {
-    rights: "All rights reserved.",
+  notFound: {
+    code: "404",
+    title: "Page not found",
+    subtitle:
+      "Something’s missing here. You can’t fix the link, but you can fix the kerning.",
   },
 };

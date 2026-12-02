@@ -1,26 +1,36 @@
+.roleStack {
+  align-items: start;
+  display: inline-grid;
+  min-height: 1lh;
+  vertical-align: baseline;
+}
+
 .role {
+  display: block;
+  grid-area: 1 / 1;
+  transform-style: preserve-3d;
+}
+
+.sizer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.word {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(0.28em);
-  animation: role-enter 420ms ease forwards;
+  transform-style: preserve-3d;
+  white-space: nowrap;
 }
 
-@keyframes role-enter {
-  from {
-    opacity: 0;
-    transform: translateY(0.28em);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.charSlot {
+  display: inline-block;
+  perspective: 6em;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .role {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
+.char {
+  backface-visibility: hidden;
+  display: inline-block;
+  transform-origin: 50% 50% -0.3em;
+  -webkit-backface-visibility: hidden;
+  -webkit-transform-origin: 50% 50% -0.3em;
 }

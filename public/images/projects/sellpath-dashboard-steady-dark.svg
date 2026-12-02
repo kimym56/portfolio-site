@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="600" viewBox="0 0 850 600" role="img" aria-labelledby="title desc">
+<title id="title">Keeping the dashboard steady on repeat visits — before and after</title>
+<desc id="desc">Side-by-side loading-state comparison synchronized on a shared 2.6-second tempo: Before shows Performance, Morning Overview, and Pipeline Health wiped to shimmering gray skeletons; After keeps cached Performance numbers readable while gently dimming to 0.65 opacity during update, with Morning Overview untouched and Pipeline Health loading on scroll.</desc>
+<defs>
+  <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.32"/>
+  </filter>
+  <linearGradient id="shimmer-grad" x1="0%" y1="0%" x2="100%" y2="14%">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="45%" stop-color="#ffffff" stop-opacity="0.28"/>
+    <stop offset="55%" stop-color="#ffffff" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="skel-clip-perf">
+    <rect x="66" y="118" width="118" height="11" rx="5.5"/>
+    <circle cx="116" cy="214" r="24"/>
+    <circle cx="184" cy="214" r="24"/>
+    <circle cx="252" cy="214" r="24"/>
+    <rect x="316" y="178" width="28" height="62" rx="7"/>
+    <rect x="98" y="256" width="36" height="7" rx="3.5"/>
+    <rect x="162" y="256" width="44" height="7" rx="3.5"/>
+    <rect x="230" y="256" width="44" height="7" rx="3.5"/>
+    <rect x="312" y="256" width="36" height="7" rx="3.5"/>
+  </clipPath>
+  <clipPath id="skel-clip-morning">
+    <rect x="66" y="390" width="224" height="8" rx="4"/>
+    <rect x="66" y="407" width="76" height="15" rx="4"/>
+    <rect x="150" y="407" width="76" height="15" rx="4"/>
+    <rect x="234" y="407" width="76" height="15" rx="4"/>
+  </clipPath>
+  <clipPath id="skel-clip-pipeline">
+    <rect x="66" y="502" width="248" height="8" rx="4"/>
+    <rect x="66" y="515" width="184" height="8" rx="4"/>
+    <rect x="66" y="528" width="118" height="8" rx="4"/>
+  </clipPath>
+</defs>
+<style>
+svg{color-scheme:dark;--tray-bg:rgba(255,255,255,0.03);--tray-stroke:#2f2f2c;--card-bg:#21211f;--card-stroke:#353531;--bar:#32322e;--skel:#373732;--skel-hi:#4d4d47;--wire:#3c3c38;--accent:#38bdf8;--accent-soft:rgba(56,189,248,0.14);--ink:#ededeb;--muted:#8f8e88}
+text{font-variant-numeric:tabular-nums}
+.tray{fill:var(--tray-bg);stroke:var(--tray-stroke);stroke-width:1.25}
+.card{fill:var(--card-bg);stroke:var(--card-stroke);stroke-width:1.25;filter:url(#sh)}
+.card-deferred{fill:var(--tray-bg);stroke:var(--card-stroke);stroke-width:1.25;stroke-dasharray:4 5}
+.well{fill:var(--tray-bg);stroke:var(--card-stroke);stroke-width:1.25;stroke-dasharray:4 5}
+.pill-out{fill:var(--tray-bg);stroke:var(--tray-stroke);stroke-width:1.25}
+.pill-in{fill:var(--card-bg);stroke:var(--card-stroke);stroke-width:1.25}
+.pill-accent{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.25}
+.bar{fill:var(--bar);stroke:none}
+.bar-accent{fill:var(--accent);stroke:none}
+.skel-p0{fill:var(--skel);stroke:none;animation:skelPulse 2.6s ease-in-out infinite}
+.skel-p0-hi{fill:var(--skel-hi);stroke:none;animation:skelPulse 2.6s ease-in-out infinite}
+.skel-p1{fill:var(--skel);stroke:none;animation:skelPulse 2.6s ease-in-out 0.2s infinite}
+.skel-p2{fill:var(--skel);stroke:none;animation:skelPulse 2.6s ease-in-out 0.4s infinite}
+.ring-bg{fill:none;stroke:var(--bar);stroke-width:3}
+.ring-dash{fill:none;stroke:var(--skel-hi);stroke-width:1.6;stroke-dasharray:4 5;animation:dashCrawl 2.6s linear infinite}
+.ring-accent{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+.shimmer-0{animation:shimmerSweep 2.6s cubic-bezier(0.4,0,0.2,1) 0s infinite}
+.shimmer-1{animation:shimmerSweep 2.6s cubic-bezier(0.4,0,0.2,1) 0.2s infinite}
+.shimmer-2{animation:shimmerSweep 2.6s cubic-bezier(0.4,0,0.2,1) 0.4s infinite}
+.sync-dim{animation:syncDim 2.6s ease-in-out infinite}
+.sync-note{font:500 10.5px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:0.03em;fill:var(--accent);opacity:0.84}
+.wire-dash{fill:none;stroke:var(--wire);stroke-width:1.25;stroke-dasharray:4 6}
+.mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:0.06em;fill:var(--muted)}
+.mono-s{font:600 11.5px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fill:var(--ink)}
+.mono-m{font:500 11px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:0.03em;fill:var(--muted)}
+.mono-a{font:600 12px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:0.06em;fill:var(--accent)}
+.mono-a-sm{font:600 11px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:0.04em;fill:var(--accent)}
+.head-sub{font:500 13.5px Inter,-apple-system,BlinkMacSystemFont,sans-serif;fill:var(--ink)}
+.head-sub-m{font:400 13.5px Inter,-apple-system,BlinkMacSystemFont,sans-serif;fill:var(--muted)}
+.lbl{font:500 14px Inter,-apple-system,BlinkMacSystemFont,sans-serif;fill:var(--ink)}
+.lbl-muted{font:500 14px Inter,-apple-system,BlinkMacSystemFont,sans-serif;fill:var(--muted)}
+.metric-lbl{font:400 11.5px Inter,-apple-system,BlinkMacSystemFont,sans-serif;fill:var(--muted)}
+/* Shared 2.6s loading tempo in phase: both brighten at 50% with the shimmer and dim together at 0%/100% */
+@keyframes shimmerSweep{0%{transform:translateX(0)}100%{transform:translateX(560px)}}
+@keyframes skelPulse{0%,100%{opacity:0.48}50%{opacity:1}}
+@keyframes dashCrawl{from{stroke-dashoffset:0}to{stroke-dashoffset:-18}}
+@keyframes syncDim{0%,100%{opacity:0.65}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.shimmer-0,.shimmer-1,.shimmer-2{display:none}.skel-p0,.skel-p0-hi,.skel-p1,.skel-p2,.ring-dash,.sync-dim{animation:none}.sync-dim{opacity:0.72}}
+</style>
+
+<!-- Plain-English 2-line column headers strictly outside the UI cards -->
+<text x="222" y="42" text-anchor="middle" class="mono">/BEFORE</text>
+<text x="222" y="65" text-anchor="middle" class="head-sub-m">Numbers vanish and every card reloads</text>
+
+<text x="628" y="42" text-anchor="middle" class="mono-a">/AFTER</text>
+<text x="628" y="65" text-anchor="middle" class="head-sub">Last numbers stay readable, other cards don't reload</text>
+
+<!-- Subtle vertical divider -->
+<path d="M425 92V552" class="wire-dash"/>
+
+<!-- LEFT: BEFORE — Performance skeleton loading state -->
+<rect x="44" y="92" width="356" height="232" rx="18" class="tray"/>
+<rect x="50" y="98" width="344" height="220" rx="13" class="card"/>
+<rect x="66" y="118" width="118" height="11" rx="5.5" class="skel-p0-hi"/>
+<text x="378" y="127" text-anchor="end" class="mono-m">RELOADING…</text>
+<rect x="66" y="150" width="312" height="152" rx="12" class="well"/>
+<circle cx="116" cy="214" r="24" class="skel-p0"/>
+<circle cx="116" cy="214" r="24" class="ring-dash"/>
+<circle cx="184" cy="214" r="24" class="skel-p0"/>
+<circle cx="184" cy="214" r="24" class="ring-dash"/>
+<circle cx="252" cy="214" r="24" class="skel-p0"/>
+<circle cx="252" cy="214" r="24" class="ring-dash"/>
+<rect x="316" y="178" width="28" height="62" rx="7" class="skel-p0"/>
+<rect x="316" y="178" width="28" height="62" rx="7" class="ring-dash"/>
+<rect x="98" y="256" width="36" height="7" rx="3.5" class="skel-p0"/>
+<rect x="162" y="256" width="44" height="7" rx="3.5" class="skel-p0"/>
+<rect x="230" y="256" width="44" height="7" rx="3.5" class="skel-p0"/>
+<rect x="312" y="256" width="36" height="7" rx="3.5" class="skel-p0"/>
+<g clip-path="url(#skel-clip-perf)">
+  <rect x="-120" y="110" width="150" height="162" fill="url(#shimmer-grad)" class="shimmer-0"/>
+</g>
+
+<!-- LEFT: Morning Overview skeleton loading state -->
+<rect x="44" y="346" width="356" height="94" rx="18" class="tray"/>
+<rect x="50" y="352" width="344" height="82" rx="13" class="card"/>
+<text x="66" y="378" class="lbl-muted">Morning Overview</text>
+<text x="378" y="378" text-anchor="end" class="mono-m">RELOADING…</text>
+<rect x="66" y="390" width="224" height="8" rx="4" class="skel-p1"/>
+<rect x="66" y="407" width="76" height="15" rx="4" class="skel-p1"/>
+<rect x="150" y="407" width="76" height="15" rx="4" class="skel-p1"/>
+<rect x="234" y="407" width="76" height="15" rx="4" class="skel-p1"/>
+<g clip-path="url(#skel-clip-morning)">
+  <rect x="-120" y="384" width="150" height="44" fill="url(#shimmer-grad)" class="shimmer-1"/>
+</g>
+
+<!-- LEFT: Pipeline Health skeleton loading state -->
+<rect x="44" y="458" width="356" height="94" rx="18" class="tray"/>
+<rect x="50" y="464" width="344" height="82" rx="13" class="card"/>
+<text x="66" y="490" class="lbl-muted">Pipeline Health</text>
+<text x="378" y="490" text-anchor="end" class="mono-m">RELOADING…</text>
+<rect x="66" y="502" width="248" height="8" rx="4" class="skel-p2"/>
+<rect x="66" y="515" width="184" height="8" rx="4" class="skel-p2"/>
+<rect x="66" y="528" width="118" height="8" rx="4" class="skel-p2"/>
+<g clip-path="url(#skel-clip-pipeline)">
+  <rect x="-120" y="496" width="150" height="44" fill="url(#shimmer-grad)" class="shimmer-2"/>
+</g>
+
+<!-- RIGHT: AFTER — Performance syncing in place at the exact same 2.6s tempo -->
+<rect x="450" y="92" width="356" height="232" rx="18" class="tray"/>
+<rect x="456" y="98" width="344" height="220" rx="13" class="card"/>
+<text x="472" y="128" class="lbl">Performance</text>
+
+<!-- D / W / M segmented control -->
+<rect x="570" y="110" width="96" height="28" rx="9" class="pill-out"/>
+<rect x="573" y="113" width="30" height="22" rx="6.5" class="pill-accent"/>
+<text x="588" y="128" text-anchor="middle" class="mono-a-sm">D</text>
+<text x="619" y="128" text-anchor="middle" class="mono-m">W</text>
+<text x="649" y="128" text-anchor="middle" class="mono-m">M</text>
+
+<!-- Ask Caddy action -->
+<rect x="674" y="110" width="110" height="28" rx="9" class="pill-out"/>
+<rect x="677" y="113" width="104" height="22" rx="6.5" class="pill-accent"/>
+<text x="729" y="128" text-anchor="middle" class="mono-a-sm">+ Ask Caddy</text>
+
+<!-- KPI well -->
+<rect x="472" y="150" width="312" height="152" rx="12" class="well"/>
+<text x="486" y="168" class="sync-note">UPDATING…</text>
+<g class="sync-dim">
+  <circle cx="522" cy="214" r="24" class="ring-bg"/>
+  <path d="M522 190A24 24 0 1 1 498 214" class="ring-accent"/>
+  <text x="522" y="218" text-anchor="middle" class="mono-s">12/16</text>
+  <text x="522" y="264" text-anchor="middle" class="metric-lbl">Calls</text>
+
+  <circle cx="590" cy="214" r="24" class="ring-bg"/>
+  <path d="M590 190A24 24 0 1 1 567.2 206.6" class="ring-accent"/>
+  <text x="590" y="218" text-anchor="middle" class="mono-s">8/10</text>
+  <text x="590" y="264" text-anchor="middle" class="metric-lbl">Meetings</text>
+
+  <circle cx="658" cy="214" r="24" class="ring-bg"/>
+  <path d="M658 190A24 24 0 1 1 634.4 209.5" class="ring-accent"/>
+  <text x="658" y="218" text-anchor="middle" class="mono-s">78%</text>
+  <text x="658" y="264" text-anchor="middle" class="metric-lbl">Win rate</text>
+
+  <rect x="722" y="178" width="28" height="62" rx="7" class="bar"/>
+  <rect x="722" y="204" width="28" height="36" rx="6" class="bar-accent"/>
+  <text x="736" y="264" text-anchor="middle" class="metric-lbl">Quota</text>
+</g>
+
+<!-- RIGHT: Morning Overview (completely steady) -->
+<rect x="450" y="346" width="356" height="94" rx="18" class="tray"/>
+<rect x="456" y="352" width="344" height="82" rx="13" class="card"/>
+<text x="472" y="378" class="lbl">Morning Overview</text>
+<text x="784" y="378" text-anchor="end" class="mono-m">UNCHANGED</text>
+<rect x="472" y="390" width="224" height="8" rx="4" class="bar"/>
+<rect x="472" y="407" width="76" height="15" rx="4" class="pill-in"/>
+<rect x="556" y="407" width="76" height="15" rx="4" class="pill-in"/>
+<rect x="640" y="407" width="76" height="15" rx="4" class="pill-in"/>
+
+<!-- RIGHT: Pipeline Health (deferred on scroll) -->
+<rect x="450" y="458" width="356" height="94" rx="18" class="tray"/>
+<rect x="456" y="464" width="344" height="82" rx="13" class="card-deferred"/>
+<g opacity="0.78">
+  <text x="472" y="490" class="lbl">Pipeline Health</text>
+  <text x="784" y="490" text-anchor="end" class="mono-m">LOADS ON SCROLL</text>
+  <rect x="472" y="502" width="248" height="8" rx="4" class="bar"/>
+  <rect x="472" y="515" width="184" height="8" rx="4" class="bar"/>
+  <rect x="472" y="528" width="118" height="8" rx="4" class="bar"/>
+</g>
+</svg>

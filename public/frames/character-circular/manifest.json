@@ -1,0 +1,1068 @@
+{
+  "schemaVersion": 1,
+  "width": 640,
+  "height": 360,
+  "trackingModel": "circular",
+  "ringFrameCount": 128,
+  "source": {
+    "sha256": "0fd062f25fcf13ec48f97786e434df1100c0649a1c87623b6ff8349ffee4511e",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "frameCount": 240
+  },
+  "faceCenter": {
+    "x": 0.49635416666666665,
+    "y": 0.4388888888888889
+  },
+  "sampledBackgroundRgb": [
+    240,
+    240,
+    239
+  ],
+  "canonical": {
+    "up": "frame-000",
+    "upper-right": "frame-016",
+    "right": "frame-032",
+    "lower-right": "frame-048",
+    "down": "frame-064",
+    "lower-left": "frame-080",
+    "left": "frame-096",
+    "upper-left": "frame-112",
+    "center": "center"
+  },
+  "frames": [
+    {
+      "sourceFrame": 36,
+      "yaw": 0.0,
+      "pitch": -1.0,
+      "id": "frame-000",
+      "src": "/frames/character-circular/frame_000.webp",
+      "ringIndex": 0
+    },
+    {
+      "sourceFrame": 37,
+      "yaw": 0.024999999999999998,
+      "pitch": -1.0,
+      "id": "frame-001",
+      "src": "/frames/character-circular/frame_001.webp",
+      "ringIndex": 1
+    },
+    {
+      "sourceFrame": 38,
+      "yaw": 0.049999999999999996,
+      "pitch": -1.0,
+      "id": "frame-002",
+      "src": "/frames/character-circular/frame_002.webp",
+      "ringIndex": 2
+    },
+    {
+      "sourceFrame": 40,
+      "yaw": 0.09999999999999999,
+      "pitch": -1.0,
+      "id": "frame-003",
+      "src": "/frames/character-circular/frame_003.webp",
+      "ringIndex": 3
+    },
+    {
+      "sourceFrame": 41,
+      "yaw": 0.125,
+      "pitch": -1.0,
+      "id": "frame-004",
+      "src": "/frames/character-circular/frame_004.webp",
+      "ringIndex": 4
+    },
+    {
+      "sourceFrame": 43,
+      "yaw": 0.20833333333333331,
+      "pitch": -1.0,
+      "id": "frame-005",
+      "src": "/frames/character-circular/frame_005.webp",
+      "ringIndex": 5
+    },
+    {
+      "sourceFrame": 44,
+      "yaw": 0.26666666666666666,
+      "pitch": -1.0,
+      "id": "frame-006",
+      "src": "/frames/character-circular/frame_006.webp",
+      "ringIndex": 6
+    },
+    {
+      "sourceFrame": 46,
+      "yaw": 0.3833333333333333,
+      "pitch": -1.0,
+      "id": "frame-007",
+      "src": "/frames/character-circular/frame_007.webp",
+      "ringIndex": 7
+    },
+    {
+      "sourceFrame": 47,
+      "yaw": 0.44166666666666665,
+      "pitch": -1.0,
+      "id": "frame-008",
+      "src": "/frames/character-circular/frame_008.webp",
+      "ringIndex": 8
+    },
+    {
+      "sourceFrame": 48,
+      "yaw": 0.5,
+      "pitch": -1.0,
+      "id": "frame-009",
+      "src": "/frames/character-circular/frame_009.webp",
+      "ringIndex": 9
+    },
+    {
+      "sourceFrame": 50,
+      "yaw": 0.6666666666666666,
+      "pitch": -1.0,
+      "id": "frame-010",
+      "src": "/frames/character-circular/frame_010.webp",
+      "ringIndex": 10
+    },
+    {
+      "sourceFrame": 51,
+      "yaw": 0.75,
+      "pitch": -1.0,
+      "id": "frame-011",
+      "src": "/frames/character-circular/frame_011.webp",
+      "ringIndex": 11
+    },
+    {
+      "sourceFrame": 53,
+      "yaw": 0.9166666666666667,
+      "pitch": -1.0,
+      "id": "frame-012",
+      "src": "/frames/character-circular/frame_012.webp",
+      "ringIndex": 12
+    },
+    {
+      "sourceFrame": 54,
+      "yaw": 1.0,
+      "pitch": -1.0,
+      "id": "frame-013",
+      "src": "/frames/character-circular/frame_013.webp",
+      "ringIndex": 13
+    },
+    {
+      "sourceFrame": 56,
+      "yaw": 1.0,
+      "pitch": -0.9,
+      "id": "frame-014",
+      "src": "/frames/character-circular/frame_014.webp",
+      "ringIndex": 14
+    },
+    {
+      "sourceFrame": 57,
+      "yaw": 1.0,
+      "pitch": -0.85,
+      "id": "frame-015",
+      "src": "/frames/character-circular/frame_015.webp",
+      "ringIndex": 15
+    },
+    {
+      "sourceFrame": 60,
+      "yaw": 1.0,
+      "pitch": -0.7,
+      "id": "frame-016",
+      "src": "/frames/character-circular/frame_016.webp",
+      "ringIndex": 16
+    },
+    {
+      "sourceFrame": 61,
+      "yaw": 1.0,
+      "pitch": -0.6333333333333333,
+      "id": "frame-017",
+      "src": "/frames/character-circular/frame_017.webp",
+      "ringIndex": 17
+    },
+    {
+      "sourceFrame": 62,
+      "yaw": 1.0,
+      "pitch": -0.5666666666666667,
+      "id": "frame-018",
+      "src": "/frames/character-circular/frame_018.webp",
+      "ringIndex": 18
+    },
+    {
+      "sourceFrame": 63,
+      "yaw": 1.0,
+      "pitch": -0.5,
+      "id": "frame-019",
+      "src": "/frames/character-circular/frame_019.webp",
+      "ringIndex": 19
+    },
+    {
+      "sourceFrame": 64,
+      "yaw": 1.0,
+      "pitch": -0.43333333333333335,
+      "id": "frame-020",
+      "src": "/frames/character-circular/frame_020.webp",
+      "ringIndex": 20
+    },
+    {
+      "sourceFrame": 65,
+      "yaw": 1.0,
+      "pitch": -0.36666666666666664,
+      "id": "frame-021",
+      "src": "/frames/character-circular/frame_021.webp",
+      "ringIndex": 21
+    },
+    {
+      "sourceFrame": 67,
+      "yaw": 1.0,
+      "pitch": -0.26666666666666666,
+      "id": "frame-022",
+      "src": "/frames/character-circular/frame_022.webp",
+      "ringIndex": 22
+    },
+    {
+      "sourceFrame": 68,
+      "yaw": 1.0,
+      "pitch": -0.23333333333333334,
+      "id": "frame-023",
+      "src": "/frames/character-circular/frame_023.webp",
+      "ringIndex": 23
+    },
+    {
+      "sourceFrame": 69,
+      "yaw": 1.0,
+      "pitch": -0.2,
+      "id": "frame-024",
+      "src": "/frames/character-circular/frame_024.webp",
+      "ringIndex": 24
+    },
+    {
+      "sourceFrame": 70,
+      "yaw": 1.0,
+      "pitch": -0.16666666666666669,
+      "id": "frame-025",
+      "src": "/frames/character-circular/frame_025.webp",
+      "ringIndex": 25
+    },
+    {
+      "sourceFrame": 71,
+      "yaw": 1.0,
+      "pitch": -0.13333333333333333,
+      "id": "frame-026",
+      "src": "/frames/character-circular/frame_026.webp",
+      "ringIndex": 26
+    },
+    {
+      "sourceFrame": 73,
+      "yaw": 1.0,
+      "pitch": -0.08333333333333334,
+      "id": "frame-027",
+      "src": "/frames/character-circular/frame_027.webp",
+      "ringIndex": 27
+    },
+    {
+      "sourceFrame": 74,
+      "yaw": 1.0,
+      "pitch": -0.06666666666666668,
+      "id": "frame-028",
+      "src": "/frames/character-circular/frame_028.webp",
+      "ringIndex": 28
+    },
+    {
+      "sourceFrame": 75,
+      "yaw": 1.0,
+      "pitch": -0.05,
+      "id": "frame-029",
+      "src": "/frames/character-circular/frame_029.webp",
+      "ringIndex": 29
+    },
+    {
+      "sourceFrame": 76,
+      "yaw": 1.0,
+      "pitch": -0.03333333333333334,
+      "id": "frame-030",
+      "src": "/frames/character-circular/frame_030.webp",
+      "ringIndex": 30
+    },
+    {
+      "sourceFrame": 77,
+      "yaw": 1.0,
+      "pitch": -0.016666666666666663,
+      "id": "frame-031",
+      "src": "/frames/character-circular/frame_031.webp",
+      "ringIndex": 31
+    },
+    {
+      "sourceFrame": 80,
+      "yaw": 1.0,
+      "pitch": 0.15,
+      "id": "frame-032",
+      "src": "/frames/character-circular/frame_032.webp",
+      "ringIndex": 32
+    },
+    {
+      "sourceFrame": 81,
+      "yaw": 1.0,
+      "pitch": 0.225,
+      "id": "frame-033",
+      "src": "/frames/character-circular/frame_033.webp",
+      "ringIndex": 33
+    },
+    {
+      "sourceFrame": 82,
+      "yaw": 1.0,
+      "pitch": 0.3,
+      "id": "frame-034",
+      "src": "/frames/character-circular/frame_034.webp",
+      "ringIndex": 34
+    },
+    {
+      "sourceFrame": 83,
+      "yaw": 1.0,
+      "pitch": 0.375,
+      "id": "frame-035",
+      "src": "/frames/character-circular/frame_035.webp",
+      "ringIndex": 35
+    },
+    {
+      "sourceFrame": 84,
+      "yaw": 1.0,
+      "pitch": 0.45,
+      "id": "frame-036",
+      "src": "/frames/character-circular/frame_036.webp",
+      "ringIndex": 36
+    },
+    {
+      "sourceFrame": 85,
+      "yaw": 1.0,
+      "pitch": 0.525,
+      "id": "frame-037",
+      "src": "/frames/character-circular/frame_037.webp",
+      "ringIndex": 37
+    },
+    {
+      "sourceFrame": 87,
+      "yaw": 1.0,
+      "pitch": 0.675,
+      "id": "frame-038",
+      "src": "/frames/character-circular/frame_038.webp",
+      "ringIndex": 38
+    },
+    {
+      "sourceFrame": 88,
+      "yaw": 1.0,
+      "pitch": 0.75,
+      "id": "frame-039",
+      "src": "/frames/character-circular/frame_039.webp",
+      "ringIndex": 39
+    },
+    {
+      "sourceFrame": 89,
+      "yaw": 1.0,
+      "pitch": 0.825,
+      "id": "frame-040",
+      "src": "/frames/character-circular/frame_040.webp",
+      "ringIndex": 40
+    },
+    {
+      "sourceFrame": 90,
+      "yaw": 1.0,
+      "pitch": 0.9,
+      "id": "frame-041",
+      "src": "/frames/character-circular/frame_041.webp",
+      "ringIndex": 41
+    },
+    {
+      "sourceFrame": 91,
+      "yaw": 1.0,
+      "pitch": 0.9166666666666667,
+      "id": "frame-042",
+      "src": "/frames/character-circular/frame_042.webp",
+      "ringIndex": 42
+    },
+    {
+      "sourceFrame": 93,
+      "yaw": 1.0,
+      "pitch": 0.95,
+      "id": "frame-043",
+      "src": "/frames/character-circular/frame_043.webp",
+      "ringIndex": 43
+    },
+    {
+      "sourceFrame": 94,
+      "yaw": 1.0,
+      "pitch": 0.9666666666666667,
+      "id": "frame-044",
+      "src": "/frames/character-circular/frame_044.webp",
+      "ringIndex": 44
+    },
+    {
+      "sourceFrame": 95,
+      "yaw": 1.0,
+      "pitch": 0.9833333333333334,
+      "id": "frame-045",
+      "src": "/frames/character-circular/frame_045.webp",
+      "ringIndex": 45
+    },
+    {
+      "sourceFrame": 96,
+      "yaw": 1.0,
+      "pitch": 1.0,
+      "id": "frame-046",
+      "src": "/frames/character-circular/frame_046.webp",
+      "ringIndex": 46
+    },
+    {
+      "sourceFrame": 97,
+      "yaw": 0.9583333333333334,
+      "pitch": 1.0,
+      "id": "frame-047",
+      "src": "/frames/character-circular/frame_047.webp",
+      "ringIndex": 47
+    },
+    {
+      "sourceFrame": 100,
+      "yaw": 0.8333333333333334,
+      "pitch": 1.0,
+      "id": "frame-048",
+      "src": "/frames/character-circular/frame_048.webp",
+      "ringIndex": 48
+    },
+    {
+      "sourceFrame": 101,
+      "yaw": 0.7916666666666666,
+      "pitch": 1.0,
+      "id": "frame-049",
+      "src": "/frames/character-circular/frame_049.webp",
+      "ringIndex": 49
+    },
+    {
+      "sourceFrame": 102,
+      "yaw": 0.75,
+      "pitch": 1.0,
+      "id": "frame-050",
+      "src": "/frames/character-circular/frame_050.webp",
+      "ringIndex": 50
+    },
+    {
+      "sourceFrame": 104,
+      "yaw": 0.65,
+      "pitch": 1.0,
+      "id": "frame-051",
+      "src": "/frames/character-circular/frame_051.webp",
+      "ringIndex": 51
+    },
+    {
+      "sourceFrame": 105,
+      "yaw": 0.6,
+      "pitch": 1.0,
+      "id": "frame-052",
+      "src": "/frames/character-circular/frame_052.webp",
+      "ringIndex": 52
+    },
+    {
+      "sourceFrame": 107,
+      "yaw": 0.5,
+      "pitch": 1.0,
+      "id": "frame-053",
+      "src": "/frames/character-circular/frame_053.webp",
+      "ringIndex": 53
+    },
+    {
+      "sourceFrame": 108,
+      "yaw": 0.45,
+      "pitch": 1.0,
+      "id": "frame-054",
+      "src": "/frames/character-circular/frame_054.webp",
+      "ringIndex": 54
+    },
+    {
+      "sourceFrame": 110,
+      "yaw": 0.35,
+      "pitch": 1.0,
+      "id": "frame-055",
+      "src": "/frames/character-circular/frame_055.webp",
+      "ringIndex": 55
+    },
+    {
+      "sourceFrame": 111,
+      "yaw": 0.3,
+      "pitch": 1.0,
+      "id": "frame-056",
+      "src": "/frames/character-circular/frame_056.webp",
+      "ringIndex": 56
+    },
+    {
+      "sourceFrame": 112,
+      "yaw": 0.25,
+      "pitch": 1.0,
+      "id": "frame-057",
+      "src": "/frames/character-circular/frame_057.webp",
+      "ringIndex": 57
+    },
+    {
+      "sourceFrame": 114,
+      "yaw": 0.14999999999999997,
+      "pitch": 1.0,
+      "id": "frame-058",
+      "src": "/frames/character-circular/frame_058.webp",
+      "ringIndex": 58
+    },
+    {
+      "sourceFrame": 115,
+      "yaw": 0.125,
+      "pitch": 1.0,
+      "id": "frame-059",
+      "src": "/frames/character-circular/frame_059.webp",
+      "ringIndex": 59
+    },
+    {
+      "sourceFrame": 117,
+      "yaw": 0.075,
+      "pitch": 1.0,
+      "id": "frame-060",
+      "src": "/frames/character-circular/frame_060.webp",
+      "ringIndex": 60
+    },
+    {
+      "sourceFrame": 118,
+      "yaw": 0.05,
+      "pitch": 1.0,
+      "id": "frame-061",
+      "src": "/frames/character-circular/frame_061.webp",
+      "ringIndex": 61
+    },
+    {
+      "sourceFrame": 120,
+      "yaw": 0.0,
+      "pitch": 1.0,
+      "id": "frame-062",
+      "src": "/frames/character-circular/frame_062.webp",
+      "ringIndex": 62
+    },
+    {
+      "sourceFrame": 121,
+      "yaw": 0.0,
+      "pitch": 1.0,
+      "id": "frame-063",
+      "src": "/frames/character-circular/frame_063.webp",
+      "ringIndex": 63
+    },
+    {
+      "sourceFrame": 124,
+      "yaw": 0.0,
+      "pitch": 1.0,
+      "id": "frame-064",
+      "src": "/frames/character-circular/frame_064.webp",
+      "ringIndex": 64
+    },
+    {
+      "sourceFrame": 125,
+      "yaw": 0.0,
+      "pitch": 1.0,
+      "id": "frame-065",
+      "src": "/frames/character-circular/frame_065.webp",
+      "ringIndex": 65
+    },
+    {
+      "sourceFrame": 127,
+      "yaw": -0.011111111111111112,
+      "pitch": 1.0,
+      "id": "frame-066",
+      "src": "/frames/character-circular/frame_066.webp",
+      "ringIndex": 66
+    },
+    {
+      "sourceFrame": 128,
+      "yaw": -0.022222222222222223,
+      "pitch": 1.0,
+      "id": "frame-067",
+      "src": "/frames/character-circular/frame_067.webp",
+      "ringIndex": 67
+    },
+    {
+      "sourceFrame": 130,
+      "yaw": -0.044444444444444446,
+      "pitch": 1.0,
+      "id": "frame-068",
+      "src": "/frames/character-circular/frame_068.webp",
+      "ringIndex": 68
+    },
+    {
+      "sourceFrame": 141,
+      "yaw": -0.16666666666666669,
+      "pitch": 1.0,
+      "id": "frame-069",
+      "src": "/frames/character-circular/frame_069.webp",
+      "ringIndex": 69
+    },
+    {
+      "sourceFrame": 142,
+      "yaw": -0.17777777777777778,
+      "pitch": 1.0,
+      "id": "frame-070",
+      "src": "/frames/character-circular/frame_070.webp",
+      "ringIndex": 70
+    },
+    {
+      "sourceFrame": 144,
+      "yaw": -0.2,
+      "pitch": 1.0,
+      "id": "frame-071",
+      "src": "/frames/character-circular/frame_071.webp",
+      "ringIndex": 71
+    },
+    {
+      "sourceFrame": 146,
+      "yaw": -0.31666666666666665,
+      "pitch": 1.0,
+      "id": "frame-072",
+      "src": "/frames/character-circular/frame_072.webp",
+      "ringIndex": 72
+    },
+    {
+      "sourceFrame": 147,
+      "yaw": -0.375,
+      "pitch": 1.0,
+      "id": "frame-073",
+      "src": "/frames/character-circular/frame_073.webp",
+      "ringIndex": 73
+    },
+    {
+      "sourceFrame": 149,
+      "yaw": -0.4916666666666667,
+      "pitch": 1.0,
+      "id": "frame-074",
+      "src": "/frames/character-circular/frame_074.webp",
+      "ringIndex": 74
+    },
+    {
+      "sourceFrame": 150,
+      "yaw": -0.55,
+      "pitch": 1.0,
+      "id": "frame-075",
+      "src": "/frames/character-circular/frame_075.webp",
+      "ringIndex": 75
+    },
+    {
+      "sourceFrame": 152,
+      "yaw": -0.7,
+      "pitch": 1.0,
+      "id": "frame-076",
+      "src": "/frames/character-circular/frame_076.webp",
+      "ringIndex": 76
+    },
+    {
+      "sourceFrame": 154,
+      "yaw": -0.85,
+      "pitch": 1.0,
+      "id": "frame-077",
+      "src": "/frames/character-circular/frame_077.webp",
+      "ringIndex": 77
+    },
+    {
+      "sourceFrame": 155,
+      "yaw": -0.925,
+      "pitch": 1.0,
+      "id": "frame-078",
+      "src": "/frames/character-circular/frame_078.webp",
+      "ringIndex": 78
+    },
+    {
+      "sourceFrame": 157,
+      "yaw": -1.0,
+      "pitch": 0.9722222222222222,
+      "id": "frame-079",
+      "src": "/frames/character-circular/frame_079.webp",
+      "ringIndex": 79
+    },
+    {
+      "sourceFrame": 160,
+      "yaw": -1.0,
+      "pitch": 0.8888888888888888,
+      "id": "frame-080",
+      "src": "/frames/character-circular/frame_080.webp",
+      "ringIndex": 80
+    },
+    {
+      "sourceFrame": 161,
+      "yaw": -1.0,
+      "pitch": 0.8611111111111112,
+      "id": "frame-081",
+      "src": "/frames/character-circular/frame_081.webp",
+      "ringIndex": 81
+    },
+    {
+      "sourceFrame": 170,
+      "yaw": -1.0,
+      "pitch": 0.6111111111111112,
+      "id": "frame-082",
+      "src": "/frames/character-circular/frame_082.webp",
+      "ringIndex": 82
+    },
+    {
+      "sourceFrame": 171,
+      "yaw": -1.0,
+      "pitch": 0.5833333333333333,
+      "id": "frame-083",
+      "src": "/frames/character-circular/frame_083.webp",
+      "ringIndex": 83
+    },
+    {
+      "sourceFrame": 172,
+      "yaw": -1.0,
+      "pitch": 0.5555555555555556,
+      "id": "frame-084",
+      "src": "/frames/character-circular/frame_084.webp",
+      "ringIndex": 84
+    },
+    {
+      "sourceFrame": 173,
+      "yaw": -1.0,
+      "pitch": 0.5277777777777778,
+      "id": "frame-085",
+      "src": "/frames/character-circular/frame_085.webp",
+      "ringIndex": 85
+    },
+    {
+      "sourceFrame": 174,
+      "yaw": -1.0,
+      "pitch": 0.5,
+      "id": "frame-086",
+      "src": "/frames/character-circular/frame_086.webp",
+      "ringIndex": 86
+    },
+    {
+      "sourceFrame": 175,
+      "yaw": -1.0,
+      "pitch": 0.45,
+      "id": "frame-087",
+      "src": "/frames/character-circular/frame_087.webp",
+      "ringIndex": 87
+    },
+    {
+      "sourceFrame": 176,
+      "yaw": -1.0,
+      "pitch": 0.4,
+      "id": "frame-088",
+      "src": "/frames/character-circular/frame_088.webp",
+      "ringIndex": 88
+    },
+    {
+      "sourceFrame": 177,
+      "yaw": -1.0,
+      "pitch": 0.35,
+      "id": "frame-089",
+      "src": "/frames/character-circular/frame_089.webp",
+      "ringIndex": 89
+    },
+    {
+      "sourceFrame": 178,
+      "yaw": -1.0,
+      "pitch": 0.30000000000000004,
+      "id": "frame-090",
+      "src": "/frames/character-circular/frame_090.webp",
+      "ringIndex": 90
+    },
+    {
+      "sourceFrame": 179,
+      "yaw": -1.0,
+      "pitch": 0.25,
+      "id": "frame-091",
+      "src": "/frames/character-circular/frame_091.webp",
+      "ringIndex": 91
+    },
+    {
+      "sourceFrame": 180,
+      "yaw": -1.0,
+      "pitch": 0.2,
+      "id": "frame-092",
+      "src": "/frames/character-circular/frame_092.webp",
+      "ringIndex": 92
+    },
+    {
+      "sourceFrame": 181,
+      "yaw": -1.0,
+      "pitch": 0.16666666666666669,
+      "id": "frame-093",
+      "src": "/frames/character-circular/frame_093.webp",
+      "ringIndex": 93
+    },
+    {
+      "sourceFrame": 182,
+      "yaw": -1.0,
+      "pitch": 0.13333333333333336,
+      "id": "frame-094",
+      "src": "/frames/character-circular/frame_094.webp",
+      "ringIndex": 94
+    },
+    {
+      "sourceFrame": 183,
+      "yaw": -1.0,
+      "pitch": 0.1,
+      "id": "frame-095",
+      "src": "/frames/character-circular/frame_095.webp",
+      "ringIndex": 95
+    },
+    {
+      "sourceFrame": 184,
+      "yaw": -1.0,
+      "pitch": 0.06666666666666668,
+      "id": "frame-096",
+      "src": "/frames/character-circular/frame_096.webp",
+      "ringIndex": 96
+    },
+    {
+      "sourceFrame": 185,
+      "yaw": -1.0,
+      "pitch": 0.033333333333333326,
+      "id": "frame-097",
+      "src": "/frames/character-circular/frame_097.webp",
+      "ringIndex": 97
+    },
+    {
+      "sourceFrame": 186,
+      "yaw": -1.0,
+      "pitch": 0.0,
+      "id": "frame-098",
+      "src": "/frames/character-circular/frame_098.webp",
+      "ringIndex": 98
+    },
+    {
+      "sourceFrame": 187,
+      "yaw": -1.0,
+      "pitch": -0.0375,
+      "id": "frame-099",
+      "src": "/frames/character-circular/frame_099.webp",
+      "ringIndex": 99
+    },
+    {
+      "sourceFrame": 188,
+      "yaw": -1.0,
+      "pitch": -0.075,
+      "id": "frame-100",
+      "src": "/frames/character-circular/frame_100.webp",
+      "ringIndex": 100
+    },
+    {
+      "sourceFrame": 189,
+      "yaw": -1.0,
+      "pitch": -0.1125,
+      "id": "frame-101",
+      "src": "/frames/character-circular/frame_101.webp",
+      "ringIndex": 101
+    },
+    {
+      "sourceFrame": 197,
+      "yaw": -1.0,
+      "pitch": -0.4125,
+      "id": "frame-102",
+      "src": "/frames/character-circular/frame_102.webp",
+      "ringIndex": 102
+    },
+    {
+      "sourceFrame": 198,
+      "yaw": -1.0,
+      "pitch": -0.45,
+      "id": "frame-103",
+      "src": "/frames/character-circular/frame_103.webp",
+      "ringIndex": 103
+    },
+    {
+      "sourceFrame": 199,
+      "yaw": -1.0,
+      "pitch": -0.5166666666666666,
+      "id": "frame-104",
+      "src": "/frames/character-circular/frame_104.webp",
+      "ringIndex": 104
+    },
+    {
+      "sourceFrame": 200,
+      "yaw": -1.0,
+      "pitch": -0.5833333333333333,
+      "id": "frame-105",
+      "src": "/frames/character-circular/frame_105.webp",
+      "ringIndex": 105
+    },
+    {
+      "sourceFrame": 201,
+      "yaw": -1.0,
+      "pitch": -0.65,
+      "id": "frame-106",
+      "src": "/frames/character-circular/frame_106.webp",
+      "ringIndex": 106
+    },
+    {
+      "sourceFrame": 202,
+      "yaw": -1.0,
+      "pitch": -0.7166666666666666,
+      "id": "frame-107",
+      "src": "/frames/character-circular/frame_107.webp",
+      "ringIndex": 107
+    },
+    {
+      "sourceFrame": 203,
+      "yaw": -1.0,
+      "pitch": -0.7833333333333333,
+      "id": "frame-108",
+      "src": "/frames/character-circular/frame_108.webp",
+      "ringIndex": 108
+    },
+    {
+      "sourceFrame": 204,
+      "yaw": -1.0,
+      "pitch": -0.85,
+      "id": "frame-109",
+      "src": "/frames/character-circular/frame_109.webp",
+      "ringIndex": 109
+    },
+    {
+      "sourceFrame": 205,
+      "yaw": -1.0,
+      "pitch": -0.875,
+      "id": "frame-110",
+      "src": "/frames/character-circular/frame_110.webp",
+      "ringIndex": 110
+    },
+    {
+      "sourceFrame": 206,
+      "yaw": -1.0,
+      "pitch": -0.9,
+      "id": "frame-111",
+      "src": "/frames/character-circular/frame_111.webp",
+      "ringIndex": 111
+    },
+    {
+      "sourceFrame": 208,
+      "yaw": -1.0,
+      "pitch": -0.95,
+      "id": "frame-112",
+      "src": "/frames/character-circular/frame_112.webp",
+      "ringIndex": 112
+    },
+    {
+      "sourceFrame": 209,
+      "yaw": -1.0,
+      "pitch": -0.975,
+      "id": "frame-113",
+      "src": "/frames/character-circular/frame_113.webp",
+      "ringIndex": 113
+    },
+    {
+      "sourceFrame": 211,
+      "yaw": -0.9583333333333334,
+      "pitch": -0.9416666666666667,
+      "id": "frame-114",
+      "src": "/frames/character-circular/frame_114.webp",
+      "ringIndex": 114
+    },
+    {
+      "sourceFrame": 212,
+      "yaw": -0.9166666666666666,
+      "pitch": -0.8833333333333333,
+      "id": "frame-115",
+      "src": "/frames/character-circular/frame_115.webp",
+      "ringIndex": 115
+    },
+    {
+      "sourceFrame": 214,
+      "yaw": -0.8333333333333334,
+      "pitch": -0.7666666666666667,
+      "id": "frame-116",
+      "src": "/frames/character-circular/frame_116.webp",
+      "ringIndex": 116
+    },
+    {
+      "sourceFrame": 215,
+      "yaw": -0.7916666666666666,
+      "pitch": -0.7083333333333333,
+      "id": "frame-117",
+      "src": "/frames/character-circular/frame_117.webp",
+      "ringIndex": 117
+    },
+    {
+      "sourceFrame": 217,
+      "yaw": -0.675,
+      "pitch": -0.5833333333333334,
+      "id": "frame-118",
+      "src": "/frames/character-circular/frame_118.webp",
+      "ringIndex": 118
+    },
+    {
+      "sourceFrame": 218,
+      "yaw": -0.6,
+      "pitch": -0.5166666666666667,
+      "id": "frame-119",
+      "src": "/frames/character-circular/frame_119.webp",
+      "ringIndex": 119
+    },
+    {
+      "sourceFrame": 220,
+      "yaw": -0.45,
+      "pitch": -0.38333333333333336,
+      "id": "frame-120",
+      "src": "/frames/character-circular/frame_120.webp",
+      "ringIndex": 120
+    },
+    {
+      "sourceFrame": 24,
+      "yaw": 0.0,
+      "pitch": -0.7,
+      "id": "frame-121",
+      "src": "/frames/character-circular/frame_121.webp",
+      "ringIndex": 121
+    },
+    {
+      "sourceFrame": 25,
+      "yaw": 0.0,
+      "pitch": -0.7416666666666666,
+      "id": "frame-122",
+      "src": "/frames/character-circular/frame_122.webp",
+      "ringIndex": 122
+    },
+    {
+      "sourceFrame": 27,
+      "yaw": 0.0,
+      "pitch": -0.825,
+      "id": "frame-123",
+      "src": "/frames/character-circular/frame_123.webp",
+      "ringIndex": 123
+    },
+    {
+      "sourceFrame": 28,
+      "yaw": 0.0,
+      "pitch": -0.8666666666666666,
+      "id": "frame-124",
+      "src": "/frames/character-circular/frame_124.webp",
+      "ringIndex": 124
+    },
+    {
+      "sourceFrame": 30,
+      "yaw": 0.0,
+      "pitch": -0.95,
+      "id": "frame-125",
+      "src": "/frames/character-circular/frame_125.webp",
+      "ringIndex": 125
+    },
+    {
+      "sourceFrame": 31,
+      "yaw": 0.0,
+      "pitch": -0.9583333333333333,
+      "id": "frame-126",
+      "src": "/frames/character-circular/frame_126.webp",
+      "ringIndex": 126
+    },
+    {
+      "sourceFrame": 33,
+      "yaw": 0.0,
+      "pitch": -0.975,
+      "id": "frame-127",
+      "src": "/frames/character-circular/frame_127.webp",
+      "ringIndex": 127
+    },
+    {
+      "sourceFrame": 239,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "id": "center",
+      "src": "/frames/character-circular/center.webp",
+      "ringIndex": null
+    }
+  ]
+}

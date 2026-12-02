@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="650" viewBox="0 0 850 650" role="img" aria-labelledby="title desc" style="--sheet:#2b2a27;--ink:#e9ebe3;--ink2:#c5c7bd;--ink3:#96998f;--fill:#34332f;--fill2:#41403b;--f:Helvetica,Arial,sans-serif">
+  <title id="title">Sunrise-and-sunset theme orbit and shell guardrails</title>
+  <desc id="desc">An 800ms View Transition Bézier orbit where the sun sets bottom-left as the moon rises bottom-right with monotonic concentric reveal rings, paired with bold width reservation, an 8px scroll gate, and first-visit cookie gating.</desc>
+  <style>
+    text{font-family:var(--f);fill:var(--ink)}
+    .lbl{font-size:12px;fill:var(--ink2);letter-spacing:1px;text-transform:uppercase}
+    .cap{font-size:13px;fill:var(--ink);font-weight:500}
+    .sub{font-size:12px;fill:var(--ink2)}
+    .frame{fill:var(--sheet);stroke:var(--ink);stroke-width:1.3}
+    .frameDash{fill:none;stroke:var(--ink3);stroke-width:1.1;stroke-dasharray:5 3}
+    .well{fill:var(--fill);stroke:var(--ink2);stroke-width:1}
+    .arc{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4}
+    .ring{fill:none;stroke:var(--ink3);stroke-width:1;stroke-dasharray:3 3}
+    .icon{fill:var(--fill);stroke:var(--ink);stroke-width:1.5}
+    .cl{fill:none;stroke:var(--ink3);stroke-width:.9;stroke-dasharray:10 3 2 3}
+    .line{fill:none;stroke:var(--ink2);stroke-width:1.2}
+    .dot{fill:var(--ink)}
+  </style>
+  <defs>
+    <marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0.5 L6,3.5 L0,6.5 z" fill="var(--ink)"/>
+    </marker>
+    <clipPath id="vpClip">
+      <rect x="52" y="64" width="746" height="292" rx="4"/>
+    </clipPath>
+  </defs>
+
+  <rect width="850" height="650" fill="var(--sheet)"/>
+
+  <text x="52" y="46" class="lbl">01 / SUN &amp; MOON THEME TRANSITION · 800MS</text>
+
+  <rect x="52" y="64" width="746" height="292" rx="4" class="frame"/>
+  <g clip-path="url(#vpClip)">
+    <line x1="52" y1="120" x2="798" y2="120" class="line" opacity="0.35"/>
+    <circle cx="716" cy="94" r="64" class="ring"/>
+    <circle cx="716" cy="94" r="136" class="ring"/>
+    <circle cx="716" cy="94" r="218" class="ring"/>
+
+    <path d="M700 94 Q360 88 94 344" class="arc" marker-end="url(#ar)"/>
+    <circle cx="386" cy="148" r="12" class="icon"/>
+    <line x1="386" y1="129" x2="386" y2="133" class="line"/>
+    <line x1="386" y1="163" x2="386" y2="167" class="line"/>
+    <line x1="367" y1="148" x2="371" y2="148" class="line"/>
+    <line x1="401" y1="148" x2="405" y2="148" class="line"/>
+
+    <path d="M768 344 Q748 228 721 112" class="arc" marker-end="url(#ar)"/>
+    <circle cx="748" cy="228" r="10" class="icon"/>
+    <circle cx="752" cy="226" r="7" fill="var(--sheet)"/>
+  </g>
+
+  <circle cx="716" cy="94" r="11" class="icon"/>
+  <text x="696" y="98" class="sub" text-anchor="end">trigger</text>
+
+  <text x="386" y="188" class="sub" text-anchor="middle">sun sets → (-24, H+24)</text>
+  <text x="728" y="232" class="sub" text-anchor="end">moon rises (W+24, H+24)</text>
+  <text x="278" y="336" class="cap" text-anchor="middle">expanding circular reveal · clean corners</text>
+
+  <line x1="52" y1="386" x2="798" y2="386" class="cl"/>
+
+  <text x="52" y="424" class="lbl">02 / HEADER &amp; NAVIGATION DETAILS</text>
+
+  <rect x="52" y="442" width="234" height="154" rx="4" class="frame"/>
+  <text x="70" y="468" class="lbl">BOLD WIDTH RESERVE</text>
+  <rect x="74" y="492" width="102" height="32" rx="3" class="frameDash"/>
+  <rect x="82" y="498" width="84" height="20" rx="2" class="well"/>
+  <text x="124" y="512" class="cap" text-anchor="middle">Projects</text>
+  <line x1="184" y1="490" x2="184" y2="526" class="cl"/>
+  <rect x="192" y="498" width="68" height="20" rx="2" class="well"/>
+  <text x="226" y="512" class="sub" text-anchor="middle">Contact</text>
+  <text x="169" y="572" class="sub" text-anchor="middle">0px neighbor shift on hover</text>
+
+  <rect x="308" y="442" width="234" height="154" rx="4" class="frame"/>
+  <text x="326" y="468" class="lbl">8PX SCROLL GATE</text>
+  <line x1="358" y1="490" x2="358" y2="554" class="line"/>
+  <rect x="348" y="492" width="20" height="22" class="well"/>
+  <text x="380" y="508" class="cap">0–8px deadband</text>
+  <line x1="358" y1="520" x2="358" y2="550" class="arc" marker-end="url(#ar)"/>
+  <text x="380" y="542" class="sub">&gt;8px hides header</text>
+  <text x="425" y="576" class="sub" text-anchor="middle">ignores bounce &amp; jitter</text>
+
+  <rect x="564" y="442" width="234" height="154" rx="4" class="frame"/>
+  <text x="582" y="468" class="lbl">COOKIE STAGGER</text>
+  <text x="584" y="502" class="sub">1st</text>
+  <line x1="622" y1="498" x2="764" y2="498" class="line"/>
+  <circle cx="634" cy="498" r="4" class="dot"/>
+  <circle cx="678" cy="498" r="4" class="dot"/>
+  <circle cx="722" cy="498" r="4" class="dot"/>
+  <text x="584" y="538" class="sub">2nd</text>
+  <line x1="622" y1="534" x2="764" y2="534" class="line"/>
+  <line x1="634" y1="524" x2="634" y2="544" stroke="var(--ink)" stroke-width="2.5"/>
+  <text x="681" y="574" class="sub" text-anchor="middle">staggers once per session</text>
+
+  <text x="425" y="628" class="lbl" text-anchor="middle">800MS THEME ARC · FIXED-WIDTH NAV LINKS · FIRST-VISIT ANIMATION</text>
+</svg>

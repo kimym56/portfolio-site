@@ -1,52 +1,243 @@
 .grid {
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  grid-template-columns: 1fr;
 }
 
-.card {
+.row {
+  box-shadow: inset 0 0.0625rem 0 color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.row:first-child {
+  box-shadow: none;
+}
+
+.cardReveal {
+  animation-duration: 600ms;
+  animation-fill-mode: both;
+  animation-timing-function: ease;
+}
+
+.cardReveal[data-reveal-direction="forward"] {
+  animation-name: projectCardRevealForward;
+}
+
+.cardReveal[data-reveal-direction="backward"] {
+  animation-name: projectCardRevealBackward;
+}
+
+.cardReveal[data-stagger-index="1"] {
+  animation-delay: 120ms;
+}
+
+.cardReveal[data-stagger-index="2"] {
+  animation-delay: 240ms;
+}
+
+.cardReveal[data-stagger-index="3"] {
+  animation-delay: 360ms;
+}
+
+.cardButton {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.2rem;
-  min-height: 230px;
-  padding: 1.2rem;
+  padding: 1.5rem 0;
+  text-align: left;
+  transition: color 150ms ease;
+  width: 100%;
+}
+
+.cardButton:hover,
+.cardButton:active {
+  color: color-mix(in srgb, var(--text) 86%, var(--text-muted));
+}
+
+.content {
+  align-items: start;
+  column-gap: var(--layout-gap);
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  row-gap: 1.5rem;
+}
+
+.header {
+  align-items: flex-start;
+  display: contents;
+}
+
+.heading {
+  display: grid;
+  gap: 0;
+  grid-column: 1 / span 5;
+  min-width: 0;
+}
+
+.role {
+  align-items: center;
+  color: var(--text-muted);
+  display: flex;
+  font-size: 0.875rem;
+  font-weight: 500;
+  grid-column: 7 / span 3;
+  letter-spacing: 0.02em;
+  line-height: var(--rhythm-step);
+  min-height: 3rem;
+  text-align: left;
 }
 
 .title {
+  display: inline;
   font-family: var(--font-bold), "Noto Serif KR", serif;
-  font-size: 1.45rem;
-  line-height: 1.18;
+  font-size: 2.25rem;
+  line-height: 3rem;
+  text-wrap: balance;
 }
 
 .description {
   color: var(--text);
-  margin-top: 0.75rem;
+  display: block;
+  grid-column: 1 / span 6;
+  line-height: var(--rhythm-step);
+  max-width: 50ch;
 }
 
 .stack {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-top: 1rem;
+  column-gap: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 7 / span 4;
+  row-gap: 0.5rem;
 }
 
-.link {
+.action {
+  align-items: center;
   align-self: flex-start;
-  border: 1px solid var(--border);
-  border-radius: 999px;
   color: var(--text);
-  font-size: 0.88rem;
-  font-weight: 600;
-  padding: 0.42rem 0.8rem;
-  transition: background-color 120ms ease;
+  display: inline-flex;
+  flex: 0 0 auto;
+  grid-column: 12 / span 1;
+  justify-content: center;
+  justify-self: end;
+  min-height: 3rem;
 }
 
-.link:hover {
-  background: var(--surface-soft);
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .content,
+  .action {
+    transition: transform 150ms ease;
+  }
+
+  .cardButton:hover .content,
+  .cardButton:active .content {
+    transform: translateX(0.1875rem);
+  }
+
+  .cardButton:hover .action,
+  .cardButton:active .action {
+    transform: translateX(0.125rem);
+  }
 }
 
-@media (max-width: 900px) {
-  .grid {
-    grid-template-columns: 1fr;
+@keyframes projectCardRevealForward {
+  from {
+    opacity: 0;
+    transform: translateY(0.625rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes projectCardRevealBackward {
+  from {
+    opacity: 0;
+    transform: translateY(0.625rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 64rem) {
+  .content {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .heading {
+    grid-column: 1 / span 4;
+  }
+
+  .role {
+    grid-column: 5 / span 3;
+  }
+
+  .description {
+    grid-column: 1 / span 5;
+  }
+
+  .stack {
+    grid-column: 1 / span 7;
+  }
+
+  .action {
+    grid-column: 8 / span 1;
+  }
+}
+
+@media (max-width: 48rem) {
+  .content {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 0.75rem;
+  }
+
+  .heading {
+    grid-column: 1 / -2;
+    grid-row: 1;
+  }
+
+  .title {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  .role,
+  .description,
+  .stack {
+    grid-column: 1 / -1;
+  }
+
+  .role {
+    grid-row: 2;
+    min-height: 1.5rem;
+  }
+
+  .description {
+    grid-row: 3;
+  }
+
+  .stack {
+    grid-row: 4;
+    margin-top: 0.75rem;
+  }
+
+  .action {
+    grid-column: -2 / -1;
+    grid-row: 1;
+    justify-self: end;
+    min-height: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardReveal {
+    animation: none;
   }
 }

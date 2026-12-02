@@ -1,0 +1,194 @@
+{
+  "source": {
+    "sha256": "064159f373878dd3c2dc69569acf124ce8805b5d2c76dfa32cadf5d95b1421bc",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "frameCount": 192
+  },
+  "loopStartFrame": 20,
+  "loopStartReview": "Frame 20 is the closest opening upward pose to frame 191 in the reviewed head crops (RGB mean absolute difference 12.00 versus 12.05 at frame 21 and 12.24 at frame 22). Retain the full 20-191 sweep; frame 0 is only the separate neutral still and fixed body reference.",
+  "faceCenter": {
+    "x": 0.497,
+    "y": 0.46
+  },
+  "headRegion": [
+    [
+      0.32,
+      0
+    ],
+    [
+      0.69,
+      0
+    ],
+    [
+      0.69,
+      0.58
+    ],
+    [
+      0.63,
+      0.66
+    ],
+    [
+      0.575,
+      0.69
+    ],
+    [
+      0.56,
+      0.78
+    ],
+    [
+      0.44,
+      0.78
+    ],
+    [
+      0.425,
+      0.69
+    ],
+    [
+      0.37,
+      0.66
+    ],
+    [
+      0.32,
+      0.58
+    ]
+  ],
+  "canonical": {
+    "center": 0,
+    "up": 191,
+    "upper-right": 40,
+    "right": 76,
+    "lower-right": 86,
+    "down": 104,
+    "lower-left": 128,
+    "left": 152,
+    "upper-left": 174
+  },
+  "anchors": [
+    {
+      "sourceFrame": 0,
+      "yaw": 0,
+      "pitch": 0
+    },
+    {
+      "sourceFrame": 20,
+      "yaw": 0.001,
+      "pitch": -0.999
+    },
+    {
+      "sourceFrame": 24,
+      "yaw": 0.1,
+      "pitch": -0.95
+    },
+    {
+      "sourceFrame": 32,
+      "yaw": 0.3,
+      "pitch": -0.92
+    },
+    {
+      "sourceFrame": 40,
+      "yaw": 0.65,
+      "pitch": -0.76
+    },
+    {
+      "sourceFrame": 48,
+      "yaw": 0.95,
+      "pitch": -0.43
+    },
+    {
+      "sourceFrame": 56,
+      "yaw": 1,
+      "pitch": -0.4
+    },
+    {
+      "sourceFrame": 64,
+      "yaw": 1,
+      "pitch": -0.3
+    },
+    {
+      "sourceFrame": 72,
+      "yaw": 0.94,
+      "pitch": -0.18
+    },
+    {
+      "sourceFrame": 80,
+      "yaw": 0.7,
+      "pitch": 0.12
+    },
+    {
+      "sourceFrame": 88,
+      "yaw": 0.35,
+      "pitch": 0.8
+    },
+    {
+      "sourceFrame": 96,
+      "yaw": 0.1,
+      "pitch": 0.98
+    },
+    {
+      "sourceFrame": 104,
+      "yaw": 0,
+      "pitch": 1
+    },
+    {
+      "sourceFrame": 112,
+      "yaw": -0.15,
+      "pitch": 0.98
+    },
+    {
+      "sourceFrame": 120,
+      "yaw": -0.44,
+      "pitch": 0.86
+    },
+    {
+      "sourceFrame": 128,
+      "yaw": -0.75,
+      "pitch": 0.6
+    },
+    {
+      "sourceFrame": 136,
+      "yaw": -0.9,
+      "pitch": 0.45
+    },
+    {
+      "sourceFrame": 144,
+      "yaw": -1,
+      "pitch": 0.3
+    },
+    {
+      "sourceFrame": 152,
+      "yaw": -1,
+      "pitch": 0.08
+    },
+    {
+      "sourceFrame": 160,
+      "yaw": -0.94,
+      "pitch": -0.15
+    },
+    {
+      "sourceFrame": 168,
+      "yaw": -0.8,
+      "pitch": -0.4
+    },
+    {
+      "sourceFrame": 176,
+      "yaw": -0.45,
+      "pitch": -0.7
+    },
+    {
+      "sourceFrame": 184,
+      "yaw": -0.1,
+      "pitch": -0.88
+    },
+    {
+      "sourceFrame": 191,
+      "yaw": 0,
+      "pitch": -1
+    }
+  ],
+  "coordinateReview": "Visual orientation labels from decoded face crops; normalized tracking coordinates, not calibrated physical head angles. Re-reviewed on 2026-10-13: frames 16-40 already look upward and frames 88-96 already look downward. Earlier pitch labels understated these turns and caused nearest-frame discontinuities. Intermediate labels interpolate adjacent reviewed anchors.",
+  "coverageNote": "The source contains one broad clockwise sweep plus a neutral-to-upward lead-in, not three concentric circles. Interior coverage is sparse, particularly toward image-left. No missing head poses are synthesized.",
+  "excludedFrames": [],
+  "excludedFramesReason": "Retain the original blink and all intermediate head poses: skipping frames 134-142 caused a visible jump from 133 to 143 during cursor tracking."
+}

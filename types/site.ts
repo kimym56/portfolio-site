@@ -5,23 +5,51 @@ export interface NavCopy {
   about: string;
   projects: string;
   contact: string;
+  prototypes?: string;
 }
 
 export interface HomeCopy {
+  rolePrefix: string;
   roles: string[];
+  profileImages: string[];
   name: string;
   imageAlt: string;
+}
+
+export type AboutTechStackCategory = "frontend" | "design" | "ai";
+export type AboutTechStackProficiency = "strong" | "soft";
+
+export interface AboutTechStackItem {
+  label: string;
+  category: AboutTechStackCategory;
+  proficiency: AboutTechStackProficiency;
+}
+
+export interface AboutPhoto {
+  image: string;
+  imageAlt: string;
+  imageNote: string;
 }
 
 export interface AboutCopy {
   title: string;
   subtitle: string;
-  paragraphs: string[];
+  techStack: AboutTechStackItem[];
+  chapters: (AboutPhoto & {
+    id: string;
+    year: string;
+    date: string;
+    label: string;
+    title: string;
+    theme: string;
+    beats: { lineBreak?: boolean; parts: { text: string; skills?: string[]; ai?: boolean; photo?: true | AboutPhoto }[] }[];
+  })[];
 }
 
 export interface ProjectsCopy {
   title: string;
   subtitle: string;
+  slidesLabel: string;
   workToggle: string;
   sideToggle: string;
   visitLabel: string;
@@ -36,8 +64,10 @@ export interface ContactCopy {
   x: string;
 }
 
-export interface FooterCopy {
-  rights: string;
+export interface NotFoundCopy {
+  code: string;
+  title: string;
+  subtitle: string;
 }
 
 export interface SiteCopy {
@@ -46,5 +76,5 @@ export interface SiteCopy {
   about: AboutCopy;
   projects: ProjectsCopy;
   contact: ContactCopy;
-  footer: FooterCopy;
+  notFound: NotFoundCopy;
 }

@@ -1,80 +1,52 @@
-import { act, cleanup, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { RotatingRole } from "@/components/rotating-role";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
-describe("RotatingRole", () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
+const roles = ["Design Engineer", "UX Engineer", "Frontend Engineer"];
+const prefix = "I am a";
+
+describe("controlled role", () => {
+  it("exposes only the active label to assistive technology while reserving space", () => {
+    render(<h1><RotatingRole prefix={prefix} roles={roles} activeIndex={0} reducedMotion onTransitionComplete={vi.fn()} /></h1>);
+    expect(screen.getByRole("heading", { name: `${prefix} ${roles[0]}` })).toBeInTheDocument();
+    expect(screen.getByTestId("rotating-role-stack").querySelectorAll('[aria-hidden="true"]')).toHaveLength(3);
+    expect(screen.getAllByTestId("rotating-role")).toHaveLength(1);
   });
 
-  afterEach(() => {
-    cleanup();
-    vi.useRealTimers();
+  it("keeps the wrapper and switches immediately in the static variant", () => {
+    const complete = vi.fn();
+    const { rerender } = render(<RotatingRole prefix={prefix} roles={roles} activeIndex={0} reducedMotion onTransitionComplete={complete} />);
+    const wrapper = screen.getByTestId("rotating-role-stack");
+    rerender(<RotatingRole prefix={prefix} roles={roles} activeIndex={1} reducedMotion onTransitionComplete={complete} />);
+    expect(screen.getByTestId("rotating-role-stack")).toBe(wrapper);
+    expect(screen.getByTestId("rotating-role")).toHaveTextContent(roles[1]);
+    expect(complete).not.toHaveBeenCalled();
   });
 
-  it("cycles through provided role labels on an interval", () => {
-    render(
-      <RotatingRole
-        roles={[
-          "I am a Design Engineer",
-          "I am a UX Engineer",
-          "I am a Frontend Engineer",
-        ]}
-        intervalMs={1000}
-      />,
-    );
-
-    expect(screen.getByText("I am a Design Engineer")).toBeInTheDocument();
-
-    act(() => {
-      vi.advanceTimersByTime(1000);
-    });
-    expect(screen.getByText("I am a UX Engineer")).toBeInTheDocument();
-
-    act(() => {
-      vi.advanceTimersByTime(1000);
-    });
-    expect(screen.getByText("I am a Frontend Engineer")).toBeInTheDocument();
-
-    act(() => {
-      vi.advanceTimersByTime(1000);
-    });
-    expect(screen.getByText("I am a Design Engineer")).toBeInTheDocument();
+  it("renders the initial animated-mode label visibly without a mount fade or blur", () => {
+    render(<RotatingRole prefix={prefix} roles={roles} activeIndex={0} reducedMotion={false} onTransitionComplete={vi.fn()} />);
+    expect(screen.getByTestId("rotating-role")).toHaveStyle({ opacity: "1" });
+    for (const char of screen.getByTestId("rotating-role").querySelectorAll("[data-role-char]")) {
+      expect(char).toHaveStyle({ opacity: "1", filter: "blur(0em)", transform: "rotateX(0deg)" });
+    }
   });
 
-  it("uses a slower default interval when intervalMs is not provided", () => {
-    render(<RotatingRole roles={["I am a Design Engineer", "I am a UX Engineer"]} />);
-
-    expect(screen.getByText("I am a Design Engineer")).toBeInTheDocument();
-
-    act(() => {
-      vi.advanceTimersByTime(1000);
-    });
-    expect(screen.getByText("I am a Design Engineer")).toBeInTheDocument();
-
-    act(() => {
-      vi.advanceTimersByTime(1400);
-    });
-    expect(screen.getByText("I am a UX Engineer")).toBeInTheDocument();
+  it("keeps the shared phrase still and exposes separate motion words and characters", () => {
+    const { rerender } = render(<h1><RotatingRole prefix={prefix} roles={roles} activeIndex={0} reducedMotion={false} onTransitionComplete={vi.fn()} /></h1>);
+    expect(screen.getByRole("heading", { name: `${prefix} ${roles[0]}` })).toBeInTheDocument();
+    expect(screen.getByTestId("rotating-role").querySelectorAll('[data-role-word]')).toHaveLength(2);
+    expect(screen.getByTestId("rotating-role").querySelectorAll('[data-role-char]')).toHaveLength(roles[0].replace(/\s+/g, "").length);
+    expect(screen.getByTestId("rotating-role")).toHaveTextContent(roles[0]);
+    rerender(<h1><RotatingRole prefix={prefix} roles={roles} activeIndex={1} reducedMotion onTransitionComplete={vi.fn()} /></h1>);
+    expect(screen.getByRole("heading", { name: `${prefix} ${roles[1]}` })).toBeInTheDocument();
+    expect(screen.getByTestId("rotating-role").querySelectorAll('[data-role-word]')).toHaveLength(0);
+    expect(screen.getByTestId("rotating-role").querySelectorAll('[data-role-char]')).toHaveLength(0);
   });
 
-  it("re-mounts the role element per change for enter animation", () => {
-    render(
-      <RotatingRole
-        roles={["I am a Design Engineer", "I am a UX Engineer"]}
-        intervalMs={1000}
-      />,
-    );
-
-    const firstRoleNode = screen.getByTestId("rotating-role");
-
-    act(() => {
-      vi.advanceTimersByTime(1000);
-    });
-
-    const secondRoleNode = screen.getByTestId("rotating-role");
-
-    expect(secondRoleNode).not.toBe(firstRoleNode);
-    expect(secondRoleNode).toHaveTextContent("I am a UX Engineer");
+  it("handles empty roles and normalizes a controlled index", () => {
+    const { rerender } = render(<RotatingRole prefix={prefix} roles={[]} activeIndex={0} reducedMotion onTransitionComplete={vi.fn()} />);
+    expect(screen.queryByTestId("rotating-role")).not.toBeInTheDocument();
+    rerender(<RotatingRole prefix={prefix} roles={roles} activeIndex={-1} reducedMotion onTransitionComplete={vi.fn()} />);
+    expect(screen.getByTestId("rotating-role")).toHaveTextContent(roles[2]);
   });
 });

@@ -1,0 +1,357 @@
+{
+  "method": "Vertical intensity profiles in S-only ROI; baseline warped with vertical scale/offset and Gaussian blur; contrast least squares. Secondary fit on residual, diagnostic only. This 2D fit does not identify exact CSS geometry.",
+  "region": {
+    "left": 293,
+    "top": 250,
+    "width": 68,
+    "height": 210
+  },
+  "origin": 108.5,
+  "measurements": [
+    {
+      "frame": 27,
+      "primary": {
+        "scaleY": 1,
+        "shiftYpx": 0,
+        "blurSigmaPx": 0,
+        "contrast": 1
+      },
+      "secondary": {
+        "scaleY": 0.15,
+        "shiftYpx": 0,
+        "blurSigmaPx": 0,
+        "contrast": 0
+      }
+    },
+    {
+      "frame": 28,
+      "primary": {
+        "scaleY": 1,
+        "shiftYpx": -1.25,
+        "blurSigmaPx": 0,
+        "contrast": 0.9934664824875298
+      },
+      "secondary": {
+        "scaleY": 0.35,
+        "shiftYpx": 7.5,
+        "blurSigmaPx": 8,
+        "contrast": 0.008241854820391213
+      }
+    },
+    {
+      "frame": 29,
+      "primary": {
+        "scaleY": 0.99,
+        "shiftYpx": -3.75,
+        "blurSigmaPx": 0.125,
+        "contrast": 0.9759243801822509
+      },
+      "secondary": {
+        "scaleY": 1.1,
+        "shiftYpx": 0,
+        "blurSigmaPx": 3,
+        "contrast": 0.004647525586366465
+      }
+    },
+    {
+      "frame": 30,
+      "primary": {
+        "scaleY": 0.96,
+        "shiftYpx": -8.125,
+        "blurSigmaPx": 1.125,
+        "contrast": 0.8589722941280473
+      },
+      "secondary": {
+        "scaleY": 0.85,
+        "shiftYpx": 3.125,
+        "blurSigmaPx": 0.875,
+        "contrast": 0.010245154804709103
+      }
+    },
+    {
+      "frame": 31,
+      "primary": {
+        "scaleY": 0.91,
+        "shiftYpx": -11.875,
+        "blurSigmaPx": 2.125,
+        "contrast": 0.744240879340338
+      },
+      "secondary": {
+        "scaleY": 0.8300000000000001,
+        "shiftYpx": 12.5,
+        "blurSigmaPx": 3.375,
+        "contrast": 0.00565222032399495
+      }
+    },
+    {
+      "frame": 32,
+      "primary": {
+        "scaleY": 0.8300000000000001,
+        "shiftYpx": -16.25,
+        "blurSigmaPx": 3,
+        "contrast": 0.6147622956046429
+      },
+      "secondary": {
+        "scaleY": 0.8299999999999998,
+        "shiftYpx": 5,
+        "blurSigmaPx": 1,
+        "contrast": 0.0070650665835767425
+      }
+    },
+    {
+      "frame": 33,
+      "primary": {
+        "scaleY": 0.75,
+        "shiftYpx": -20,
+        "blurSigmaPx": 3.625,
+        "contrast": 0.49219917945651576
+      },
+      "secondary": {
+        "scaleY": 1.1,
+        "shiftYpx": 60,
+        "blurSigmaPx": 2.875,
+        "contrast": 0.006911122182467855
+      }
+    },
+    {
+      "frame": 34,
+      "primary": {
+        "scaleY": 0.6599999999999999,
+        "shiftYpx": -23.75,
+        "blurSigmaPx": 3.875,
+        "contrast": 0.39417534865302495
+      },
+      "secondary": {
+        "scaleY": 1.1,
+        "shiftYpx": 51.25,
+        "blurSigmaPx": 3,
+        "contrast": 0.008788218039156076
+      }
+    },
+    {
+      "frame": 35,
+      "primary": {
+        "scaleY": 0.5599999999999999,
+        "shiftYpx": -26.875,
+        "blurSigmaPx": 4.375,
+        "contrast": 0.303941226296568
+      },
+      "secondary": {
+        "scaleY": 1.1,
+        "shiftYpx": 48.125,
+        "blurSigmaPx": 8,
+        "contrast": 0.008956094271048688
+      }
+    },
+    {
+      "frame": 36,
+      "primary": {
+        "scaleY": 0.49,
+        "shiftYpx": -30,
+        "blurSigmaPx": 4.75,
+        "contrast": 0.23824910332940843
+      },
+      "secondary": {
+        "scaleY": 0.38,
+        "shiftYpx": 31.875,
+        "blurSigmaPx": 6.125,
+        "contrast": 0.09039788000088232
+      }
+    },
+    {
+      "frame": 37,
+      "primary": {
+        "scaleY": 1.1,
+        "shiftYpx": -1.875,
+        "blurSigmaPx": 8,
+        "contrast": 0.12906189964544698
+      },
+      "secondary": {
+        "scaleY": 1.1,
+        "shiftYpx": 0,
+        "blurSigmaPx": 8,
+        "contrast": 0.020181970004213994
+      }
+    },
+    {
+      "frame": 38,
+      "primary": {
+        "scaleY": 1.1,
+        "shiftYpx": 0,
+        "blurSigmaPx": 8,
+        "contrast": 0.17546705478007438
+      },
+      "secondary": {
+        "scaleY": 0.6,
+        "shiftYpx": 26.875,
+        "blurSigmaPx": 2.25,
+        "contrast": 0.06585369688264808
+      }
+    },
+    {
+      "frame": 39,
+      "primary": {
+        "scaleY": 0.73,
+        "shiftYpx": 19.375,
+        "blurSigmaPx": 5.375,
+        "contrast": 0.3330407450107978
+      },
+      "secondary": {
+        "scaleY": 0.32999999999999996,
+        "shiftYpx": -36.25,
+        "blurSigmaPx": 4.75,
+        "contrast": 0.10581598188595177
+      }
+    },
+    {
+      "frame": 40,
+      "primary": {
+        "scaleY": 0.83,
+        "shiftYpx": 15,
+        "blurSigmaPx": 4.75,
+        "contrast": 0.43107115197361756
+      },
+      "secondary": {
+        "scaleY": 0.24999999999999997,
+        "shiftYpx": -38.75,
+        "blurSigmaPx": 4.25,
+        "contrast": 0.08802870796061281
+      }
+    },
+    {
+      "frame": 41,
+      "primary": {
+        "scaleY": 0.89,
+        "shiftYpx": 11.875,
+        "blurSigmaPx": 4,
+        "contrast": 0.5229426156841537
+      },
+      "secondary": {
+        "scaleY": 0.15,
+        "shiftYpx": -39.375,
+        "blurSigmaPx": 4.75,
+        "contrast": 0.07569348221049214
+      }
+    },
+    {
+      "frame": 42,
+      "primary": {
+        "scaleY": 0.94,
+        "shiftYpx": 8.75,
+        "blurSigmaPx": 3.25,
+        "contrast": 0.6103283897742459
+      },
+      "secondary": {
+        "scaleY": 0.88,
+        "shiftYpx": -18.75,
+        "blurSigmaPx": 1,
+        "contrast": 0.015312055036506431
+      }
+    },
+    {
+      "frame": 43,
+      "primary": {
+        "scaleY": 0.97,
+        "shiftYpx": 6.25,
+        "blurSigmaPx": 2.375,
+        "contrast": 0.7003255220556276
+      },
+      "secondary": {
+        "scaleY": 0.92,
+        "shiftYpx": -19.375,
+        "blurSigmaPx": 2.75,
+        "contrast": 0.009886311260877832
+      }
+    },
+    {
+      "frame": 44,
+      "primary": {
+        "scaleY": 0.98,
+        "shiftYpx": 4.375,
+        "blurSigmaPx": 1.75,
+        "contrast": 0.7702081635743525
+      },
+      "secondary": {
+        "scaleY": 0.88,
+        "shiftYpx": -24.375,
+        "blurSigmaPx": 2.25,
+        "contrast": 0.008374107868537801
+      }
+    },
+    {
+      "frame": 45,
+      "primary": {
+        "scaleY": 0.99,
+        "shiftYpx": 3.125,
+        "blurSigmaPx": 1.25,
+        "contrast": 0.8325740501030349
+      },
+      "secondary": {
+        "scaleY": 0.08999999999999996,
+        "shiftYpx": -36.875,
+        "blurSigmaPx": 4.125,
+        "contrast": 0.05910200463795442
+      }
+    },
+    {
+      "frame": 46,
+      "primary": {
+        "scaleY": 1,
+        "shiftYpx": 0.625,
+        "blurSigmaPx": 0.375,
+        "contrast": 0.9243225549720097
+      },
+      "secondary": {
+        "scaleY": 1.1,
+        "shiftYpx": 0,
+        "blurSigmaPx": 6,
+        "contrast": 0.009799564897312691
+      }
+    },
+    {
+      "frame": 47,
+      "primary": {
+        "scaleY": 1,
+        "shiftYpx": 0,
+        "blurSigmaPx": 0.625,
+        "contrast": 0.9513478804707218
+      },
+      "secondary": {
+        "scaleY": 1.1,
+        "shiftYpx": 0,
+        "blurSigmaPx": 3.375,
+        "contrast": 0.011524667723929034
+      }
+    },
+    {
+      "frame": 48,
+      "primary": {
+        "scaleY": 1,
+        "shiftYpx": 0,
+        "blurSigmaPx": 0.5,
+        "contrast": 0.9655219623515514
+      },
+      "secondary": {
+        "scaleY": 1.03,
+        "shiftYpx": -10,
+        "blurSigmaPx": 0,
+        "contrast": 0.0075828491416356685
+      }
+    },
+    {
+      "frame": 49,
+      "primary": {
+        "scaleY": 1,
+        "shiftYpx": 0,
+        "blurSigmaPx": 0.625,
+        "contrast": 0.9804065924643458
+      },
+      "secondary": {
+        "scaleY": 1.04,
+        "shiftYpx": -7.5,
+        "blurSigmaPx": 1.125,
+        "contrast": 0.017287375098722225
+      }
+    }
+  ]
+}

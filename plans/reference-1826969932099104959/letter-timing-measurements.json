@@ -1,0 +1,415 @@
+{
+  "method": "Native grayscale; interior baseline glyph regions; first ROI difference MSE>50 against quiet frame within each speed band (0.4s,3.6s,7.9s). ROI avoids most neighbor blur; o/y split manually. Apparent onset depends on threshold/compression, not exact source constants. Slots include word-space. Last-difference times are unreliable when static coding/position differences persist; visually confirm settlement.",
+  "fits": {
+    "normal": {
+      "seconds_per_slot": 0.05004317875647669,
+      "wave_start_s": 0.4854055803108808,
+      "rms_seconds": 0.005829086432367457
+    },
+    "slow": {
+      "seconds_per_slot": 0.15104488082901554,
+      "wave_start_s": 3.6651557797927463,
+      "rms_seconds": 0.009052755551342044
+    },
+    "return_normal": {
+      "seconds_per_slot": -0.04999999999999998,
+      "wave_start_s": 8.733333,
+      "rms_seconds": 4.7475133497774e-16
+    }
+  },
+  "estimated_slowdown_from_stagger": 3.0182910954565814,
+  "measurements": [
+    {
+      "char": "S",
+      "slot": 0,
+      "normal": {
+        "start_s": 0.483333,
+        "last_difference_s": 0.866667,
+        "peak_s": 0.55,
+        "start_frame": 28,
+        "peak_frame": 32,
+        "peak_mse": 13356.5
+      },
+      "slow": {
+        "start_s": 3.666667,
+        "last_difference_s": 4.883333,
+        "peak_s": 4.266667,
+        "start_frame": 201,
+        "peak_frame": 236,
+        "peak_mse": 12957.4
+      },
+      "return_normal": {
+        "start_s": 8.733333,
+        "last_difference_s": 9.1,
+        "peak_s": 8.85,
+        "start_frame": 481,
+        "peak_frame": 488,
+        "peak_mse": 13131.0
+      }
+    },
+    {
+      "char": "t",
+      "slot": 1,
+      "normal": {
+        "start_s": 0.533333,
+        "last_difference_s": 0.916667,
+        "peak_s": 0.666667,
+        "start_frame": 31,
+        "peak_frame": 39,
+        "peak_mse": 11949.9
+      },
+      "slow": {
+        "start_s": 3.816667,
+        "last_difference_s": 5.033333,
+        "peak_s": 4.133333,
+        "start_frame": 210,
+        "peak_frame": 228,
+        "peak_mse": 11480.7
+      },
+      "return_normal": {
+        "start_s": 8.683333,
+        "last_difference_s": 9.05,
+        "peak_s": 8.8,
+        "start_frame": 478,
+        "peak_frame": 485,
+        "peak_mse": 11942.2
+      }
+    },
+    {
+      "char": "a",
+      "slot": 2,
+      "normal": {
+        "start_s": 0.583333,
+        "last_difference_s": 0.966667,
+        "peak_s": 0.716667,
+        "start_frame": 34,
+        "peak_frame": 42,
+        "peak_mse": 11832.8
+      },
+      "slow": {
+        "start_s": 3.966667,
+        "last_difference_s": 5.166667,
+        "peak_s": 4.3,
+        "start_frame": 218,
+        "peak_frame": 238,
+        "peak_mse": 11379.6
+      },
+      "return_normal": {
+        "start_s": 8.633333,
+        "last_difference_s": 9.0,
+        "peak_s": 8.766667,
+        "start_frame": 475,
+        "peak_frame": 483,
+        "peak_mse": 11400.5
+      }
+    },
+    {
+      "char": "r",
+      "slot": 3,
+      "normal": {
+        "start_s": 0.633333,
+        "last_difference_s": 1.683333,
+        "peak_s": 0.766667,
+        "start_frame": 37,
+        "peak_frame": 45,
+        "peak_mse": 9717.9
+      },
+      "slow": {
+        "start_s": 4.116667,
+        "last_difference_s": 6.983333,
+        "peak_s": 4.483333,
+        "start_frame": 227,
+        "peak_frame": 248,
+        "peak_mse": 9347.1
+      },
+      "return_normal": {
+        "start_s": 8.583333,
+        "last_difference_s": 9.45,
+        "peak_s": 8.716667,
+        "start_frame": 472,
+        "peak_frame": 480,
+        "peak_mse": 9796.9
+      }
+    },
+    {
+      "char": "t",
+      "slot": 4,
+      "normal": {
+        "start_s": 0.683333,
+        "last_difference_s": 1.683333,
+        "peak_s": 0.833333,
+        "start_frame": 40,
+        "peak_frame": 48,
+        "peak_mse": 11756.5
+      },
+      "slow": {
+        "start_s": 4.266667,
+        "last_difference_s": 6.983333,
+        "peak_s": 4.616667,
+        "start_frame": 236,
+        "peak_frame": 256,
+        "peak_mse": 11292.9
+      },
+      "return_normal": {
+        "start_s": 8.533333,
+        "last_difference_s": 8.883333,
+        "peak_s": 8.65,
+        "start_frame": 469,
+        "peak_frame": 476,
+        "peak_mse": 12056.3
+      }
+    },
+    {
+      "char": "D",
+      "slot": 6,
+      "normal": {
+        "start_s": 0.8,
+        "last_difference_s": 1.683333,
+        "peak_s": 0.916667,
+        "start_frame": 46,
+        "peak_frame": 53,
+        "peak_mse": 12869.5
+      },
+      "slow": {
+        "start_s": 4.583333,
+        "last_difference_s": 5.783333,
+        "peak_s": 4.9,
+        "start_frame": 254,
+        "peak_frame": 272,
+        "peak_mse": 12626.3
+      },
+      "return_normal": {
+        "start_s": 8.433333,
+        "last_difference_s": 8.8,
+        "peak_s": 8.55,
+        "start_frame": 464,
+        "peak_frame": 470,
+        "peak_mse": 12660.1
+      }
+    },
+    {
+      "char": "e",
+      "slot": 7,
+      "normal": {
+        "start_s": 0.833333,
+        "last_difference_s": 1.216667,
+        "peak_s": 0.966667,
+        "start_frame": 48,
+        "peak_frame": 55,
+        "peak_mse": 11756.1
+      },
+      "slow": {
+        "start_s": 4.716667,
+        "last_difference_s": 5.933333,
+        "peak_s": 5.033333,
+        "start_frame": 262,
+        "peak_frame": 280,
+        "peak_mse": 11479.6
+      },
+      "return_normal": {
+        "start_s": 8.383333,
+        "last_difference_s": 8.75,
+        "peak_s": 8.516667,
+        "start_frame": 462,
+        "peak_frame": 468,
+        "peak_mse": 11301.5
+      }
+    },
+    {
+      "char": "p",
+      "slot": 8,
+      "normal": {
+        "start_s": 0.883333,
+        "last_difference_s": 1.283333,
+        "peak_s": 1.016667,
+        "start_frame": 51,
+        "peak_frame": 58,
+        "peak_mse": 12943.5
+      },
+      "slow": {
+        "start_s": 4.866667,
+        "last_difference_s": 6.083333,
+        "peak_s": 5.166667,
+        "start_frame": 270,
+        "peak_frame": 288,
+        "peak_mse": 12489.6
+      },
+      "return_normal": {
+        "start_s": 8.333333,
+        "last_difference_s": 8.7,
+        "peak_s": 8.45,
+        "start_frame": 459,
+        "peak_frame": 465,
+        "peak_mse": 12652.2
+      }
+    },
+    {
+      "char": "l",
+      "slot": 9,
+      "normal": {
+        "start_s": 0.95,
+        "last_difference_s": 1.683333,
+        "peak_s": 1.066667,
+        "start_frame": 54,
+        "peak_frame": 61,
+        "peak_mse": 14626.4
+      },
+      "slow": {
+        "start_s": 5.033333,
+        "last_difference_s": 6.983333,
+        "peak_s": 5.35,
+        "start_frame": 280,
+        "peak_frame": 298,
+        "peak_mse": 13972.8
+      },
+      "return_normal": {
+        "start_s": 8.283333,
+        "last_difference_s": 9.45,
+        "peak_s": 8.416667,
+        "start_frame": 456,
+        "peak_frame": 463,
+        "peak_mse": 14576.7
+      }
+    },
+    {
+      "char": "o",
+      "slot": 10,
+      "normal": {
+        "start_s": 0.983333,
+        "last_difference_s": 1.383333,
+        "peak_s": 1.133333,
+        "start_frame": 56,
+        "peak_frame": 65,
+        "peak_mse": 10973.0
+      },
+      "slow": {
+        "start_s": 5.166667,
+        "last_difference_s": 6.9,
+        "peak_s": 5.5,
+        "start_frame": 288,
+        "peak_frame": 307,
+        "peak_mse": 10907.1
+      },
+      "return_normal": {
+        "start_s": 8.233333,
+        "last_difference_s": 8.6,
+        "peak_s": 8.35,
+        "start_frame": 453,
+        "peak_frame": 460,
+        "peak_mse": 10680.7
+      }
+    },
+    {
+      "char": "y",
+      "slot": 11,
+      "normal": {
+        "start_s": 1.033333,
+        "last_difference_s": 1.683333,
+        "peak_s": 1.166667,
+        "start_frame": 59,
+        "peak_frame": 67,
+        "peak_mse": 10514.9
+      },
+      "slow": {
+        "start_s": 5.316667,
+        "last_difference_s": 6.983333,
+        "peak_s": 5.65,
+        "start_frame": 296,
+        "peak_frame": 315,
+        "peak_mse": 10271.3
+      },
+      "return_normal": {
+        "start_s": 8.183333,
+        "last_difference_s": 9.45,
+        "peak_s": 8.316667,
+        "start_frame": 450,
+        "peak_frame": 458,
+        "peak_mse": 10014.2
+      }
+    },
+    {
+      "char": "i",
+      "slot": 12,
+      "normal": {
+        "start_s": 1.083333,
+        "last_difference_s": 1.466667,
+        "peak_s": 1.233333,
+        "start_frame": 62,
+        "peak_frame": 71,
+        "peak_mse": 21668.9
+      },
+      "slow": {
+        "start_s": 5.5,
+        "last_difference_s": 6.683333,
+        "peak_s": 5.816667,
+        "start_frame": 307,
+        "peak_frame": 325,
+        "peak_mse": 20970.9
+      },
+      "return_normal": {
+        "start_s": 8.133333,
+        "last_difference_s": 8.483333,
+        "peak_s": 8.266667,
+        "start_frame": 447,
+        "peak_frame": 455,
+        "peak_mse": 21354.7
+      }
+    },
+    {
+      "char": "n",
+      "slot": 13,
+      "normal": {
+        "start_s": 1.133333,
+        "last_difference_s": 1.683333,
+        "peak_s": 1.266667,
+        "start_frame": 65,
+        "peak_frame": 73,
+        "peak_mse": 11105.5
+      },
+      "slow": {
+        "start_s": 5.616667,
+        "last_difference_s": 6.983333,
+        "peak_s": 5.966667,
+        "start_frame": 313,
+        "peak_frame": 332,
+        "peak_mse": 10626.8
+      },
+      "return_normal": {
+        "start_s": 8.083333,
+        "last_difference_s": 9.45,
+        "peak_s": 8.2,
+        "start_frame": 444,
+        "peak_frame": 451,
+        "peak_mse": 10521.9
+      }
+    },
+    {
+      "char": "g",
+      "slot": 14,
+      "normal": {
+        "start_s": 1.183333,
+        "last_difference_s": 1.6,
+        "peak_s": 1.316667,
+        "start_frame": 68,
+        "peak_frame": 75,
+        "peak_mse": 14710.2
+      },
+      "slow": {
+        "start_s": 5.783333,
+        "last_difference_s": 6.983333,
+        "peak_s": 6.1,
+        "start_frame": 323,
+        "peak_frame": 340,
+        "peak_mse": 14574.7
+      },
+      "return_normal": {
+        "start_s": 8.033333,
+        "last_difference_s": 9.45,
+        "peak_s": 8.166667,
+        "start_frame": 441,
+        "peak_frame": 449,
+        "peak_mse": 14066.6
+      }
+    }
+  ]
+}

@@ -1,29 +1,112 @@
 .section {
-  margin-top: 1.35rem;
+  margin-top: 0.75rem;
+}
+
+.section[data-view="detail"] {
+  margin-top: 0;
+}
+
+.panel {
+  display: grid;
 }
 
 .toggles {
-  display: inline-flex;
-  margin-bottom: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.2rem;
-  background: var(--surface);
+  --toggle-gap: 1rem;
+  align-items: center;
+  display: inline-grid;
+  gap: var(--toggle-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 0;
+  min-height: 3rem;
+  padding-bottom: 0;
+  position: relative;
+}
+
+.indicatorTrack {
+  inset: auto 0 0 0;
+  pointer-events: none;
+  position: absolute;
+  top: auto;
+}
+
+.activePill {
+  background: var(--text);
+  border-radius: 999rem;
+  bottom: 0;
+  height: 0.125rem;
+  left: 0;
+  position: absolute;
+  top: auto;
+  width: calc((100% - var(--toggle-gap)) / 2);
 }
 
 .toggle {
+  align-items: center;
   border: 0;
-  border-radius: 999px;
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
-  font-size: 0.88rem;
+  display: inline-flex;
+  justify-content: flex-start;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-  padding: 0.48rem 0.85rem;
+  line-height: var(--rhythm-step);
+  min-height: 3rem;
+  min-width: 0;
+  padding: 0;
+  position: relative;
+  transition: color 150ms ease;
+  z-index: 1;
+}
+
+.toggle:hover,
+.toggle:active {
+  color: var(--text);
 }
 
 .toggle[data-active="true"] {
-  background: var(--text);
-  color: var(--surface);
+  color: var(--text);
+}
+
+.toggle[data-active="true"]:hover,
+.toggle[data-active="true"]:active {
+  color: var(--text);
+}
+
+.toggleLabel {
+  white-space: nowrap;
+}
+
+@keyframes projectOnceReveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.625rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.panelReveal {
+  animation: projectOnceReveal 600ms ease both;
+}
+
+@media (max-width: 720px) {
+  .toggles {
+    display: grid;
+    width: 100%;
+  }
+
+  .toggle {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelReveal {
+    animation: none;
+  }
 }

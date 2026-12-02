@@ -1,27 +1,63 @@
 .button {
   border: none;
-  border-radius: 0;
-  width: 2.35rem;
-  height: 2.35rem;
+  border-radius: var(--radius-md);
+  width: var(--control-size);
+  height: var(--control-size);
+  position: relative;
   padding: 0;
   display: inline-grid;
   place-items: center;
   background: transparent;
   color: var(--text);
   cursor: pointer;
-  transition: color 120ms ease, transform 120ms ease;
+  transition: color 120ms ease;
 }
 
 .button:hover {
   color: var(--text-muted);
-  transform: translateY(-1px);
 }
 
 .icon {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1rem;
+  height: 1rem;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.sun {
+  opacity: 1;
+}
+
+.moon {
+  opacity: 0;
+}
+
+:global(html[data-theme="dark"]) .sun {
+  opacity: 0;
+}
+
+:global(html[data-theme="dark"]) .moon {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .icon {
+    transform-origin: 50% 50%;
+    transition: transform 120ms cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover .icon {
+      transform: translate(-50%, calc(-50% - 1px));
+    }
+  }
+
+  .button:active .icon {
+    transform: translate(-50%, -50%) scale(0.97);
+  }
 }

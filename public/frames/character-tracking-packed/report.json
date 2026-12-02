@@ -1,0 +1,21 @@
+{
+  "encoding": "WebP quality 95",
+  "frameCount": 173,
+  "transferBytes": 2073864,
+  "decodedBytes": 30050496,
+  "sourceBytes": 9203340,
+  "patch": {
+    "x": 191,
+    "y": 34,
+    "width": 181,
+    "height": 221
+  },
+  "version": "bbdc7c96a3f5eae91aae",
+  "assetHashes": {
+    "center.webp": "92215146121505a8d9684f926ea17cc068dae1b8ddce4bbfd9832cb0016d00c9",
+    "atlas-0.webp": "875227a5460612a448bf2a0e55161506e26b02858179110a2a265702b031bc6f",
+    "atlas-1.webp": "aa89d61f61d43287ed17c4d09451db5884c7e981a9e6e99031d51b26b8e2ce8a",
+    "atlas-2.webp": "cbd3acf09267b617fdd0c01c5b3d90cba3015374ce97173aa2e90dc1314361fe",
+    "atlas-3.webp": "88728c389fa50195e8c42cde088b3b924d456e9ce4c5108e28557392fc86b1c4"
+  }
+}

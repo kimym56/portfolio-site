@@ -1,0 +1,36 @@
+.signature {
+  display: block;
+  width: auto;
+  height: 1.75rem;
+  fill: currentColor;
+}
+
+@property --autograph-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* One shared clock keeps every stroke in order when the signing reverses. */
+@media (prefers-reduced-motion: no-preference) {
+  .signature[data-animated] {
+    animation-name: autograph;
+    animation-timing-function: ease-in-out;
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+  }
+
+  .signature[data-animated] .pen {
+    stroke-dasharray: 1 1.01;
+    stroke-dashoffset: clamp(0, calc((1 - (var(--autograph-progress) - var(--stroke-start)) / var(--stroke-duration)) * 1.01), 1.01);
+  }
+}
+
+@keyframes autograph {
+  from {
+    --autograph-progress: 0;
+  }
+  to {
+    --autograph-progress: 1;
+  }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero motion comparison</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #171717; color: #eee; font: 16px/1.5 system-ui; }
+  main { max-width: 1440px; margin: auto; }
+  h1 { font-size: 26px; } h2 { font-size: 18px; }
+  a { color: #adceff; } p { max-width: 900px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  video { display: block; width: 100%; max-height: 650px; background: #080808; }
+  .strip { overflow: auto; } .strip img { max-width: none; height: 480px; }
+  .note { color: #b5b5b5; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } body { padding: 16px; } }
+</style>
+<main>
+  <h1>Hero motion comparison</h1>
+  <p>The hero now uses the measured 50 ms stagger, later incoming visibility, a shallower pivot, and separately fitted rotation, fade and blur timing.</p>
+  <p><a href="specimen.html">Scrub the reference and fitted specimen</a> · <a href="motion-specimen.html">Replay the actual Motion component</a> · <a href="README.md">Read the evidence and remaining differences</a></p>
+  <div class="grid">
+    <section><h2>Original reference</h2><video controls muted playsinline preload="metadata" src="../reference.mp4"></video></section>
+    <section><h2>Actual Motion component with matched glyphs</h2><video controls muted playsinline preload="metadata" src="recordings/motion-specimen.webm"></video></section>
+    <section><h2>Desktop hero — normal speed</h2><video controls muted playsinline preload="metadata" src="recordings/hero-1440.webm"></video></section>
+    <section><h2>Mobile hero — normal speed</h2><video controls muted playsinline preload="metadata" src="recordings/hero-390.webm"></video></section>
+  </div>
+  <h2>Aligned first-letter frames: reference above, actual Motion below</h2>
+  <div class="strip"><img src="normal-actualMotion-aligned.png" alt="23 timestamp-aligned frames of the original first S above and actual Motion specimen below"></div>
+  <p class="note">This is a fitted reconstruction. Different role text and typography affect the hero's appearance. The Motion playback retains a small timing difference around incoming visibility.</p>
+</main>
+</html>

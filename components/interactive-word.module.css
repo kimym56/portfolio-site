@@ -1,0 +1,85 @@
+.word, .elasticSlot {
+  --intro-ux: #005fcc; --intro-design: #9747ff; --intro-code: #087b9f;
+  --intro-motion: #fff312; --intro-on-motion: #151514; --intro-motion-line: #786100; --intro-motion-rest: #f4e2a0;
+  position: relative; display: inline-block; vertical-align: baseline; white-space: nowrap; pointer-events: auto;
+}
+:global([data-theme="dark"]) :is(.word, .elasticSlot) {
+  --intro-ux: #89b4ff; --intro-design: #c59bff; --intro-code: #58c4dc; --intro-motion-line: #fff312; --intro-motion-rest: #6b571c;
+}
+.word, .phrase { border: 0; padding: 0; background: none; color: inherit; font: inherit; line-height: inherit; cursor: pointer; }
+.word { border-radius: 3px; }
+.word:focus-visible, .phrase:focus-visible { outline: 2px solid var(--intro-ux); outline-offset: 4px; border-radius: 2px; }
+.word[data-word-kind="research"] { display: inline-grid; color: var(--intro-ux); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: .2em; }
+.word[data-word-kind="design"] { color: var(--intro-design); }
+.word[data-word-kind="code"] { display: inline-grid; color: var(--intro-code); }
+.source { grid-area: 1 / 1; opacity: 1; }
+.code { grid-area: 1 / 1; display: flex; align-items: baseline; justify-content: center; font-family: var(--font-mono, ui-monospace), SFMono-Regular, Menlo, monospace; font-size: .9em; white-space: pre; opacity: 0; pointer-events: none; color: var(--text); }
+.code > span { color: var(--intro-code); }
+.code .syntax { color: var(--text-muted); }
+.code .operator { color: var(--intro-design); }
+.code .function { color: var(--intro-code); }
+.code > .typing { position: relative; display: inline-block; color: var(--text); }
+.codeLine { display: inline-block; vertical-align: top; }
+.caret { position: absolute; top: .4em; left: 0; width: 1.5px; height: 1em; background: var(--intro-code); opacity: 0; }
+.word[data-word-kind="code"][data-word-active="true"] .source { opacity: 0; }
+.word[data-word-active="true"] .code { opacity: 1; }
+.selection { position: absolute; inset: 1px -2px; border: 1px solid var(--intro-design); opacity: .35; pointer-events: none; }
+.selection i { position: absolute; width: 4px; height: 4px; background: var(--surface); outline: 1px solid var(--intro-design); }
+.selection i:nth-child(1) { top: -2px; left: -2px; }
+.selection i:nth-child(2) { top: -2px; right: -2px; }
+.selection i:nth-child(3) { bottom: -2px; left: -2px; }
+.selection i:nth-child(4) { bottom: -2px; right: -2px; }
+.cursorTrack { position: absolute; inset: 0; transform: translate(100%, 100%); }
+.cursor { position: absolute; left: -1px; top: -1px; fill: var(--intro-design); stroke: var(--surface); stroke-width: 1; opacity: 0; }
+.word[data-word-active="true"] .selection, .word[data-word-active="true"] .cursor { opacity: 1; }
+.exchange { grid-area: 1 / 1; align-self: center; width: 100%; height: 1.6em; opacity: 0; pointer-events: none; }
+.input, .feedback, .confirmation { opacity: 0; }
+.word[data-word-kind="research"][data-word-active="true"] { text-decoration: none; }
+.word[data-word-kind="research"][data-word-active="true"] .source { opacity: 0; }
+.word[data-word-active="true"] :is(.exchange, .input, .feedback, .confirmation) { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .word:not([data-instant="true"]) :is(.source, .code, .selection, .cursor, .exchange) { transition: opacity 150ms ease; }
+  .word:not([data-instant="true"]) .cursorTrack { transform: translate(0, 0); transition: transform 180ms ease-out; }
+  .word:not([data-instant="true"])[data-word-active="true"] .cursorTrack { transform: translate(100%, 100%); transition: transform 480ms cubic-bezier(.45, 0, .55, 1); }
+  .word:not([data-instant="true"]) :is(.input, .feedback, .confirmation) { transition: opacity 180ms ease, transform 300ms cubic-bezier(.25, .46, .45, .94); }
+  .word:not([data-instant="true"]) .input { transform: translateX(-7px); }
+  .word:not([data-instant="true"]) .feedback { transform: translateX(7px); }
+  .word[data-word-active="true"] :is(.input, .feedback) { transform: none; }
+  .word:not([data-instant="true"])[data-word-active="true"] .confirmation { transition-delay: 180ms; }
+  .word:not([data-instant="true"])[data-word-active="true"] .feedback { transition-delay: 280ms; }
+  /* The 16-character snippet types in place; the text continues to reserve its full width. */
+  .word:not([data-instant="true"]) .codeLine { clip-path: inset(0 100% 0 0); transition: clip-path 160ms steps(16, end); }
+  .word:not([data-instant="true"]) .caret { transform: translateX(0); transition: transform 160ms steps(16, end), opacity 100ms ease; }
+  .word:not([data-instant="true"])[data-word-active="true"] .codeLine { clip-path: inset(0); transition-duration: 800ms; transition-delay: 120ms; }
+  .word:not([data-instant="true"])[data-word-active="true"] .caret { opacity: 1; transform: translateX(16ch); transition-duration: 800ms, 100ms; transition-delay: 120ms, 0ms; }
+  /* Let the UX/HCI explanation unfold with its own gentle vertical handoff. */
+  .word[data-word-kind="research"]:not([data-instant="true"]) .source {
+    transform: translateY(0);
+    transition: opacity 260ms cubic-bezier(.25, .46, .45, .94), transform 320ms cubic-bezier(.25, .46, .45, .94);
+  }
+  .word[data-word-kind="research"]:not([data-instant="true"]) .exchange {
+    transform: translateY(8px);
+    transition: opacity 220ms cubic-bezier(.25, .46, .45, .94), transform 320ms cubic-bezier(.25, .46, .45, .94);
+  }
+  .word[data-word-kind="research"]:not([data-instant="true"])[data-word-active="true"] .source {
+    transform: translateY(-8px);
+    transition-duration: 200ms, 360ms;
+  }
+  .word[data-word-kind="research"]:not([data-instant="true"])[data-word-active="true"] .exchange {
+    transform: translateY(0);
+    transition-duration: 300ms, 420ms;
+  }
+}
+.elasticSlot { display: inline-block; position: relative; white-space: nowrap; }
+.reserved { visibility: hidden; padding: 0 0.15em; font-weight: 500; }
+.elastic { position: absolute; inset: 0; background: linear-gradient(176deg, transparent 28%, var(--intro-motion-rest) 30%, var(--intro-motion-rest) 82%, transparent 84%); text-decoration-line: none; border-radius: 0.3em 0.15em 0.35em 0.2em; cursor: grab; touch-action: none; z-index: 6; }
+.elastic:active { cursor: grabbing; }
+.elastic:is(:focus-visible, :active) { background: var(--intro-motion); color: var(--intro-on-motion); text-decoration-line: none; }
+.elastic:is(:focus-visible, :active) .grip { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .elastic:hover { background: var(--intro-motion); color: var(--intro-on-motion); text-decoration-line: none; }
+  .elastic:hover .grip { opacity: 1; }
+}
+.grip { opacity: 0; font-size: 10px; color: var(--intro-motion-line); position: absolute; right: -8px; top: -4px; line-height: 1; pointer-events: none; }
+.tether { position: absolute; left: 50%; top: 50%; overflow: visible; pointer-events: none; }
+.tether line { stroke: var(--intro-motion-line); stroke-width: 1.5; stroke-dasharray: 2 3; }

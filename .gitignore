@@ -42,3 +42,28 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.env*.local
+
+# offline character preprocessing cache
+/.cache/character/
+
+# local agent/tool caches and audit evidence
+/.gemini/
+/output/
+/plans/*-evidence/
+/plans/*.png
+/plans/*.json
+/plans/*.log
+**/__pycache__/
+/skills-lock.json
+
+# local-only prototypes (kept out of git & deployments)
+/app/prototypes/
+/components/prototypes-dev-gate.tsx
+/components/sellpath-prototypes/
+/lib/prototypes.ts
+/tests/unit/components/prototypes-dev-gate.test.tsx
+/public/images/projects/proto-sellpath-*.svg
+/public/images/projects/proto-sellpath-*.png
+/public/images/projects/proto-website-*.svg
+/public/images/projects/proto-website-*.png

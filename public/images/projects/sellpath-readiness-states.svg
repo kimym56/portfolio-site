@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="650" viewBox="0 0 850 650" role="img" aria-labelledby="title desc">
+<title id="title">Independent readiness states</title>
+<desc id="desc">Three labeled tracks show a connected call, an incomplete transcript, and a pending suggestion. A single connected-call state cannot describe all three.</desc>
+<style>
+svg{color-scheme:light;--ink:#292929;--edge:#737373;--muted:#5c5c5c}
+rect,path,circle{stroke-linecap:round;stroke-linejoin:round}
+text{font:500 22px Helvetica,Arial,sans-serif;fill:var(--ink)}
+.surface{fill:none;stroke:var(--edge);stroke-width:2}
+.inset{fill:none;stroke:var(--edge);stroke-width:2}
+.line{fill:none;stroke:var(--muted);stroke-width:3}
+.focus{fill:none;stroke:var(--ink);stroke-width:3}
+.pending{fill:none;stroke:var(--edge);stroke-width:2;stroke-dasharray:5 9}
+.dot{fill:var(--ink);stroke:none}
+</style>
+<text x="75" y="104">Call</text><rect x="67" y="123" width="716" height="105" rx="16" class="surface"/><circle cx="104" cy="175" r="7" class="dot"/><path d="M130 175H177" class="line"/><path d="M207 169.0v12" class="focus"/><path d="M231 162.5v25" class="focus"/><path d="M255 151.0v48" class="focus"/><path d="M279 161.0v28" class="focus"/><path d="M303 143.0v64" class="focus"/><path d="M327 156.0v38" class="focus"/><path d="M351 166.0v18" class="focus"/><path d="M375 153.0v44" class="focus"/><path d="M399 140.0v70" class="focus"/><path d="M423 153.5v43" class="focus"/><path d="M447 162.0v26" class="focus"/><path d="M471 147.0v56" class="focus"/><path d="M495 158.5v33" class="focus"/><path d="M519 167.0v16" class="focus"/><path d="M543 155.5v39" class="focus"/><path d="M567 144.0v62" class="focus"/><path d="M591 157.5v35" class="focus"/><path d="M615 164.5v21" class="focus"/><path d="M639 152.5v45" class="focus"/><path d="M663 161.5v27" class="focus"/><path d="M687 169.0v12" class="focus"/><text x="75" y="300">Transcript</text><rect x="67" y="319" width="716" height="105" rx="16" class="surface"/><circle cx="104" cy="371" r="7" class="dot"/><path d="M130 371H177" class="line"/><path d="M207 350h344" class="line"/><path d="M207 371h311" class="line"/><path d="M207 392h207" class="line"/><path d="M586 342V401" class="focus"/><path d="M615 371H742" class="pending"/><text x="75" y="496">Suggestion</text><rect x="67" y="515" width="716" height="105" rx="16" class="surface"/><circle cx="104" cy="567" r="7" class="dot"/><path d="M130 567H177" class="line"/><rect x="203" y="541" width="172" height="52" rx="12" class="inset"/><circle cx="253" cy="567" r="4" class="dot"/><circle cx="275" cy="567" r="4" class="dot"/><circle cx="297" cy="567" r="4" class="dot"/><path d="M405 567H742" class="pending"/>
+</svg>

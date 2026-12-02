@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "width": 960,
+  "height": 540,
+  "source": {
+    "sha256": "0fd062f25fcf13ec48f97786e434df1100c0649a1c87623b6ff8349ffee4511e",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "frameCount": 240
+  },
+  "faceCenter": {
+    "x": 0.49635416666666665,
+    "y": 0.4388888888888889
+  },
+  "sampledBackgroundRgb": [
+    240,
+    240,
+    239
+  ],
+  "canonical": {
+    "up": "up",
+    "upper-right": "upper-right",
+    "right": "right",
+    "lower-right": "lower-right",
+    "down": "down",
+    "lower-left": "lower-left",
+    "left": "left",
+    "upper-left": "upper-left",
+    "center": "center"
+  },
+  "frames": [
+    {
+      "sourceFrame": 24,
+      "yaw": 0.0,
+      "pitch": -0.7,
+      "id": "pose-24",
+      "src": "/frames/character/pose-24.webp"
+    },
+    {
+      "sourceFrame": 26,
+      "yaw": 0.0,
+      "pitch": -0.7833333333333333,
+      "id": "pose-26",
+      "src": "/frames/character/pose-26.webp"
+    },
+    {
+      "sourceFrame": 28,
+      "yaw": 0.0,
+      "pitch": -0.8666666666666666,
+      "id": "pose-28",
+      "src": "/frames/character/pose-28.webp"
+    },
+    {
+      "sourceFrame": 36,
+      "yaw": 0.0,
+      "pitch": -1.0,
+      "id": "up",
+      "src": "/frames/character/up.webp"
+    },
+    {
+      "sourceFrame": 41,
+      "yaw": 0.125,
+      "pitch": -1.0,
+      "id": "pose-41",
+      "src": "/frames/character/pose-41.webp"
+    },
+    {
+      "sourceFrame": 44,
+      "yaw": 0.26666666666666666,
+      "pitch": -1.0,
+      "id": "pose-44",
+      "src": "/frames/character/pose-44.webp"
+    },
+    {
+      "sourceFrame": 46,
+      "yaw": 0.3833333333333333,
+      "pitch": -1.0,
+      "id": "pose-46",
+      "src": "/frames/character/pose-46.webp"
+    },
+    {
+      "sourceFrame": 48,
+      "yaw": 0.5,
+      "pitch": -1.0,
+      "id": "pose-48",
+      "src": "/frames/character/pose-48.webp"
+    },
+    {
+      "sourceFrame": 49,
+      "yaw": 0.5833333333333334,
+      "pitch": -1.0,
+      "id": "pose-49",
+      "src": "/frames/character/pose-49.webp"
+    },
+    {
+      "sourceFrame": 51,
+      "yaw": 0.75,
+      "pitch": -1.0,
+      "id": "pose-51",
+      "src": "/frames/character/pose-51.webp"
+    },
+    {
+      "sourceFrame": 54,
+      "yaw": 1.0,
+      "pitch": -1.0,
+      "id": "upper-right",
+      "src": "/frames/character/upper-right.webp"
+    },
+    {
+      "sourceFrame": 56,
+      "yaw": 1.0,
+      "pitch": -0.9,
+      "id": "pose-56",
+      "src": "/frames/character/pose-56.webp"
+    },
+    {
+      "sourceFrame": 59,
+      "yaw": 1.0,
+      "pitch": -0.75,
+      "id": "pose-59",
+      "src": "/frames/character/pose-59.webp"
+    },
+    {
+      "sourceFrame": 61,
+      "yaw": 1.0,
+      "pitch": -0.6333333333333333,
+      "id": "pose-61",
+      "src": "/frames/character/pose-61.webp"
+    },
+    {
+      "sourceFrame": 63,
+      "yaw": 1.0,
+      "pitch": -0.5,
+      "id": "pose-63",
+      "src": "/frames/character/pose-63.webp"
+    },
+    {
+      "sourceFrame": 65,
+      "yaw": 1.0,
+      "pitch": -0.36666666666666664,
+      "id": "pose-65",
+      "src": "/frames/character/pose-65.webp"
+    },
+    {
+      "sourceFrame": 67,
+      "yaw": 1.0,
+      "pitch": -0.26666666666666666,
+      "id": "pose-67",
+      "src": "/frames/character/pose-67.webp"
+    },
+    {
+      "sourceFrame": 71,
+      "yaw": 1.0,
+      "pitch": -0.13333333333333333,
+      "id": "pose-71",
+      "src": "/frames/character/pose-71.webp"
+    },
+    {
+      "sourceFrame": 78,
+      "yaw": 1.0,
+      "pitch": 0.0,
+      "id": "right",
+      "src": "/frames/character/right.webp"
+    },
+    {
+      "sourceFrame": 80,
+      "yaw": 1.0,
+      "pitch": 0.15,
+      "id": "pose-80",
+      "src": "/frames/character/pose-80.webp"
+    },
+    {
+      "sourceFrame": 82,
+      "yaw": 1.0,
+      "pitch": 0.3,
+      "id": "pose-82",
+      "src": "/frames/character/pose-82.webp"
+    },
+    {
+      "sourceFrame": 85,
+      "yaw": 1.0,
+      "pitch": 0.525,
+      "id": "pose-85",
+      "src": "/frames/character/pose-85.webp"
+    },
+    {
+      "sourceFrame": 88,
+      "yaw": 1.0,
+      "pitch": 0.75,
+      "id": "pose-88",
+      "src": "/frames/character/pose-88.webp"
+    },
+    {
+      "sourceFrame": 90,
+      "yaw": 1.0,
+      "pitch": 0.9,
+      "id": "pose-90",
+      "src": "/frames/character/pose-90.webp"
+    },
+    {
+      "sourceFrame": 96,
+      "yaw": 1.0,
+      "pitch": 1.0,
+      "id": "lower-right",
+      "src": "/frames/character/lower-right.webp"
+    },
+    {
+      "sourceFrame": 99,
+      "yaw": 0.875,
+      "pitch": 1.0,
+      "id": "pose-99",
+      "src": "/frames/character/pose-99.webp"
+    },
+    {
+      "sourceFrame": 102,
+      "yaw": 0.75,
+      "pitch": 1.0,
+      "id": "pose-102",
+      "src": "/frames/character/pose-102.webp"
+    },
+    {
+      "sourceFrame": 104,
+      "yaw": 0.65,
+      "pitch": 1.0,
+      "id": "pose-104",
+      "src": "/frames/character/pose-104.webp"
+    },
+    {
+      "sourceFrame": 107,
+      "yaw": 0.5,
+      "pitch": 1.0,
+      "id": "pose-107",
+      "src": "/frames/character/pose-107.webp"
+    },
+    {
+      "sourceFrame": 109,
+      "yaw": 0.4,
+      "pitch": 1.0,
+      "id": "pose-109",
+      "src": "/frames/character/pose-109.webp"
+    },
+    {
+      "sourceFrame": 112,
+      "yaw": 0.25,
+      "pitch": 1.0,
+      "id": "pose-112",
+      "src": "/frames/character/pose-112.webp"
+    },
+    {
+      "sourceFrame": 115,
+      "yaw": 0.125,
+      "pitch": 1.0,
+      "id": "pose-115",
+      "src": "/frames/character/pose-115.webp"
+    },
+    {
+      "sourceFrame": 126,
+      "yaw": 0.0,
+      "pitch": 1.0,
+      "id": "down",
+      "src": "/frames/character/down.webp"
+    },
+    {
+      "sourceFrame": 141,
+      "yaw": -0.16666666666666669,
+      "pitch": 1.0,
+      "id": "pose-141",
+      "src": "/frames/character/pose-141.webp"
+    },
+    {
+      "sourceFrame": 145,
+      "yaw": -0.25833333333333336,
+      "pitch": 1.0,
+      "id": "pose-145",
+      "src": "/frames/character/pose-145.webp"
+    },
+    {
+      "sourceFrame": 147,
+      "yaw": -0.375,
+      "pitch": 1.0,
+      "id": "pose-147",
+      "src": "/frames/character/pose-147.webp"
+    },
+    {
+      "sourceFrame": 149,
+      "yaw": -0.4916666666666667,
+      "pitch": 1.0,
+      "id": "pose-149",
+      "src": "/frames/character/pose-149.webp"
+    },
+    {
+      "sourceFrame": 151,
+      "yaw": -0.625,
+      "pitch": 1.0,
+      "id": "pose-151",
+      "src": "/frames/character/pose-151.webp"
+    },
+    {
+      "sourceFrame": 153,
+      "yaw": -0.775,
+      "pitch": 1.0,
+      "id": "pose-153",
+      "src": "/frames/character/pose-153.webp"
+    },
+    {
+      "sourceFrame": 156,
+      "yaw": -1.0,
+      "pitch": 1.0,
+      "id": "lower-left",
+      "src": "/frames/character/lower-left.webp"
+    },
+    {
+      "sourceFrame": 161,
+      "yaw": -1.0,
+      "pitch": 0.8611111111111112,
+      "id": "pose-161",
+      "src": "/frames/character/pose-161.webp"
+    },
+    {
+      "sourceFrame": 170,
+      "yaw": -1.0,
+      "pitch": 0.6111111111111112,
+      "id": "pose-170",
+      "src": "/frames/character/pose-170.webp"
+    },
+    {
+      "sourceFrame": 174,
+      "yaw": -1.0,
+      "pitch": 0.5,
+      "id": "pose-174",
+      "src": "/frames/character/pose-174.webp"
+    },
+    {
+      "sourceFrame": 176,
+      "yaw": -1.0,
+      "pitch": 0.4,
+      "id": "pose-176",
+      "src": "/frames/character/pose-176.webp"
+    },
+    {
+      "sourceFrame": 179,
+      "yaw": -1.0,
+      "pitch": 0.25,
+      "id": "pose-179",
+      "src": "/frames/character/pose-179.webp"
+    },
+    {
+      "sourceFrame": 182,
+      "yaw": -1.0,
+      "pitch": 0.13333333333333336,
+      "id": "pose-182",
+      "src": "/frames/character/pose-182.webp"
+    },
+    {
+      "sourceFrame": 186,
+      "yaw": -1.0,
+      "pitch": 0.0,
+      "id": "left",
+      "src": "/frames/character/left.webp"
+    },
+    {
+      "sourceFrame": 189,
+      "yaw": -1.0,
+      "pitch": -0.1125,
+      "id": "pose-189",
+      "src": "/frames/character/pose-189.webp"
+    },
+    {
+      "sourceFrame": 197,
+      "yaw": -1.0,
+      "pitch": -0.4125,
+      "id": "pose-197",
+      "src": "/frames/character/pose-197.webp"
+    },
+    {
+      "sourceFrame": 199,
+      "yaw": -1.0,
+      "pitch": -0.5166666666666666,
+      "id": "pose-199",
+      "src": "/frames/character/pose-199.webp"
+    },
+    {
+      "sourceFrame": 202,
+      "yaw": -1.0,
+      "pitch": -0.7166666666666666,
+      "id": "pose-202",
+      "src": "/frames/character/pose-202.webp"
+    },
+    {
+      "sourceFrame": 204,
+      "yaw": -1.0,
+      "pitch": -0.85,
+      "id": "pose-204",
+      "src": "/frames/character/pose-204.webp"
+    },
+    {
+      "sourceFrame": 210,
+      "yaw": -1.0,
+      "pitch": -1.0,
+      "id": "upper-left",
+      "src": "/frames/character/upper-left.webp"
+    },
+    {
+      "sourceFrame": 212,
+      "yaw": -0.9166666666666666,
+      "pitch": -0.8833333333333333,
+      "id": "pose-212",
+      "src": "/frames/character/pose-212.webp"
+    },
+    {
+      "sourceFrame": 214,
+      "yaw": -0.8333333333333334,
+      "pitch": -0.7666666666666667,
+      "id": "pose-214",
+      "src": "/frames/character/pose-214.webp"
+    },
+    {
+      "sourceFrame": 216,
+      "yaw": -0.75,
+      "pitch": -0.65,
+      "id": "pose-216",
+      "src": "/frames/character/pose-216.webp"
+    },
+    {
+      "sourceFrame": 217,
+      "yaw": -0.675,
+      "pitch": -0.5833333333333334,
+      "id": "pose-217",
+      "src": "/frames/character/pose-217.webp"
+    },
+    {
+      "sourceFrame": 218,
+      "yaw": -0.6,
+      "pitch": -0.5166666666666667,
+      "id": "pose-218",
+      "src": "/frames/character/pose-218.webp"
+    },
+    {
+      "sourceFrame": 219,
+      "yaw": -0.525,
+      "pitch": -0.45,
+      "id": "pose-219",
+      "src": "/frames/character/pose-219.webp"
+    },
+    {
+      "sourceFrame": 220,
+      "yaw": -0.45,
+      "pitch": -0.38333333333333336,
+      "id": "pose-220",
+      "src": "/frames/character/pose-220.webp"
+    },
+    {
+      "sourceFrame": 221,
+      "yaw": -0.375,
+      "pitch": -0.31666666666666665,
+      "id": "pose-221",
+      "src": "/frames/character/pose-221.webp"
+    },
+    {
+      "sourceFrame": 223,
+      "yaw": -0.2583333333333333,
+      "pitch": -0.21333333333333332,
+      "id": "pose-223",
+      "src": "/frames/character/pose-223.webp"
+    },
+    {
+      "sourceFrame": 226,
+      "yaw": -0.13333333333333333,
+      "pitch": -0.10333333333333333,
+      "id": "pose-226",
+      "src": "/frames/character/pose-226.webp"
+    },
+    {
+      "sourceFrame": 239,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "id": "center",
+      "src": "/frames/character/center.webp"
+    }
+  ]
+}
